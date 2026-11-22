@@ -113,8 +113,8 @@
   /* ------------------------------------------------------------ month */
   /* A small marker on new and full moon days. */
   function moonDot(d) {
-    var ph = A.moonPhase(d);
-    return ph.idx === 0 ? '<i class="mn new" title="New moon"></i>' : ph.idx === 4 ? '<i class="mn full" title="Full moon"></i>' : "";
+    var e = A.moonEventOn(d);
+    return e === "new" ? '<i class="mn new" title="New moon"></i>' : e === "full" ? '<i class="mn full" title="Full moon"></i>' : "";
   }
 
   A.views.month = function (ymArg) {

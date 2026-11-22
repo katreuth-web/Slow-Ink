@@ -102,6 +102,46 @@
     A.state = merge(A.defaults(), saved || {});
     delete A.state.sync; /* drop settings left over from the removed board sync */
     A.state.actions = A.cleanActions(A.state.actions);
+    A.repairMoonKeys();
+  };
+
+  /* The moon journal is filed under the date its lunation began. Older versions worked
+     that date out from an average cycle, which drifted by up to a day, so one cycle could
+     end up split across two entries. Re-file every entry under the real new-moon date and
+     merge anything that was split. Runs on load and after a backup is restored; once the
+     keys are right it finds nothing to do. Text is never dropped. */
+  A.repairMoonKeys = function () {
+    var moon = A.state && A.state.rituals && A.state.rituals.moon;
+    if (!moon || !window.Astronomy) return 0;
+    var keys = Object.keys(moon), moved = 0, out = {};
+    keys.forEach(function (k) {
+      var entry = moon[k] || {}, d = A.parseD(k), target = k;
+      if (d && !isNaN(d)) {
+        /* k is meant to BE a new moon, so take whichever real one is nearest it. */
+        var prev = A.prevNewMoon(A.addDays(d, 2));
+        if (prev) {
+          var nxt = window.Astronomy.SearchMoonPhase(0, new Date(prev.getTime() + 3600000), 32);
+          var noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
+          var cand = [prev].concat(nxt ? [nxt.date] : []);
+          var best = cand[0], bd = Math.abs(noon - cand[0]);
+          cand.forEach(function (c) { var gap = Math.abs(noon - c); if (gap < bd) { bd = gap; best = c; } });
+          target = A.ymd(best);
+        }
+      }
+      if (target !== k) moved++;
+      if (!out[target]) { out[target] = { intentions: "", release: "" }; }
+      ["intentions", "release"].forEach(function (f) {
+        var add = typeof entry[f] === "string" ? entry[f].trim() : "";
+        if (!add) return;
+        var have = out[target][f];
+        if (!have) out[target][f] = add;
+        else if (have.indexOf(add) === -1) out[target][f] = have + "\n\n" + add;
+      });
+    });
+    /* drop entries that were empty to begin with, so we do not invent blank lunations */
+    Object.keys(out).forEach(function (k) { if (!out[k].intentions && !out[k].release) delete out[k]; });
+    A.state.rituals.moon = out;
+    return moved;
   };
   /* Inspired actions, kept to a known shape so a hand-edited or older file can't break the page. */
   A.cleanActions = function (raw) {
@@ -262,12 +302,44 @@
   function moonNoon(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); }
   /* How far the Moon has travelled from the Sun, 0 at new moon through 360. */
   A.moonElong = function (d) { return window.Astronomy.MoonPhase(moonNoon(d)); };
-  /* Days since the new moon. Same meaning and range as before, measured properly. */
-  A.moonAge = function (d) { return A.moonElong(d) / 360 * SYNODIC; };
+
+  /* The new moon that began the cycle this day belongs to: the last one at or before
+     local noon. Searching a 32-day window can turn up two, so we keep the later. */
+  var nmCache = {};
+  A.prevNewMoon = function (d) {
+    var t = moonNoon(d), ck = t.getTime();
+    if (ck in nmCache) return nmCache[ck];
+    var from = new Date(ck - 31 * 86400000), last = null, guard = 0, q;
+    while (guard++ < 4) {
+      q = window.Astronomy.SearchMoonPhase(0, from, 32);
+      if (!q || q.date > t) break;
+      last = q.date;
+      from = new Date(q.date.getTime() + 3600000);
+    }
+    nmCache[ck] = last;
+    return last;
+  };
+  /* Days since that new moon. The Moon does not travel at a constant rate, so this is
+     the real elapsed time, not the phase angle scaled by an average month. */
+  A.moonAge = function (d) {
+    var p = A.prevNewMoon(d);
+    return p ? (moonNoon(d) - p) / 86400000 : A.moonElong(d) / 360 * SYNODIC;
+  };
+  /* Whether a new or full moon actually falls on this calendar day: "new", "full" or "".
+     Used for calendar markers, which should land on the event, not on the phase it opens. */
+  A.moonEventOn = function (d) {
+    var start = new Date(d.getFullYear(), d.getMonth(), d.getDate()),
+        end = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), q;
+    q = window.Astronomy.SearchMoonPhase(0, start, 1.5);
+    if (q && q.date >= start && q.date < end) return "new";
+    q = window.Astronomy.SearchMoonPhase(180, start, 1.5);
+    if (q && q.date >= start && q.date < end) return "full";
+    return "";
+  };
   A.moonPhase = function (d) {
     var elong = A.moonElong(d), idx = Math.floor(elong / 360 * 8 + 0.5) % 8;
     var lit = window.Astronomy.Illumination(window.Astronomy.Body.Moon, moonNoon(d)).phase_fraction;
-    return { age: elong / 360 * SYNODIC, idx: idx, name: PHASES[idx][0], key: PHASES[idx][1], prompt: PHASES[idx][2], lit: lit };
+    return { age: A.moonAge(d), idx: idx, name: PHASES[idx][0], key: PHASES[idx][1], prompt: PHASES[idx][2], lit: lit };
   };
   /* The next time the Moon reaches a given angle from the Sun:
      0 new, 90 first quarter, 180 full, 270 third quarter. Returns a Date, or null. */

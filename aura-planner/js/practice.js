@@ -287,7 +287,11 @@
     A.save(); A.render();
   };
 
-  function lunationKey(d) { return A.ymd(A.addDays(d, -Math.floor(A.moonAge(d)))); }
+  /* One journal page per lunation, filed under the date that lunation's new moon fell on. */
+  function lunationKey(d) {
+    var p = A.prevNewMoon(d);
+    return A.ymd(p ? p : A.addDays(d, -Math.floor(A.moonAge(d))));
+  }
   function moonSvg(key, size) {
     var svg = A.stickerSvg ? A.stickerSvg(key) : "";
     return '<span class="moon-art" style="width:' + size + 'px;height:' + size + 'px">' + svg + "</span>";

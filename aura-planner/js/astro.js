@@ -288,7 +288,9 @@
     ["Melbourne", "Australia", -37.8136, 144.9631, "Australia/Melbourne"], ["Brisbane", "Australia", -27.4698, 153.0251, "Australia/Brisbane"],
     ["Perth", "Australia", -31.9505, 115.8605, "Australia/Perth"], ["Auckland", "New Zealand", -36.8485, 174.7633, "Pacific/Auckland"]
   ];
-  var ZONES = ["UTC", "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Anchorage", "Pacific/Honolulu", "America/Toronto", "America/Sao_Paulo", "America/Mexico_City", "Europe/London", "Europe/Paris", "Europe/Berlin", "Europe/Madrid", "Europe/Rome", "Europe/Moscow", "Africa/Cairo", "Africa/Johannesburg", "Asia/Dubai", "Asia/Kolkata", "Asia/Bangkok", "Asia/Shanghai", "Asia/Tokyo", "Australia/Sydney", "Pacific/Auckland"];
+  /* IANA zones offered for a hand-entered birth place. Wide enough that a customer can
+     pick their own zone rather than a neighbour with a different DST history. */
+  var ZONES = ["UTC", "America/St_Johns", "America/Halifax", "America/New_York", "America/Toronto", "America/Detroit", "America/Chicago", "America/Winnipeg", "America/Mexico_City", "America/Denver", "America/Edmonton", "America/Phoenix", "America/Los_Angeles", "America/Vancouver", "America/Anchorage", "Pacific/Honolulu", "America/Guatemala", "America/Panama", "America/Havana", "America/Jamaica", "America/Puerto_Rico", "America/Bogota", "America/Lima", "America/Caracas", "America/La_Paz", "America/Santiago", "America/Argentina/Buenos_Aires", "America/Montevideo", "America/Sao_Paulo", "Atlantic/Reykjavik", "Europe/Dublin", "Europe/Lisbon", "Europe/London", "Europe/Amsterdam", "Europe/Brussels", "Europe/Paris", "Europe/Madrid", "Europe/Berlin", "Europe/Zurich", "Europe/Rome", "Europe/Vienna", "Europe/Prague", "Europe/Copenhagen", "Europe/Oslo", "Europe/Stockholm", "Europe/Helsinki", "Europe/Warsaw", "Europe/Budapest", "Europe/Belgrade", "Europe/Athens", "Europe/Bucharest", "Europe/Sofia", "Europe/Kyiv", "Europe/Riga", "Europe/Vilnius", "Europe/Tallinn", "Europe/Istanbul", "Europe/Moscow", "Africa/Casablanca", "Africa/Algiers", "Africa/Tunis", "Africa/Lagos", "Africa/Accra", "Africa/Abidjan", "Africa/Cairo", "Africa/Khartoum", "Africa/Addis_Ababa", "Africa/Nairobi", "Africa/Kampala", "Africa/Dar_es_Salaam", "Africa/Kinshasa", "Africa/Luanda", "Africa/Harare", "Africa/Johannesburg", "Asia/Jerusalem", "Asia/Beirut", "Asia/Amman", "Asia/Damascus", "Asia/Baghdad", "Asia/Riyadh", "Asia/Kuwait", "Asia/Qatar", "Asia/Dubai", "Asia/Tehran", "Asia/Baku", "Asia/Tbilisi", "Asia/Yerevan", "Asia/Karachi", "Asia/Tashkent", "Asia/Kabul", "Asia/Kolkata", "Asia/Colombo", "Asia/Kathmandu", "Asia/Dhaka", "Asia/Yangon", "Asia/Bangkok", "Asia/Ho_Chi_Minh", "Asia/Jakarta", "Asia/Kuala_Lumpur", "Asia/Singapore", "Asia/Manila", "Asia/Hong_Kong", "Asia/Taipei", "Asia/Shanghai", "Asia/Seoul", "Asia/Tokyo", "Asia/Almaty", "Asia/Novosibirsk", "Asia/Vladivostok", "Australia/Perth", "Australia/Darwin", "Australia/Adelaide", "Australia/Brisbane", "Australia/Sydney", "Australia/Melbourne", "Australia/Hobart", "Pacific/Auckland", "Pacific/Fiji", "Pacific/Guam", "Pacific/Port_Moresby", "Pacific/Tongatapu"];
 
   function birthForm(b) {
     var pl = b && b.place, pick = "other";
@@ -324,6 +326,12 @@
     var head = A.head("Align", 'Birth <span class="soft">chart</span>', "Your natal chart is the sky as it was the moment you were born. Use it as a mirror for reflection, not as a prediction of what will happen.");
     if (!b) return head + A.card("Your birth details", birthForm(null), { icon: "sun", tone: "butter" });
     var ch = natal(b), lat = b.place.lat, flags = lastChartNotes;
+    /* Say plainly which house system produced these cusps, so the twelve houses are never
+       read as Placidus when the chart quietly fell back to equal houses. */
+    var hsName = flags.houseFallback ? "Equal" : "Placidus";
+    var hsSub = flags.houseFallback
+      ? "Equal houses, measured from the Ascendant. Placidus has no solution this far north or south."
+      : "Placidus house system, the most widely used in modern Western astrology.";
     var notes = [];
     if (b.unknownTime) notes.push("Birth time unknown: the chart uses 12:00 noon. Your Rising sign and houses are approximate.");
     if (flags.outOfRange) notes.push("This birth year is outside " + YEAR_MIN + "–" + YEAR_MAX + ", the range the position tables are checked against. The placements are still shown, but treat them as approximate.");
@@ -351,12 +359,12 @@
     return head +
       '<div class="grid">' +
         '<div class="c12">' + A.card("Your chart", '<div class="birth-wheel-wrap">' + wheel(ch) + "</div>" +
-          '<p class="small muted" style="text-align:center;margin:8px 0 0">' + esc(b.date) + (b.unknownTime ? "" : " at " + esc(b.time)) + " · " + esc(b.place.name) + " · ASC " + ch.asc.sign + " " + dms(ch.asc.deg) + " · MC " + ch.mc.sign + " " + dms(ch.mc.deg) + "</p>", { icon: "compass", tint: "grad" }) + "</div>" +
+          '<p class="small muted" style="text-align:center;margin:8px 0 0">' + esc(b.date) + (b.unknownTime ? "" : " at " + esc(b.time)) + " · " + esc(b.place.name) + " · ASC " + ch.asc.sign + " " + dms(ch.asc.deg) + " · MC " + ch.mc.sign + " " + dms(ch.mc.deg) + " · " + hsName + " houses</p>", { icon: "compass", tint: "grad" }) + "</div>" +
         (notes.length ? '<div class="c12">' + A.card("Good to know", '<ul class="insights" style="margin:0">' + notes.map(function (n) { return '<li class="li"><span class="li-text">' + esc(n) + "</span></li>"; }).join("") + "</ul>", { icon: "eye", tone: "" }) + "</div>" : "") +
         big +
         '<div class="c6">' + A.card("Everyday placements", '<ul class="list" style="margin:0">' + lumin + others + "</ul>", { icon: "star", tone: "mint" }) + "</div>" +
         '<div class="c6">' + A.card("Aspects", '<ul class="list" style="margin:0">' + aspects + "</ul>", { icon: "sparkle", tone: "sky" }) + "</div>" +
-        '<div class="c12">' + A.card("The twelve houses", '<ul class="list" style="margin:0">' + houseList.join("") + "</ul>", { icon: "home", tone: "" }) + "</div>" +
+        '<div class="c12">' + A.card("The twelve houses", '<ul class="list" style="margin:0">' + houseList.join("") + "</ul>", { icon: "home", tone: "", sub: hsSub }) + "</div>" +
         '<div class="c12">' + A.card("Your details", birthForm(b), { icon: "feather", tone: "" }) + "</div>" +
       "</div>";
   };
