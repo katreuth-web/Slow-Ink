@@ -1,0 +1,52 @@
+ENGINE: chromium 153.0.8010.12
+
+--- 1. Lunar age is real elapsed time
+PASS  moonAge equals true days since the preceding new moon
+      mismatches: 0
+PASS  age always within one real cycle
+      range 0.042 .. 29.104
+    largest difference from the old average-cycle figure: 0.9060 days
+PASS  and it genuinely differs from the old approximation
+
+--- 2. The moon journal files one page per lunation
+    900 days collapse to 32 journal keys (expected about 30)
+    days per key: min 4, max 30
+PASS  one key per lunation, not two (the old code produced 62)
+PASS  no key spans more than a month
+PASS  every journal key is itself a real new-moon date
+      all are
+
+--- 3. Migrating an older customer journal
+    keys after migration: 2023-12-12, 2024-01-11, not-a-date
+PASS  every piece of written text survives
+      kept 5 of 5
+PASS  the split December lunation is merged into one page
+      2023-12-12
+PASS  an entry that was blank to begin with is not resurrected
+PASS  running the migration twice changes nothing
+      {"moved":0,"same":true}
+
+--- 4. Calendar markers
+    400 days: 14 new moons, 13 full moons
+    markers drawn: 14 new, 13 full
+PASS  exactly one new-moon marker per new moon, on the right day
+PASS  exactly one full-moon marker per full moon, on the right day
+    rendered months: {"2026-12":{"n":1,"f":1},"2027-01":{"n":1,"f":1},"2027-06":{"n":2,"f":1}}
+PASS  each rendered month shows one marker per event (was 4 rings for 1 new moon)
+
+--- 5. House system is named on the chart
+PASS  London: chart footer says "Placidus houses"
+PASS  London: the twelve-houses card explains the system
+PASS  Tromso: chart footer says "Equal houses"
+PASS  Tromso: the twelve-houses card explains the system
+
+--- 6. Time zone coverage
+    {"count":121,"selected":"Europe/Oslo","hasOslo":true}
+PASS  the dropdown now offers a wide list
+      121 zones
+PASS  Europe/Oslo is present
+PASS  and Tromso now shows its own zone, not UTC
+PASS  no JavaScript errors
+      none
+
+chromium: 21 passed, 0 failed
