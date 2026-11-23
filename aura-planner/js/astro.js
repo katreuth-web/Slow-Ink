@@ -288,15 +288,37 @@
     ["Melbourne", "Australia", -37.8136, 144.9631, "Australia/Melbourne"], ["Brisbane", "Australia", -27.4698, 153.0251, "Australia/Brisbane"],
     ["Perth", "Australia", -31.9505, 115.8605, "Australia/Perth"], ["Auckland", "New Zealand", -36.8485, 174.7633, "Pacific/Auckland"]
   ];
-  /* IANA zones offered for a hand-entered birth place. Wide enough that a customer can
-     pick their own zone rather than a neighbour with a different DST history. */
+  /* Common zones, shown first. The full list comes from the browser's own time zone
+     database, so no customer has to settle for a neighbour whose daylight-saving
+     history differs from their birth place's. */
   var ZONES = ["UTC", "America/St_Johns", "America/Halifax", "America/New_York", "America/Toronto", "America/Detroit", "America/Chicago", "America/Winnipeg", "America/Mexico_City", "America/Denver", "America/Edmonton", "America/Phoenix", "America/Los_Angeles", "America/Vancouver", "America/Anchorage", "Pacific/Honolulu", "America/Guatemala", "America/Panama", "America/Havana", "America/Jamaica", "America/Puerto_Rico", "America/Bogota", "America/Lima", "America/Caracas", "America/La_Paz", "America/Santiago", "America/Argentina/Buenos_Aires", "America/Montevideo", "America/Sao_Paulo", "Atlantic/Reykjavik", "Europe/Dublin", "Europe/Lisbon", "Europe/London", "Europe/Amsterdam", "Europe/Brussels", "Europe/Paris", "Europe/Madrid", "Europe/Berlin", "Europe/Zurich", "Europe/Rome", "Europe/Vienna", "Europe/Prague", "Europe/Copenhagen", "Europe/Oslo", "Europe/Stockholm", "Europe/Helsinki", "Europe/Warsaw", "Europe/Budapest", "Europe/Belgrade", "Europe/Athens", "Europe/Bucharest", "Europe/Sofia", "Europe/Kyiv", "Europe/Riga", "Europe/Vilnius", "Europe/Tallinn", "Europe/Istanbul", "Europe/Moscow", "Africa/Casablanca", "Africa/Algiers", "Africa/Tunis", "Africa/Lagos", "Africa/Accra", "Africa/Abidjan", "Africa/Cairo", "Africa/Khartoum", "Africa/Addis_Ababa", "Africa/Nairobi", "Africa/Kampala", "Africa/Dar_es_Salaam", "Africa/Kinshasa", "Africa/Luanda", "Africa/Harare", "Africa/Johannesburg", "Asia/Jerusalem", "Asia/Beirut", "Asia/Amman", "Asia/Damascus", "Asia/Baghdad", "Asia/Riyadh", "Asia/Kuwait", "Asia/Qatar", "Asia/Dubai", "Asia/Tehran", "Asia/Baku", "Asia/Tbilisi", "Asia/Yerevan", "Asia/Karachi", "Asia/Tashkent", "Asia/Kabul", "Asia/Kolkata", "Asia/Colombo", "Asia/Kathmandu", "Asia/Dhaka", "Asia/Yangon", "Asia/Bangkok", "Asia/Ho_Chi_Minh", "Asia/Jakarta", "Asia/Kuala_Lumpur", "Asia/Singapore", "Asia/Manila", "Asia/Hong_Kong", "Asia/Taipei", "Asia/Shanghai", "Asia/Seoul", "Asia/Tokyo", "Asia/Almaty", "Asia/Novosibirsk", "Asia/Vladivostok", "Australia/Perth", "Australia/Darwin", "Australia/Adelaide", "Australia/Brisbane", "Australia/Sydney", "Australia/Melbourne", "Australia/Hobart", "Pacific/Auckland", "Pacific/Fiji", "Pacific/Guam", "Pacific/Port_Moresby", "Pacific/Tongatapu"];
+
+  /* Every zone this browser's time zone database knows, with the common ones first.
+     Older browsers without Intl.supportedValuesOf fall back to the common list alone. */
+  function allZones() {
+    var all = [];
+    try {
+      if (typeof Intl.supportedValuesOf === "function") all = Intl.supportedValuesOf("timeZone") || [];
+    } catch (e) { all = []; }
+    return all.length ? all : ZONES;
+  }
+  function zoneOptions(selected) {
+    function opt(z) {
+      return '<option value="' + esc(z) + '"' + (selected === z ? " selected" : "") + ">" + esc(z) + "</option>";
+    }
+    var all = allZones(), rest = all.filter(function (z) { return ZONES.indexOf(z) === -1; });
+    /* a saved zone this browser does not list must still appear, or it would silently change */
+    if (selected && all.indexOf(selected) === -1 && ZONES.indexOf(selected) === -1) rest.unshift(selected);
+    var html = '<optgroup label="Common">' + ZONES.map(opt).join("") + "</optgroup>";
+    if (rest.length) html += '<optgroup label="All time zones">' + rest.sort().map(opt).join("") + "</optgroup>";
+    return html;
+  }
 
   function birthForm(b) {
     var pl = b && b.place, pick = "other";
     CITIES.forEach(function (c, i) { if (pl && c[0] + ", " + c[1] === pl.name && c[2] === pl.lat) pick = String(i); });
     var opts = CITIES.map(function (c, i) { return '<option value="' + i + '"' + (pick === String(i) ? " selected" : "") + ">" + esc(c[0] + ", " + c[1]) + "</option>"; }).join("");
-    var zones = ZONES.map(function (z) { return '<option value="' + z + '"' + (pl && pl.tz === z && pick === "other" ? " selected" : "") + ">" + esc(z) + "</option>"; }).join("");
+    var zones = zoneOptions(pl && pick === "other" ? pl.tz : "");
     var manual = pick === "other";
     return '<div class="grid">' +
       '<div class="c4"><label class="lbl" for="birth-date">Date of birth</label><input class="field" type="date" id="birth-date" value="' + esc(b ? b.date : "") + '"></div>' +

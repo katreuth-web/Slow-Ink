@@ -323,7 +323,11 @@
         '<label class="lbl">Full moon: what I’m releasing and celebrating</label>' + A.textarea("rituals.moon." + key + ".release", 'rows="4" placeholder="What I’m ready to let go of, and what has grown…"', "lined"), { icon: "pen", tone: "sky" }) +
         (past.length ? A.card("Earlier moons", past.map(function (k) {
           var m = A.state.rituals.moon[k];
-          return '<div class="inner" style="margin-bottom:8px"><span class="badge grey">' + esc(A.fmtDay(A.parseD(k), { month: "short", day: "numeric", year: "numeric" })) + "</span>" + (m.intentions ? '<p class="small" style="margin:6px 0 0"><b>Calling in:</b> ' + esc(m.intentions) + "</p>" : "") + (m.release ? '<p class="small" style="margin:4px 0 0"><b>Releasing:</b> ' + esc(m.release) + "</p>" : "") + "</div>";
+          var kd = A.parseD(k);
+          /* a key that is not a date still shows its writing, labelled with the raw key,
+             rather than taking the whole page down with it */
+          var label = kd ? A.fmtDay(kd, { month: "short", day: "numeric", year: "numeric" }) : k;
+          return '<div class="inner" style="margin-bottom:8px"><span class="badge grey">' + esc(label) + "</span>" + (m.intentions ? '<p class="small" style="margin:6px 0 0"><b>Calling in:</b> ' + esc(m.intentions) + "</p>" : "") + (m.release ? '<p class="small" style="margin:4px 0 0"><b>Releasing:</b> ' + esc(m.release) + "</p>" : "") + "</div>";
         }).join(""), { icon: "book", tone: "butter" }) : "") +
       "</div></div>";
   }

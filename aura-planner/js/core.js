@@ -110,36 +110,63 @@
      end up split across two entries. Re-file every entry under the real new-moon date and
      merge anything that was split. Runs on load and after a backup is restored; once the
      keys are right it finds nothing to do. Text is never dropped. */
+  /* The date a saved key was meant to name: the real new moon nearest it. A key that is
+     not a date at all cannot be placed on the moon timeline, so it is left exactly as it
+     is - the text is never moved under a date it does not belong to. */
+  function correctedMoonKey(k) {
+    var d = A.parseD(k);
+    if (!d || isNaN(d)) return k;
+    var prev = A.prevNewMoon(A.addDays(d, 2));
+    if (!prev) return k;
+    var nxt = window.Astronomy.SearchMoonPhase(0, new Date(prev.getTime() + 3600000), 32);
+    var noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
+    var best = prev, bd = Math.abs(noon - prev);
+    if (nxt && Math.abs(noon - nxt.date) < bd) best = nxt.date;
+    return A.ymd(best);
+  }
+
   A.repairMoonKeys = function () {
     var moon = A.state && A.state.rituals && A.state.rituals.moon;
     if (!moon || !window.Astronomy) return 0;
-    var keys = Object.keys(moon), moved = 0, out = {};
-    keys.forEach(function (k) {
-      var entry = moon[k] || {}, d = A.parseD(k), target = k;
-      if (d && !isNaN(d)) {
-        /* k is meant to BE a new moon, so take whichever real one is nearest it. */
-        var prev = A.prevNewMoon(A.addDays(d, 2));
-        if (prev) {
-          var nxt = window.Astronomy.SearchMoonPhase(0, new Date(prev.getTime() + 3600000), 32);
-          var noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
-          var cand = [prev].concat(nxt ? [nxt.date] : []);
-          var best = cand[0], bd = Math.abs(noon - cand[0]);
-          cand.forEach(function (c) { var gap = Math.abs(noon - c); if (gap < bd) { bd = gap; best = c; } });
-          target = A.ymd(best);
-        }
-      }
+    var moved = 0, groups = {}, order = [];
+    Object.keys(moon).forEach(function (k) {
+      var entry = moon[k];
+      if (!entry || typeof entry !== "object") return;
+      var target = correctedMoonKey(k);
       if (target !== k) moved++;
-      if (!out[target]) { out[target] = { intentions: "", release: "" }; }
-      ["intentions", "release"].forEach(function (f) {
-        var add = typeof entry[f] === "string" ? entry[f].trim() : "";
-        if (!add) return;
-        var have = out[target][f];
-        if (!have) out[target][f] = add;
-        else if (have.indexOf(add) === -1) out[target][f] = have + "\n\n" + add;
-      });
+      if (!groups[target]) { groups[target] = []; order.push(target); }
+      groups[target].push(entry);
     });
-    /* drop entries that were empty to begin with, so we do not invent blank lunations */
-    Object.keys(out).forEach(function (k) { if (!out[k].intentions && !out[k].release) delete out[k]; });
+    var out = {};
+    order.forEach(function (target) {
+      var entries = groups[target], merged = {}, fields = [];
+      /* carry every field these entries hold, not only the two the page writes today,
+         so a field added later is never quietly dropped by this migration */
+      entries.forEach(function (e) {
+        Object.keys(e).forEach(function (f) { if (fields.indexOf(f) === -1) fields.push(f); });
+      });
+      fields.forEach(function (f) {
+        var parts = [], other;
+        entries.forEach(function (e) {
+          var v = e[f];
+          if (typeof v === "string") {
+            /* collapse only entries that are word-for-word identical. One piece of writing
+               containing another is still two pieces of writing, and both are kept. */
+            var t = v.trim();
+            if (t && parts.indexOf(t) === -1) parts.push(t);
+          } else if (v !== undefined && other === undefined) other = v;
+        });
+        if (parts.length) merged[f] = parts.join("\n\n");
+        else if (other !== undefined) merged[f] = other;
+        else merged[f] = "";
+      });
+      var hasContent = fields.some(function (f) {
+        var v = merged[f];
+        return typeof v === "string" ? v !== "" : v !== undefined && v !== null;
+      });
+      /* never invent a blank lunation out of an entry that was already empty */
+      if (hasContent) out[target] = merged;
+    });
     A.state.rituals.moon = out;
     return moved;
   };
