@@ -1,0 +1,41 @@
+ENGINE: chromium 153.0.8010.12
+
+    {"total":425,"groups":[{"label":"Common","n":121},{"label":"All time zones","n":304}],"selected":"Asia/Jayapura","browserKnows":418}
+PASS  every zone the browser knows is offered
+      425 options vs 418 known to the engine
+PASS  common zones are grouped first
+      [{"label":"Common","n":121},{"label":"All time zones","n":304}]
+PASS  a zone outside the common list is selected correctly
+PASS  every significant omission found earlier is now usable
+      all 20 usable
+PASS  an unrecognised saved zone is kept, not silently replaced
+      {"value":"Mars/Olympus_Mons","stillSaved":"Mars/Olympus_Mons"}
+    Ascendant at noon in Indianapolis, by the zone chosen:
+      July 1985    Indiana 181.192  Chicago 181.192  New York 169.153
+      January 1985 Indiana 23.283  Chicago 45.765  New York 23.283
+PASS  July 1985: Indiana differs from New York, because Indiana did not move its clocks
+PASS  July 1985: Indiana matches Chicago - correct, EST and CDT are both UTC-5
+PASS  January 1985: Indiana now differs from Chicago, as EST and CST diverge
+PASS  January 1985: Indiana matches New York, both on EST
+PASS  no JavaScript errors
+      none
+
+chromium: 10 passed, 0 failed
+
+=== coverage analysis of the 121 curated zones (before the full-list change) ===
+IANA zones known to this engine: 418
+zones offered by Aura: 121
+distinct offset histories Aura can express: 104 
+
+IANA zones whose offset history NO offered zone reproduces: 198
+  Africa (9): Africa/Bissau, Africa/Ceuta, Africa/El_Aaiun, Africa/Juba, Africa/Monrovia, Africa/Ndjamena, Africa/Sao_Tome, Africa/Tripoli, Africa/Windhoek
+  America (83): America/Adak, America/Araguaina, America/Asuncion, America/Bahia, America/Bahia_Banderas, America/Barbados, America/Belem, America/Belize, America/Boa_Vista, America/Boise, America/Cambridge_Bay, America/Campo_Grande, America/Cancun, America/Cayenne, America/Chihuahua, America/Ciudad_Juarez, America/Costa_Rica, America/Coyhaique, America/Cuiaba, America/Danmarkshavn, America/Dawson, America/Dawson_Creek, America/Eirunepe, America/El_Salvador, America/Fort_Nelson, America/Fortaleza, America/Glace_Bay, America/Godthab, America/Goose_Bay, America/Grand_Turk, America/Guayaquil, America/Guyana, America/Hermosillo, America/Indiana/Knox, America/Indiana/Marengo, America/Indiana/Petersburg, America/Indiana/Tell_City, America/Indiana/Vevay, America/Indiana/Vincennes, America/Indiana/Winamac, America/Indianapolis, America/Inuvik, America/Iqaluit, America/Juneau, America/Kentucky/Monticello, America/Louisville, America/Maceio, America/Managua, America/Manaus, America/Martinique, America/Matamoros, America/Mazatlan, America/Menominee, America/Merida, America/Metlakatla, America/Miquelon, America/Moncton, America/Monterrey, America/Nome, America/Noronha, America/North_Dakota/Beulah, America/North_Dakota/Center, America/North_Dakota/New_Salem, America/Ojinaga, America/Paramaribo, America/Port-au-Prince, America/Porto_Velho, America/Punta_Arenas, America/Rankin_Inlet, America/Recife, America/Regina, America/Resolute, America/Rio_Branco, America/Santarem, America/Santo_Domingo, America/Scoresbysund, America/Sitka, America/Swift_Current, America/Tegucigalpa, America/Thule, America/Tijuana, America/Whitehorse, America/Yakutat
+  Antarctica (8): Antarctica/Casey, Antarctica/Davis, Antarctica/Macquarie, Antarctica/Mawson, Antarctica/Palmer, Antarctica/Rothera, Antarctica/Troll, Antarctica/Vostok
+  Asia (42): Asia/Anadyr, Asia/Aqtau, Asia/Aqtobe, Asia/Ashgabat, Asia/Atyrau, Asia/Barnaul, Asia/Bishkek, Asia/Brunei, Asia/Chita, Asia/Dili, Asia/Dushanbe, Asia/Famagusta, Asia/Gaza, Asia/Hebron, Asia/Hovd, Asia/Irkutsk, Asia/Jayapura, Asia/Kamchatka, Asia/Khandyga, Asia/Krasnoyarsk, Asia/Kuching, Asia/Macau, Asia/Magadan, Asia/Makassar, Asia/Nicosia, Asia/Novokuznetsk, Asia/Omsk, Asia/Oral, Asia/Pontianak, Asia/Pyongyang, Asia/Qostanay, Asia/Qyzylorda, Asia/Sakhalin, Asia/Samarkand, Asia/Srednekolymsk, Asia/Thimphu, Asia/Tomsk, Asia/Ulaanbaatar, Asia/Urumqi, Asia/Ust-Nera, Asia/Yakutsk, Asia/Yekaterinburg
+  Atlantic (8): Atlantic/Azores, Atlantic/Bermuda, Atlantic/Canary, Atlantic/Cape_Verde, Atlantic/Faeroe, Atlantic/Madeira, Atlantic/South_Georgia, Atlantic/Stanley
+  Australia (2): Australia/Eucla, Australia/Lord_Howe
+  Europe (13): Europe/Andorra, Europe/Astrakhan, Europe/Chisinau, Europe/Gibraltar, Europe/Kaliningrad, Europe/Kirov, Europe/Minsk, Europe/Samara, Europe/Saratov, Europe/Simferopol, Europe/Tirane, Europe/Ulyanovsk, Europe/Volgograd
+  Indian (4): Indian/Chagos, Indian/Kerguelen, Indian/Maldives, Indian/Mauritius
+  Pacific (29): Pacific/Apia, Pacific/Bougainville, Pacific/Chatham, Pacific/Easter, Pacific/Efate, Pacific/Enderbury, Pacific/Fakaofo, Pacific/Funafuti, Pacific/Galapagos, Pacific/Gambier, Pacific/Guadalcanal, Pacific/Kiritimati, Pacific/Kosrae, Pacific/Kwajalein, Pacific/Majuro, Pacific/Marquesas, Pacific/Midway, Pacific/Nauru, Pacific/Niue, Pacific/Norfolk, Pacific/Noumea, Pacific/Pago_Pago, Pacific/Pitcairn, Pacific/Ponape, Pacific/Rarotonga, Pacific/Tahiti, Pacific/Tarawa, Pacific/Wake, Pacific/Wallis
+
+of those, ones covering a sizeable population: Australia/Eucla (tiny), Australia/Lord_Howe (Lord Howe I.), Pacific/Chatham (Chatham Is.)
