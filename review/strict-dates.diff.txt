@@ -1,0 +1,101 @@
+commit f1e6ca09fff1fde8ff1c9437532e50debead83b3
+author Claude
+date   2026-11-26T22:14:15+00:00
+
+Aura: reject impossible dates instead of rolling them forward
+
+A stored key is matched by shape - four digits, two, two - and then handed
+to the Date constructor, which does not reject an impossible date but
+counts forward from it. 2024-13-45 became 14 February 2025, so a corrupted
+or hand-edited key was silently treated as a real day two weeks away. The
+import filter checks the same shape, so such a key could arrive in a
+backup file.
+
+A.parseD now confirms the date it built is the one it was asked for, and
+returns nothing when it is not. The moon-journal migration therefore leaves
+an impossible key alone rather than relocating its writing.
+
+Six places format a stored date straight from A.parseD with no guard, so
+stricter parsing would have turned a bad key into a blank page - the same
+failure fixed in the journal list last commit. A.fmtDay now returns an
+empty string for a missing or invalid date rather than throwing, which
+covers those six and anything added later.
+
+Checked across the ten pages that format stored dates, with an impossible
+date planted in moon journals, gratitude, signs, manifestations, check-ins,
+events, scripts and visualisation sessions: every page renders the same
+length as with clean data, none shows "Invalid Date", and the writing
+stays visible.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2
+
+
+ aura-planner/js/core.js | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+commit f1e6ca09fff1fde8ff1c9437532e50debead83b3
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Nov 26 22:14:15 2026 +0000
+
+    Aura: reject impossible dates instead of rolling them forward
+    
+    A stored key is matched by shape - four digits, two, two - and then handed
+    to the Date constructor, which does not reject an impossible date but
+    counts forward from it. 2024-13-45 became 14 February 2025, so a corrupted
+    or hand-edited key was silently treated as a real day two weeks away. The
+    import filter checks the same shape, so such a key could arrive in a
+    backup file.
+    
+    A.parseD now confirms the date it built is the one it was asked for, and
+    returns nothing when it is not. The moon-journal migration therefore leaves
+    an impossible key alone rather than relocating its writing.
+    
+    Six places format a stored date straight from A.parseD with no guard, so
+    stricter parsing would have turned a bad key into a blank page - the same
+    failure fixed in the journal list last commit. A.fmtDay now returns an
+    empty string for a missing or invalid date rather than throwing, which
+    covers those six and anything added later.
+    
+    Checked across the ten pages that format stored dates, with an impossible
+    date planted in moon journals, gratitude, signs, manifestations, check-ins,
+    events, scripts and visualisation sessions: every page renders the same
+    length as with clean data, none shows "Invalid Date", and the writing
+    stays visible.
+    
+    Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2
+
+diff --git a/aura-planner/js/core.js b/aura-planner/js/core.js
+index e29a72e..74a4f1c 100644
+--- a/aura-planner/js/core.js
++++ b/aura-planner/js/core.js
+@@ -20,7 +20,14 @@
+   A.ym = function (d) { return d.getFullYear() + "-" + A.pad(d.getMonth() + 1); };
+   A.parseD = function (s) {
+     var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(s || "");
+-    return m ? new Date(+m[1], +m[2] - 1, m[3] ? +m[3] : 1) : null;
++    if (!m) return null;
++    var y = +m[1], mo = +m[2], dy = m[3] ? +m[3] : 1;
++    var d = new Date(y, mo - 1, dy);
++    /* The regex only checks the shape. JavaScript accepts an impossible date and counts
++       forward from it - 2024-13-45 silently becomes 14 February 2025 - so check the date
++       it built is the one that was asked for, and treat anything else as no date at all. */
++    if (d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== dy) return null;
++    return d;
+   };
+   A.today = function () { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+   A.todayKey = function () { return A.ymd(A.today()); };
+@@ -35,7 +42,12 @@
+     return Math.ceil(((t - y0) / 864e5 + 1) / 7);
+   };
+   A.daysIn = function (y, m) { return new Date(y, m + 1, 0).getDate(); };
+-  A.fmtDay = function (d, opts) { return d.toLocaleDateString(undefined, opts || { weekday: "long", month: "long", day: "numeric" }); };
++  /* Tolerates a missing or invalid date: callers that format a stored key should show
++     nothing rather than take their whole page down. */
++  A.fmtDay = function (d, opts) {
++    if (!d || isNaN(d)) return "";
++    return d.toLocaleDateString(undefined, opts || { weekday: "long", month: "long", day: "numeric" });
++  };
+   A.money = function (n) {
+     var cur = (A.state && A.state.finance && A.state.finance.currency) || "$";
+     return (n < 0 ? "−" : "") + cur + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });

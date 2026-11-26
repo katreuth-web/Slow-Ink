@@ -1,0 +1,39 @@
+ENGINE: chromium 153.0.8010.12
+
+--- 1. Impossible dates are rejected
+PASS  every impossible or malformed key is rejected
+      rejected 11 of 11: 2024-13-45, 2024-02-30, 2023-02-29, 2024-00-10, 2024-01-00, 2024-01-32, 2024-04-31, 2024-13-01, not-a-date, , 2024-1-5
+PASS  real dates still parse, leap days included
+      2024-02-29->2024-02-29  2023-02-28->2023-02-28  2024-12-31->2024-12-31  2024-01-01->2024-01-01  2024-04-30->2024-04-30  2024-11->2024-11-01
+
+--- 2. Formatting a missing date
+    {"nullDate":"\"\"","badDate":"\"\"","realDate":"Mar 4, 2026"}
+PASS  returns empty rather than throwing
+PASS  and still formats a real date normally
+      Mar 4, 2026
+
+--- 3. Migration no longer relocates an impossible key
+    keys: ["2024-13-45"]
+PASS  the key stays put instead of moving to 2025-02-28
+PASS  and the writing is untouched
+
+--- 4. Pages that format stored dates
+    #/home                  1130 ->  1130 chars  InvalidDate:false  NaN/undefined:false
+    #/planner               1428 ->  1428 chars  InvalidDate:false  NaN/undefined:false
+    #/manifest               922 ->   922 chars  InvalidDate:false  NaN/undefined:false
+    #/align                 1428 ->  1428 chars  InvalidDate:false  NaN/undefined:false
+    #/notebook               191 ->   191 chars  InvalidDate:false  NaN/undefined:false
+    #/insights              1428 ->  1428 chars  InvalidDate:false  NaN/undefined:false
+    #/rituals/moon           808 ->   803 chars  InvalidDate:false  NaN/undefined:false
+    #/rituals/gratitude      595 ->   595 chars  InvalidDate:false  NaN/undefined:false
+    #/rituals/signs          609 ->   613 chars  InvalidDate:false  NaN/undefined:false
+    #/month/2026-12         1421 ->  1421 chars  InvalidDate:false  NaN/undefined:false
+PASS  no page loses content because of the bad data
+      all at or above baseline
+PASS  and none shows "Invalid Date", NaN or undefined
+      all clean
+PASS  the journal entry under the impossible key is still shown to the customer
+PASS  no JavaScript errors
+      none
+
+chromium: 10 passed, 0 failed
