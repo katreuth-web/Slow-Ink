@@ -20,7 +20,14 @@
   A.ym = function (d) { return d.getFullYear() + "-" + A.pad(d.getMonth() + 1); };
   A.parseD = function (s) {
     var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(s || "");
-    return m ? new Date(+m[1], +m[2] - 1, m[3] ? +m[3] : 1) : null;
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], dy = m[3] ? +m[3] : 1;
+    var d = new Date(y, mo - 1, dy);
+    /* The regex only checks the shape. JavaScript accepts an impossible date and counts
+       forward from it - 2024-13-45 silently becomes 14 February 2025 - so check the date
+       it built is the one that was asked for, and treat anything else as no date at all. */
+    if (d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== dy) return null;
+    return d;
   };
   A.today = function () { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
   A.todayKey = function () { return A.ymd(A.today()); };
@@ -35,7 +42,12 @@
     return Math.ceil(((t - y0) / 864e5 + 1) / 7);
   };
   A.daysIn = function (y, m) { return new Date(y, m + 1, 0).getDate(); };
-  A.fmtDay = function (d, opts) { return d.toLocaleDateString(undefined, opts || { weekday: "long", month: "long", day: "numeric" }); };
+  /* Tolerates a missing or invalid date: callers that format a stored key should show
+     nothing rather than take their whole page down. */
+  A.fmtDay = function (d, opts) {
+    if (!d || isNaN(d)) return "";
+    return d.toLocaleDateString(undefined, opts || { weekday: "long", month: "long", day: "numeric" });
+  };
   A.money = function (n) {
     var cur = (A.state && A.state.finance && A.state.finance.currency) || "$";
     return (n < 0 ? "−" : "") + cur + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
