@@ -48,6 +48,27 @@
   function num(v, lo, hi, d) { v = typeof v === "number" && isFinite(v) ? v : (d == null ? lo : d); return Math.max(lo, Math.min(hi, v)); }
   function arr(v, max) { return Array.isArray(v) ? v.slice(0, max || 2000) : []; }
   function dkey(v) { return typeof v === "string" && DKEY.test(v) ? v : ""; }
+  /* One moon-journal entry. The two fields the app writes today are always present;
+     any other field a newer version saved is carried through rather than dropped, so a
+     backup written by a later version does not come back thinner than it went out. */
+  function moonEntry(raw) {
+    var out = { intentions: str(raw.intentions, 6000), release: str(raw.release, 6000) };
+    Object.keys(raw).slice(0, 24).forEach(function (f) {
+      if (f === "intentions" || f === "release" || f === "__proto__" || f === "constructor" || f === "prototype") return;
+      if (f.length > 40) return;
+      var v = raw[f];
+      if (typeof v === "string") out[f] = v.slice(0, 6000);
+      else if (typeof v === "number" && isFinite(v)) out[f] = v;
+      else if (typeof v === "boolean") out[f] = v;
+      else if (Array.isArray(v)) {
+        out[f] = v.slice(0, 50).filter(function (x) {
+          return typeof x === "string" || typeof x === "boolean" || (typeof x === "number" && isFinite(x));
+        }).map(function (x) { return typeof x === "string" ? x.slice(0, 2000) : x; });
+      }
+    });
+    return out;
+  }
+
   /* Plain data only: no prototype tricks, colours checked, strings capped. Used for the lightly structured parts. */
   function plain(v, depth) {
     if (depth > 6) return null;
@@ -180,7 +201,19 @@
       if (isObj(r5.mood)) Object.keys(r5.mood).slice(0, 400).forEach(function (k) { if (DKEY.test(k) && [1, 2, 3, 4, 5].indexOf(+r5.mood[k]) >= 0) out.rituals.r555.mood[k] = +r5.mood[k]; });
       out.rituals.jar = arr(r.jar, 500).filter(isObj).map(function (n) { return { id: ID.test(n.id) ? n.id : A.uid(), text: str(n.text, 160), date: dkey(n.date) }; }).filter(function (n) { return n.text; });
       if (isObj(r5.days)) Object.keys(r5.days).slice(0, 10).forEach(function (k) { if (DKEY.test(k) && r5.days[k]) out.rituals.r555.days[k] = true; });
-      if (isObj(r.moon)) Object.keys(r.moon).slice(0, 300).forEach(function (k) { if (DKEY.test(k) && isObj(r.moon[k])) out.rituals.moon[k] = { intentions: str(r.moon[k].intentions, 6000), release: str(r.moon[k].release, 6000) }; });
+      /* Moon journal entries are the customer's own writing, so a restore keeps every
+         entry it finds rather than only the ones whose key looks like a date. A key that
+         is not a date cannot be placed on the moon timeline, but dropping it here would
+         silently delete writing the app itself still shows. Keys are capped in length and
+         escaped wherever they are rendered; values are capped and type-checked. */
+      if (isObj(r.moon)) Object.keys(r.moon).slice(0, 300).forEach(function (k) {
+        if (typeof k !== "string" || k.length > 64 || !isObj(r.moon[k])) return;
+        /* JSON.parse turns "__proto__" into a real key, and assigning it would set this
+           object's prototype instead of storing an entry, letting a tampered file shadow
+           lookups for keys that were never saved. Never use it as an entry key. */
+        if (k === "__proto__" || k === "constructor" || k === "prototype") return;
+        out.rituals.moon[k] = moonEntry(r.moon[k]);
+      });
     }
     if (isObj(raw.notebook)) {
       var nb = raw.notebook, secs = arr(nb.sections, 30).filter(isObj).filter(function (s) { return ID.test(s.id); }).map(function (s) { return { id: s.id, name: str(s.name, 40) || "Section", tone: TONES.indexOf(s.tone) >= 0 ? s.tone : "lav" }; });
