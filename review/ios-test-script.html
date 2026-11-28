@@ -1,0 +1,598 @@
+<title>Aura on Apple Devices</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+  /* Layout: one column of numbered checks, sticky tally on top, report at the end. */
+  :root {
+    --bg: #f7f6fa;
+    --surface: #ffffff;
+    --surface-2: #f0edf6;
+    --fg: #1a1724;
+    --muted: #605a73;
+    --line: #e0dced;
+    --accent: #6d4aff;
+    --accent-soft: #ece7ff;
+    --pass: #0f7a52;
+    --pass-soft: #dcf3e9;
+    --fail: #b3261e;
+    --fail-soft: #fbe3e1;
+    --skip: #8a6400;
+    --skip-soft: #fbf0d5;
+    --display: "Space Grotesk", "Helvetica Neue", sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141220;
+      --surface: #1d1a2b;
+      --surface-2: #262235;
+      --fg: #eceaf4;
+      --muted: #a39dba;
+      --line: #322d45;
+      --accent: #a894ff;
+      --accent-soft: #2b2448;
+      --pass: #5fd3a3;
+      --pass-soft: #163a2d;
+      --fail: #ff9e96;
+      --fail-soft: #43201e;
+      --skip: #e8c158;
+      --skip-soft: #3c3016;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141220; --surface: #1d1a2b; --surface-2: #262235;
+    --fg: #eceaf4; --muted: #a39dba; --line: #322d45;
+    --accent: #a894ff; --accent-soft: #2b2448;
+    --pass: #5fd3a3; --pass-soft: #163a2d;
+    --fail: #ff9e96; --fail-soft: #43201e;
+    --skip: #e8c158; --skip-soft: #3c3016;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--body); font-size: 16px; line-height: 1.55;
+    margin: 0;
+  }
+  .wrap {
+    max-width: 48rem; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 4rem;
+  }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(1.75rem, 5vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; }
+  h2 { font-size: 1.15rem; font-weight: 700; }
+  p { margin: 0; }
+  code, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* sticky tally */
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 10; background: var(--surface);
+  }
+  .bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+    background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .bar-in {
+    max-width: 48rem; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0.6rem;
+    display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+  }
+  .bar-title { font-family: var(--display); font-weight: 700; font-size: 0.95rem; margin-right: auto; }
+  .tally { display: flex; gap: 0.4rem; font-size: 0.8rem; font-family: var(--mono); }
+  .pill { padding: 0.1rem 0.5rem; border-radius: 999px; font-weight: 700; }
+  .pill.p { background: var(--pass-soft); color: var(--pass); }
+  .pill.f { background: var(--fail-soft); color: var(--fail); }
+  .pill.s { background: var(--skip-soft); color: var(--skip); }
+  .pill.o { background: var(--surface-2); color: var(--muted); }
+  .track { height: 3px; background: var(--surface-2); }
+  .fill { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+
+  header.intro { padding-block: 2rem 1.5rem; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); font-weight: 700;
+  }
+  .lede { color: var(--muted); margin-top: 0.75rem; max-width: 38rem; }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 1.1rem; margin-top: 1rem;
+  }
+  .panel h2 { margin-bottom: 0.5rem; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+  .field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+  .field label { font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  input[type="text"], select, textarea {
+    font: inherit; color: var(--fg); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem 0.6rem; width: 100%;
+  }
+  textarea { resize: vertical; font-size: 0.9rem; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .route { border-left: 3px solid var(--line); padding: 0.1rem 0 0.1rem 0.85rem; margin-top: 0.9rem; }
+  .route.best { border-left-color: var(--accent); }
+  .route h3 { font-size: 0.95rem; }
+  .route p { font-size: 0.9rem; color: var(--muted); margin-top: 0.2rem; }
+  .flag {
+    display: inline-block; font-family: var(--mono); font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; padding: 0.1rem 0.4rem;
+    border-radius: 4px; background: var(--accent-soft); color: var(--accent); vertical-align: 2px;
+  }
+
+  .stage { margin-top: 2.25rem; }
+  .stage-head { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.25rem; }
+  .stage-n {
+    font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--accent);
+    background: var(--accent-soft); border-radius: 5px; padding: 0.1rem 0.4rem;
+  }
+  .stage-note { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
+
+  .check {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 0.95rem 1.05rem; margin-top: 0.6rem;
+  }
+  .check[data-v="pass"] { border-color: color-mix(in srgb, var(--pass) 45%, var(--line)); }
+  .check[data-v="fail"] { border-color: color-mix(in srgb, var(--fail) 55%, var(--line)); }
+  .check[data-v="skip"] { border-color: color-mix(in srgb, var(--skip) 45%, var(--line)); }
+  .c-top { display: flex; gap: 0.6rem; align-items: baseline; }
+  .c-n { font-family: var(--mono); font-size: 0.8rem; font-weight: 700; color: var(--muted); flex: none; }
+  .c-do { font-weight: 500; min-width: 0; }
+  .expect {
+    margin-top: 0.6rem; background: var(--surface-2); border-radius: 8px;
+    padding: 0.6rem 0.7rem; font-size: 0.88rem;
+  }
+  .expect .lbl {
+    font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; display: block; margin-bottom: 0.3rem;
+  }
+  .expect ul { margin: 0; padding-left: 1.1rem; }
+  .expect li { margin: 0.15rem 0; }
+  .val {
+    font-family: var(--mono); font-size: 0.85em; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 5px; padding: 0.05rem 0.3rem;
+    overflow-wrap: anywhere;
+  }
+  .btns { display: flex; gap: 0.4rem; margin-top: 0.7rem; flex-wrap: wrap; }
+  .btn {
+    font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+    border-radius: 999px; padding: 0.4rem 0.9rem; min-height: 40px;
+  }
+  .btn[aria-pressed="true"].p { background: var(--pass-soft); border-color: var(--pass); color: var(--pass); }
+  .btn[aria-pressed="true"].f { background: var(--fail-soft); border-color: var(--fail); color: var(--fail); }
+  .btn[aria-pressed="true"].s { background: var(--skip-soft); border-color: var(--skip); color: var(--skip); }
+  .note-wrap { margin-top: 0.55rem; }
+  .note-wrap textarea { min-height: 2.6rem; }
+
+  .action {
+    font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+    padding: 0.6rem 1.1rem; min-height: 44px;
+  }
+  .action.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  .row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-top: 0.8rem; }
+  .said { font-size: 0.85rem; color: var(--muted); }
+  #report { min-height: 15rem; font-family: var(--mono); font-size: 0.78rem; margin-top: 0.8rem; }
+  footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.85rem; }
+</style>
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Apple device check</span>
+    <span class="tally">
+      <span class="pill p" id="t-pass">0 pass</span>
+      <span class="pill f" id="t-fail">0 fail</span>
+      <span class="pill s" id="t-skip">0 skip</span>
+      <span class="pill o" id="t-open">0 left</span>
+    </span>
+  </div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</div>
+
+<div class="wrap">
+  <header class="intro">
+    <span class="eyebrow">Aura · commit 29a277c</span>
+    <h1>Aura on Apple Devices</h1>
+    <p class="lede">
+      Everything in Aura has been tested on Safari's engine, but never on real Apple hardware.
+      This is the pass that closes that gap. Work down the list on an iPhone and again on an iPad,
+      tap Pass, Fail or Skip as you go, then copy the report at the bottom and send it on.
+      Nothing you enter leaves this page.
+    </p>
+  </header>
+
+  <section class="panel">
+    <h2>Before you start</h2>
+    <div class="fields">
+      <div class="field"><label for="f-device">Device</label><input type="text" id="f-device" placeholder="iPhone 15, iPad Air…"></div>
+      <div class="field"><label for="f-os">iOS / iPadOS version</label><input type="text" id="f-os" placeholder="Settings → General → About"></div>
+      <div class="field"><label for="f-route">How you opened Aura</label>
+        <select id="f-route">
+          <option value="">Choose…</option>
+          <option>A — ZIP in the Files app</option>
+          <option>B — A file app with its own browser</option>
+          <option>C — Served from a computer over Wi-Fi</option>
+          <option>D — The GitHub Pages link</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-date">Date tested</label><input type="text" id="f-date" placeholder="28 Nov 2026"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Getting Aura onto the device</h2>
+    <p class="said">Try route A first. It is the only one that tells you what a paying customer will actually experience.</p>
+
+    <div class="route best">
+      <h3>Route A — the ZIP in the Files app <span class="flag">the real test</span></h3>
+      <p>AirDrop or email yourself <span class="val">Aura-Manifestation-Planner.zip</span>. Open the Files app, tap the ZIP
+         to expand it, open the folder, tap <span class="val">index.html</span>. If the planner opens and works, a buyer
+         can use it on an iPhone. If it opens blank or unstyled, stop and record that in check 1 — it is the most
+         important thing this whole pass can tell us, and it is a packaging problem, not an astronomy one.</p>
+    </div>
+    <div class="route">
+      <h3>Route B — a file app with its own browser</h3>
+      <p>Free apps such as Documents by Readdle unzip the file and open it in a built-in browser that handles local
+         folders properly. If A fails and B works, the planner is fine and the answer for customers is to recommend
+         an app like this one.</p>
+    </div>
+    <div class="route">
+      <h3>Route C — served from a computer over Wi-Fi</h3>
+      <p>On a computer, open a terminal in the unzipped folder and run <span class="val">python3 -m http.server 8000</span>.
+         On the device, visit <span class="val">http://[your computer's IP]:8000</span> on the same network. This tests
+         Safari properly but not the offline file, so skip the offline stage if you use it.</p>
+    </div>
+    <div class="route">
+      <h3>Route D — the GitHub Pages link</h3>
+      <p>Only while the repository is still public. Same caveat as C.</p>
+    </div>
+  </section>
+
+  <div id="stages"></div>
+
+  <section class="panel" id="report-panel">
+    <h2>Send this on</h2>
+    <p class="said">Fill in anything still open, then copy this and paste it into your reply.</p>
+    <textarea id="report" readonly aria-label="Generated report"></textarea>
+    <div class="row">
+      <button class="action" id="copy">Copy the report</button>
+      <button class="action ghost" id="reset">Start over</button>
+      <span class="said" id="copy-said"></span>
+    </div>
+  </section>
+
+  <footer>
+    Reference values come from the same build the automated suites run against, commit
+    <span class="val">29a277c</span>. If a value on screen differs from the one printed here, that is a
+    finding worth writing down, even a small one.
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STAGES = [
+    { n: 1, name: "It opens at all", note: "If the planner will not open by route A, record it here, try route B, and carry on.", checks: [
+      { do: "Open the planner however you managed it. Wait a couple of seconds.",
+        see: ["The Home page appears with the Aura header and a soft purple background.",
+              "It is laid out properly, not plain black text on white — plain text means the styling did not load."] },
+      { do: "Tap each item in the top navigation: Home, Planner, Manifest, Align, Notebook, Insights.",
+        see: ["All six open.", "None is blank.", "No page shows the words <span class='val'>undefined</span>, <span class='val'>NaN</span> or <span class='val'>Invalid Date</span>."] }
+    ]},
+
+    { n: 2, name: "A birth chart that should use Placidus", note: "Go to Align, then the Birth Chart tab. In Place of birth choose “Other place (enter coordinates)”, fill the fields below, then tap Update chart.", checks: [
+      { do: "Enter: date <span class='val'>12/03/1985</span>, time <span class='val'>09:30</span>, place name <span class='val'>London</span>, latitude <span class='val'>51.5072</span>, longitude <span class='val'>-0.1276</span>, time zone <span class='val'>Europe/London</span>. Tap Update chart.",
+        see: ["A round chart wheel draws, with planet symbols around it."] },
+      { do: "Read the grey line directly under the wheel.",
+        see: ["It reads exactly:", "<span class='val'>1985-03-12 at 09:30 · London · ASC Gemini 15°12′ · MC Aquarius 9°54′ · Placidus houses</span>"] },
+      { do: "Read the three large cards under the wheel.",
+        see: ["<span class='val'>Sun in Pisces</span>", "<span class='val'>Moon in Sagittarius</span>", "<span class='val'>Rising in Gemini</span>"] },
+      { do: "Find Saturn and Pluto in the Everyday placements list.",
+        see: ["<span class='val'>Saturn in Scorpio 28°06′ · house 6 · retrograde</span>", "<span class='val'>Pluto in Scorpio 4°24′ · house 6 · retrograde</span>", "Ten bodies are listed in total, Pluto included."] },
+      { do: "Scroll to The twelve houses.",
+        see: ["Its subtitle names the house system: <span class='val'>Placidus house system…</span>",
+              "<span class='val'>House 1 · Gemini 15°12′</span>", "<span class='val'>House 10 · Aquarius 9°54′</span>",
+              "House 10 matches the MC in the line under the wheel. For Placidus they must be the same."] }
+    ]},
+
+    { n: 3, name: "A chart too far north for Placidus", note: "Same page, same date and time. Only the place changes.", checks: [
+      { do: "Change place name to <span class='val'>Tromso</span>, latitude <span class='val'>69.6496</span>, longitude <span class='val'>18.956</span>, time zone <span class='val'>Europe/Oslo</span>. Tap Update chart.",
+        see: ["The line under the wheel ends with <span class='val'>Equal houses</span>, not Placidus.",
+              "It reads: <span class='val'>ASC Leo 1°16′ · MC Aquarius 13°55′ · Equal houses</span>"] },
+      { do: "Look for a card titled Good to know.",
+        see: ["It explains that this birth place is inside the polar circle, that Placidus has no answer there, that the chart uses twelve equal houses, and that the Ascendant and Midheaven are still exact."] },
+      { do: "Compare the Midheaven with House 10.",
+        see: ["<span class='val'>House 1 · Leo 1°16′</span>", "<span class='val'>House 10 · Taurus 1°16′</span>",
+              "House 10 is <em>different</em> from the MC of Aquarius 13°55′. That is correct here, and it is the whole point of the equal-house fallback."] }
+    ]},
+
+    { n: 4, name: "The accuracy fix, visible on screen", note: "This is the case the old engine got wrong. Saturn sits 42 arcminutes from the edge of the next sign, so a small error changes the sign a customer is told.", checks: [
+      { do: "Set date <span class='val'>05/10/1916</span>, time <span class='val'>12:00</span>, and put London's details back: <span class='val'>51.5072</span>, <span class='val'>-0.1276</span>, <span class='val'>Europe/London</span>. Tap Update chart.",
+        see: ["<span class='val'>Saturn in Cancer 29°18′ · house 8</span>",
+              "It must say <strong>Cancer</strong>. The old engine said Leo here, and that was wrong.",
+              "The line under the wheel reads <span class='val'>ASC Sagittarius 13°44′ · MC Libra 14°52′ · Placidus houses</span>"] }
+    ]},
+
+    { n: 5, name: "The time zone list", note: "Still on the birth page, scroll to Your details.", checks: [
+      { do: "Tap the Time zone at that place dropdown and scroll it.",
+        see: ["It is split into two groups, <span class='val'>Common</span> first, then <span class='val'>All time zones</span>.",
+              "It holds hundreds of entries, not a couple of dozen.",
+              "<span class='val'>Europe/Oslo</span> is there.", "So is somewhere far from the usual list, such as <span class='val'>Asia/Jayapura</span> or <span class='val'>America/Indianapolis</span>."] }
+    ]},
+
+    { n: 6, name: "The moon", note: "Go to Manifest, then the Rituals & Moon tab, then the Moon button.", checks: [
+      { do: "Look at Tonight's moon.",
+        see: ["A moon picture, a phase name such as Waxing gibbous, and a percentage lit.",
+              "The percentage looks sensible for the phase: near 0% at new moon, near 100% at full."] },
+      { do: "Look at the Coming up list.",
+        see: ["Four entries.", "All four dates are <strong>different</strong> — no date appears twice.",
+              "They alternate between New moon and Full moon.",
+              "Each is about two weeks after the one before.",
+              "The note underneath says the dates are calculated for your time zone and accurate to within a minute."] }
+    ]},
+
+    { n: 7, name: "The calendar markers", note: "Go to Planner and find the monthly calendar. Page forward or back to December 2026.", checks: [
+      { do: "Look at December 2026 and count the moon markers.",
+        see: ["Exactly <strong>one</strong> ring, on the <strong>9th</strong>.",
+              "Exactly <strong>one</strong> filled dot, on the <strong>24th</strong>.",
+              "No other day in the month carries a marker. Seeing three or four of each would mean the old behaviour is still there."] }
+    ]},
+
+    { n: 8, name: "Does your writing survive?", note: "This is the stage most likely to behave differently on an iPhone than on a computer, so take it slowly.", checks: [
+      { do: "On the Rituals & Moon page, type a sentence you will recognise into “New moon: what I'm calling in”. Then tap away to another page and come back.",
+        see: ["Your sentence is still there."] },
+      { do: "Close Safari completely — swipe up from the bottom and flick the Safari card away. Open Aura again.",
+        see: ["Your sentence is still there.",
+              "If it is gone, write down exactly how you opened Aura. Saving behaves differently from a local file than from a web address, and that difference matters commercially."] },
+      { do: "Open Settings (the gear, top right) and tap Export backup (.json).",
+        see: ["A file is offered and you can save it to Files.", "Its name looks like <span class='val'>aura-planner-2026-11-28.json</span>."] },
+      { do: "Change your sentence to something different. Then use Settings to import the backup you just saved.",
+        see: ["Your original sentence comes back.", "The birth chart details are still there too."] }
+    ]},
+
+    { n: 9, name: "With no internet at all", note: "Skip this stage if you used route C or D, which need a network by definition.", checks: [
+      { do: "Turn on Airplane Mode. Leave Wi-Fi off. Close Aura and open it again.",
+        see: ["Everything still works.", "The birth chart still draws.", "The moon pages still show dates.",
+              "Nothing shows a loading spinner that never finishes."] },
+      { do: "Still offline, change the birth date to anything else and tap Update chart.",
+        see: ["The chart recalculates. The astronomy runs entirely on the device, so this must work with no connection."] }
+    ]},
+
+    { n: 10, name: "How it feels in the hand", note: "Worth doing on both an iPhone and an iPad, in both orientations.", checks: [
+      { do: "On several pages, try to drag the page sideways.",
+        see: ["Nothing scrolls sideways. A wide table or the chart wheel may scroll inside its own box, but the page itself must not."] },
+      { do: "Rotate the device to landscape and back on a few pages.",
+        see: ["The layout rearranges sensibly.", "Nothing is cut off at the edges.", "Nothing sits under the notch or the home indicator."] },
+      { do: "Tap buttons, tabs and the date and time fields with a fingertip rather than a fingernail.",
+        see: ["Everything is big enough to hit comfortably.", "The date and time pickers are the normal iOS ones.", "Nothing needs pinch-zooming to read."] },
+      { do: "Anything else you noticed — slowness, odd fonts, a jump, anything that felt unpolished.",
+        see: ["Record it here even if it seems minor. Use Skip if there is nothing to report."] }
+    ]}
+  ];
+
+  var KEY = "aura-ios-check-v1";
+  var state = { fields: {}, results: {} };
+
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved) state = JSON.parse(saved) || state;
+  } catch (e) { /* private window, blocked storage: carry on unsaved */ }
+  if (!state.fields) state.fields = {};
+  if (!state.results) state.results = {};
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* nothing to do */ }
+  }
+
+  var FIELDS = ["f-device", "f-os", "f-route", "f-date"];
+  FIELDS.forEach(function (id) {
+    var el = document.getElementById(id);
+    if (state.fields[id]) el.value = state.fields[id];
+    el.addEventListener("input", function () { state.fields[id] = el.value; save(); report(); });
+    el.addEventListener("change", function () { state.fields[id] = el.value; save(); report(); });
+  });
+
+  var host = document.getElementById("stages");
+  var all = [];
+  var num = 0;
+
+  STAGES.forEach(function (stage) {
+    var sec = document.createElement("section");
+    sec.className = "stage";
+    var head = document.createElement("div");
+    head.className = "stage-head";
+    head.innerHTML = '<span class="stage-n">Stage ' + stage.n + '</span><h2>' + stage.name + '</h2>';
+    sec.appendChild(head);
+    var note = document.createElement("p");
+    note.className = "stage-note";
+    note.textContent = stage.note;
+    sec.appendChild(note);
+
+    stage.checks.forEach(function (c) {
+      num += 1;
+      var id = "c" + num;
+      var rec = { id: id, n: num, stage: stage.name, doText: c.do };
+      all.push(rec);
+
+      var box = document.createElement("div");
+      box.className = "check";
+      box.id = "box-" + id;
+
+      var top = document.createElement("div");
+      top.className = "c-top";
+      top.innerHTML = '<span class="c-n">' + num + '</span><div class="c-do">' + c.do + '</div>';
+      box.appendChild(top);
+
+      var exp = document.createElement("div");
+      exp.className = "expect";
+      exp.innerHTML = '<span class="lbl">You should see</span><ul>' +
+        c.see.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ul>";
+      box.appendChild(exp);
+
+      var btns = document.createElement("div");
+      btns.className = "btns";
+      [["pass", "p", "Pass"], ["fail", "f", "Fail"], ["skip", "s", "Skip"]].forEach(function (b) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn " + b[1];
+        btn.textContent = b[2];
+        btn.setAttribute("aria-pressed", "false");
+        btn.addEventListener("click", function () {
+          var cur = state.results[id] && state.results[id].verdict;
+          setVerdict(id, cur === b[0] ? "" : b[0]);
+        });
+        btns.appendChild(btn);
+        rec["btn_" + b[0]] = btn;
+      });
+      box.appendChild(btns);
+
+      var nw = document.createElement("div");
+      nw.className = "note-wrap";
+      var ta = document.createElement("textarea");
+      ta.rows = 1;
+      ta.placeholder = "What you saw, if it needs saying";
+      ta.setAttribute("aria-label", "Notes for check " + num);
+      ta.addEventListener("input", function () {
+        if (!state.results[id]) state.results[id] = { verdict: "" };
+        state.results[id].note = ta.value;
+        save(); report();
+      });
+      nw.appendChild(ta);
+      box.appendChild(nw);
+      rec.note = ta;
+      rec.box = box;
+
+      sec.appendChild(box);
+    });
+
+    host.appendChild(sec);
+  });
+
+  function setVerdict(id, v) {
+    if (!state.results[id]) state.results[id] = {};
+    state.results[id].verdict = v;
+    save();
+    paint();
+    report();
+  }
+
+  function paint() {
+    var counts = { pass: 0, fail: 0, skip: 0 };
+    all.forEach(function (r) {
+      var res = state.results[r.id] || {};
+      var v = res.verdict || "";
+      if (counts[v] !== undefined) counts[v] += 1;
+      r.box.setAttribute("data-v", v);
+      ["pass", "fail", "skip"].forEach(function (k) {
+        r["btn_" + k].setAttribute("aria-pressed", v === k ? "true" : "false");
+      });
+      if (res.note !== undefined && r.note.value !== res.note) r.note.value = res.note;
+    });
+    var done = counts.pass + counts.fail + counts.skip;
+    document.getElementById("t-pass").textContent = counts.pass + " pass";
+    document.getElementById("t-fail").textContent = counts.fail + " fail";
+    document.getElementById("t-skip").textContent = counts.skip + " skip";
+    document.getElementById("t-open").textContent = (all.length - done) + " left";
+    document.getElementById("fill").style.width = (all.length ? (done / all.length) * 100 : 0) + "%";
+  }
+
+  function strip(html) {
+    var d = document.createElement("div");
+    d.innerHTML = html;
+    return (d.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  function report() {
+    var L = [];
+    L.push("AURA — APPLE DEVICE TEST");
+    L.push("Build: commit 29a277c");
+    L.push("Device: " + (state.fields["f-device"] || "(not given)"));
+    L.push("iOS / iPadOS: " + (state.fields["f-os"] || "(not given)"));
+    L.push("Opened via: " + (state.fields["f-route"] || "(not given)"));
+    L.push("Date tested: " + (state.fields["f-date"] || "(not given)"));
+    L.push("");
+
+    var counts = { pass: 0, fail: 0, skip: 0, open: 0 };
+    all.forEach(function (r) {
+      var v = (state.results[r.id] || {}).verdict || "";
+      if (v) counts[v] += 1; else counts.open += 1;
+    });
+    L.push("RESULT: " + counts.pass + " passed, " + counts.fail + " failed, " +
+           counts.skip + " skipped, " + counts.open + " not done (of " + all.length + ")");
+    L.push("");
+
+    var fails = all.filter(function (r) { return (state.results[r.id] || {}).verdict === "fail"; });
+    if (fails.length) {
+      L.push("FAILURES");
+      fails.forEach(function (r) {
+        L.push("  " + r.n + ". [" + r.stage + "] " + strip(r.doText));
+        var nt = (state.results[r.id] || {}).note;
+        if (nt && nt.trim()) L.push("     note: " + nt.trim());
+      });
+      L.push("");
+    }
+
+    var noted = all.filter(function (r) {
+      var res = state.results[r.id] || {};
+      return res.note && res.note.trim() && res.verdict !== "fail";
+    });
+    if (noted.length) {
+      L.push("NOTES");
+      noted.forEach(function (r) {
+        L.push("  " + r.n + ". (" + ((state.results[r.id] || {}).verdict || "not done") + ") " +
+               (state.results[r.id].note || "").trim());
+      });
+      L.push("");
+    }
+
+    L.push("EVERY CHECK");
+    var lastStage = "";
+    all.forEach(function (r) {
+      if (r.stage !== lastStage) { L.push("  — " + r.stage); lastStage = r.stage; }
+      var v = (state.results[r.id] || {}).verdict || "not done";
+      L.push("  " + (r.n < 10 ? " " : "") + r.n + ". " + v.toUpperCase() + "  " + strip(r.doText).slice(0, 90));
+    });
+
+    document.getElementById("report").value = L.join("\n");
+  }
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var ta = document.getElementById("report");
+    var said = document.getElementById("copy-said");
+    function fallback() {
+      ta.removeAttribute("readonly");
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ta.setAttribute("readonly", "readonly");
+      said.textContent = "Selected — press Copy on your keyboard.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(function () {
+        said.textContent = "Copied.";
+        setTimeout(function () { said.textContent = ""; }, 2500);
+      }).catch(fallback);
+    } else { fallback(); }
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    state = { fields: {}, results: {} };
+    save();
+    FIELDS.forEach(function (id) { document.getElementById(id).value = ""; });
+    all.forEach(function (r) { r.note.value = ""; });
+    paint();
+    report();
+  });
+
+  paint();
+  report();
+})();
+</script>
