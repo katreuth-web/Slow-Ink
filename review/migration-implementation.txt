@@ -1,0 +1,162 @@
+AURA - MOON JOURNAL MIGRATION: FINAL IMPLEMENTATION
+Commit 29a277cd93aa9fdf96be8842bd7b197f21d3b26e
+Every excerpt below is the committed source, copied verbatim.
+
+The migration exists because the lunation key - the date a journal page is
+filed under - used to be derived from an inaccurate moon age that drifted by
+up to 0.9 days. Over 900 days that produced 62 keys for 30 lunations, so one
+cycle could be split across two journal pages. Correcting the age moves about
+half of all existing keys, so saved journals have to be re-filed.
+
+CONTENTS
+  1. Working out the correct key               js/core.js
+  2. The migration itself                      js/core.js
+  3. Strict date parsing it depends on         js/core.js
+  4. Writing the key when the page saves       js/practice.js
+  5. Showing an entry whose key is not a date  js/practice.js
+  6. Keeping entries through a backup restore  js/main.js
+
+================================================================
+1. WORKING OUT THE CORRECT KEY   (js/core.js)
+================================================================
+  /* The date a saved key was meant to name: the real new moon nearest it. A key that is
+     not a date at all cannot be placed on the moon timeline, so it is left exactly as it
+     is - the text is never moved under a date it does not belong to. */
+  function correctedMoonKey(k) {
+    var d = A.parseD(k);
+    if (!d || isNaN(d)) return k;
+    var prev = A.prevNewMoon(A.addDays(d, 2));
+    if (!prev) return k;
+    var nxt = window.Astronomy.SearchMoonPhase(0, new Date(prev.getTime() + 3600000), 32);
+    var noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
+    var best = prev, bd = Math.abs(noon - prev);
+    if (nxt && Math.abs(noon - nxt.date) < bd) best = nxt.date;
+    return A.ymd(best);
+  }
+
+================================================================
+2. THE MIGRATION ITSELF   (js/core.js)
+   Called from A.load(), so it runs on startup and after a restore.
+================================================================
+  A.repairMoonKeys = function () {
+    var moon = A.state && A.state.rituals && A.state.rituals.moon;
+    if (!moon || !window.Astronomy) return 0;
+    var moved = 0, groups = {}, order = [];
+    Object.keys(moon).forEach(function (k) {
+      var entry = moon[k];
+      if (!entry || typeof entry !== "object") return;
+      var target = correctedMoonKey(k);
+      if (target !== k) moved++;
+      if (!groups[target]) { groups[target] = []; order.push(target); }
+      groups[target].push(entry);
+    });
+    var out = {};
+    order.forEach(function (target) {
+      var entries = groups[target], merged = {}, fields = [];
+      /* carry every field these entries hold, not only the two the page writes today,
+         so a field added later is never quietly dropped by this migration */
+      entries.forEach(function (e) {
+        Object.keys(e).forEach(function (f) { if (fields.indexOf(f) === -1) fields.push(f); });
+      });
+      fields.forEach(function (f) {
+        var parts = [], other;
+        entries.forEach(function (e) {
+          var v = e[f];
+          if (typeof v === "string") {
+            /* collapse only entries that are word-for-word identical. One piece of writing
+               containing another is still two pieces of writing, and both are kept. */
+            var t = v.trim();
+            if (t && parts.indexOf(t) === -1) parts.push(t);
+          } else if (v !== undefined && other === undefined) other = v;
+        });
+        if (parts.length) merged[f] = parts.join("\n\n");
+        else if (other !== undefined) merged[f] = other;
+        else merged[f] = "";
+      });
+      var hasContent = fields.some(function (f) {
+        var v = merged[f];
+        return typeof v === "string" ? v !== "" : v !== undefined && v !== null;
+      });
+      /* never invent a blank lunation out of an entry that was already empty */
+      if (hasContent) out[target] = merged;
+    });
+    A.state.rituals.moon = out;
+    return moved;
+  };
+
+================================================================
+3. STRICT DATE PARSING IT DEPENDS ON   (js/core.js)
+================================================================
+  A.parseD = function (s) {
+    var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(s || "");
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], dy = m[3] ? +m[3] : 1;
+    var d = new Date(y, mo - 1, dy);
+    /* The regex only checks the shape. JavaScript accepts an impossible date and counts
+       forward from it - 2024-13-45 silently becomes 14 February 2025 - so check the date
+       it built is the one that was asked for, and treat anything else as no date at all. */
+    if (d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== dy) return null;
+    return d;
+  };
+
+  /* Tolerates a missing or invalid date: callers that format a stored key should show
+     nothing rather than take their whole page down. */
+  A.fmtDay = function (d, opts) {
+    if (!d || isNaN(d)) return "";
+    return d.toLocaleDateString(undefined, opts || { weekday: "long", month: "long", day: "numeric" });
+  };
+
+================================================================
+4. WRITING THE KEY WHEN THE PAGE SAVES   (js/practice.js)
+================================================================
+  /* One journal page per lunation, filed under the date that lunation's new moon fell on. */
+  function lunationKey(d) {
+    var p = A.prevNewMoon(d);
+    return A.ymd(p ? p : A.addDays(d, -Math.floor(A.moonAge(d))));
+  }
+
+================================================================
+5. SHOWING AN ENTRY WHOSE KEY IS NOT A DATE   (js/practice.js)
+================================================================
+          var kd = A.parseD(k);
+          /* a key that is not a date still shows its writing, labelled with the raw key,
+             rather than taking the whole page down with it */
+          var label = kd ? A.fmtDay(kd, { month: "short", day: "numeric", year: "numeric" }) : k;
+
+================================================================
+6. KEEPING ENTRIES THROUGH A BACKUP RESTORE   (js/main.js)
+================================================================
+  /* One moon-journal entry. The two fields the app writes today are always present;
+     any other field a newer version saved is carried through rather than dropped, so a
+     backup written by a later version does not come back thinner than it went out. */
+  function moonEntry(raw) {
+    var out = { intentions: str(raw.intentions, 6000), release: str(raw.release, 6000) };
+    Object.keys(raw).slice(0, 24).forEach(function (f) {
+      if (f === "intentions" || f === "release" || f === "__proto__" || f === "constructor" || f === "prototype") return;
+      if (f.length > 40) return;
+      var v = raw[f];
+      if (typeof v === "string") out[f] = v.slice(0, 6000);
+      else if (typeof v === "number" && isFinite(v)) out[f] = v;
+      else if (typeof v === "boolean") out[f] = v;
+      else if (Array.isArray(v)) {
+        out[f] = v.slice(0, 50).filter(function (x) {
+          return typeof x === "string" || typeof x === "boolean" || (typeof x === "number" && isFinite(x));
+        }).map(function (x) { return typeof x === "string" ? x.slice(0, 2000) : x; });
+      }
+    });
+    return out;
+  }
+
+      /* Moon journal entries are the customer's own writing, so a restore keeps every
+         entry it finds rather than only the ones whose key looks like a date. A key that
+         is not a date cannot be placed on the moon timeline, but dropping it here would
+         silently delete writing the app itself still shows. Keys are capped in length and
+         escaped wherever they are rendered; values are capped and type-checked. */
+      if (isObj(r.moon)) Object.keys(r.moon).slice(0, 300).forEach(function (k) {
+        if (typeof k !== "string" || k.length > 64 || !isObj(r.moon[k])) return;
+        /* JSON.parse turns "__proto__" into a real key, and assigning it would set this
+           object's prototype instead of storing an entry, letting a tampered file shadow
+           lookups for keys that were never saved. Never use it as an entry key. */
+        if (k === "__proto__" || k === "constructor" || k === "prototype") return;
+        out.rituals.moon[k] = moonEntry(r.moon[k]);
+      });
