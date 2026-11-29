@@ -391,6 +391,43 @@
   /* Kept for the pages that ask for the next new (0) or full (1) moon. */
   A.nextMoon = function (from, full) { return A.nextMoonPhase(from, full ? 180 : 0); };
 
+  /* ------------------------------------------------------------ keeping saved work */
+  /* A browser may clear a site's saved data when it tidies up. Safari does this for sites
+     that have not been opened for about a week, which for a planner would mean losing
+     somebody's writing while they were simply busy. Asking for persistent storage moves
+     this planner from "may be cleared" to "keep this" wherever the browser supports it.
+     The answer is remembered so Settings can tell the truth rather than reassure blindly. */
+  A.persistence = { supported: false, granted: null, checked: false };
+  A.ensurePersistence = function () {
+    var st = A.persistence;
+    var done = function () { st.checked = true; return st; };
+    try {
+      if (!navigator.storage || typeof navigator.storage.persist !== "function" ||
+          typeof navigator.storage.persisted !== "function") return Promise.resolve(done());
+      st.supported = true;
+      return navigator.storage.persisted().then(function (already) {
+        if (already) { st.granted = true; return done(); }
+        /* Only ask when it is not already granted. Browsers remember the answer, so this
+           does not nag, and some grant it later as the planner is used more. */
+        return navigator.storage.persist().then(function (granted) {
+          st.granted = !!granted;
+          return done();
+        });
+      }).catch(function () { return done(); });
+    } catch (e) { return Promise.resolve(done()); }
+  };
+  /* One plain sentence about how safe the saved work is, for Settings. */
+  A.persistenceNote = function () {
+    var st = A.persistence;
+    if (!st.checked || !st.supported) {
+      return "This browser cannot promise to keep saved data, so export a backup now and then.";
+    }
+    if (st.granted) {
+      return "Your browser has agreed to keep this planner's data, so it will not be cleared to free up space.";
+    }
+    return "Your browser has not promised to keep this data, so it may be cleared if you do not open the planner for a while. Adding the planner to your home screen helps, and exporting a backup now and then is the safe habit.";
+  };
+
   /* ------------------------------------------------------------ image store (IndexedDB) */
   /* Photos are resized, stored as blobs in IndexedDB and referenced by id from the state,
      so recipe cards and vision boards don't eat the ~5 MB localStorage budget. */

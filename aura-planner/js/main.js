@@ -1,7 +1,7 @@
 /* Aura — settings drawer (backup, restore, reset) and boot. */
 (function () {
   "use strict";
-  var A = window.Aura, ic = A.ic;
+  var A = window.Aura, ic = A.ic, esc = A.esc;
 
   A.acts["open-settings"] = function () {
     var used = 0;
@@ -13,6 +13,7 @@
       '<button class="btn ghost" data-act="open-look">' + ic("palette") + "Colours, fonts and appearance</button>" +
       '<div style="height:14px"></div>' +
       '<p class="small muted">Everything is saved automatically in this browser — planner data in local storage (' + Math.round(used / 1024) + " KB), photos in IndexedDB.</p>" +
+      '<p class="small muted" style="margin:6px 0 0">' + esc(A.persistenceNote()) + "</p>" +
       '<label class="lbl">Backup</label><div class="stack" style="gap:8px">' +
       '<button class="btn" data-act="export">' + ic("download") + "Export backup (.json)</button>" +
       '<label class="btn ghost">' + ic("upload") + 'Import backup<input type="file" accept="application/json,.json" hidden id="import-file" /></label>' +
@@ -272,5 +273,10 @@
   A.images.init().then(function () {
     if (!location.hash) location.replace("#/home");
     A.render();
+  });
+  /* Ask the browser to hold on to this planner's data. Answers in a few milliseconds,
+     long before anyone opens Settings, but re-draw if the panel is already showing. */
+  A.ensurePersistence().then(function () {
+    if (document.body.classList.contains("drawer-open")) A.render();
   });
 })();
