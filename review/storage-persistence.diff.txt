@@ -1,0 +1,141 @@
+commit 6f6d53d63529fbee69c5a0ab280fcc47f9668230
+author Claude
+date   2026-11-29T00:53:26+00:00
+
+Aura: ask the browser to keep the planner's data, and say whether it agreed
+
+A browser may clear a site's saved data when it tidies up. Safari does this
+for sites not opened in about a week, which for a planner means losing
+somebody's writing while they were simply busy. Aura stores everything in
+local storage and IndexedDB and had never asked for that data to be kept.
+
+At startup it now calls navigator.storage.persist(), once, and only when
+the browser has not already agreed. The answer is recorded rather than
+assumed, and Settings reports it in plain words: that the data is protected,
+or that it is not and a backup is the safe habit, or that this browser
+cannot promise either way. Telling someone their work is safe when the
+browser has refused would be worse than saying nothing.
+
+Every failure path is handled: no storage API at all, a refusal, and a
+rejected promise all leave a known state and a working planner.
+
+This matters most for the hosted version. Testing on an iPhone showed the
+Files app cannot run Aura at all - it does not execute JavaScript, even
+inline - so the planner has to reach Apple devices through a web address,
+where this seven-day rule applies.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2
+
+
+ aura-planner/js/core.js | 37 +++++++++++++++++++++++++++++++++++++
+ aura-planner/js/main.js |  8 +++++++-
+ 2 files changed, 44 insertions(+), 1 deletion(-)
+commit 6f6d53d63529fbee69c5a0ab280fcc47f9668230
+Author: Claude <noreply@anthropic.com>
+Date:   Sun Nov 29 00:53:26 2026 +0000
+
+    Aura: ask the browser to keep the planner's data, and say whether it agreed
+    
+    A browser may clear a site's saved data when it tidies up. Safari does this
+    for sites not opened in about a week, which for a planner means losing
+    somebody's writing while they were simply busy. Aura stores everything in
+    local storage and IndexedDB and had never asked for that data to be kept.
+    
+    At startup it now calls navigator.storage.persist(), once, and only when
+    the browser has not already agreed. The answer is recorded rather than
+    assumed, and Settings reports it in plain words: that the data is protected,
+    or that it is not and a backup is the safe habit, or that this browser
+    cannot promise either way. Telling someone their work is safe when the
+    browser has refused would be worse than saying nothing.
+    
+    Every failure path is handled: no storage API at all, a refusal, and a
+    rejected promise all leave a known state and a working planner.
+    
+    This matters most for the hosted version. Testing on an iPhone showed the
+    Files app cannot run Aura at all - it does not execute JavaScript, even
+    inline - so the planner has to reach Apple devices through a web address,
+    where this seven-day rule applies.
+    
+    Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2
+
+diff --git a/aura-planner/js/core.js b/aura-planner/js/core.js
+index 74a4f1c..51dc31d 100644
+--- a/aura-planner/js/core.js
++++ b/aura-planner/js/core.js
+@@ -391,6 +391,43 @@
+   /* Kept for the pages that ask for the next new (0) or full (1) moon. */
+   A.nextMoon = function (from, full) { return A.nextMoonPhase(from, full ? 180 : 0); };
+ 
++  /* ------------------------------------------------------------ keeping saved work */
++  /* A browser may clear a site's saved data when it tidies up. Safari does this for sites
++     that have not been opened for about a week, which for a planner would mean losing
++     somebody's writing while they were simply busy. Asking for persistent storage moves
++     this planner from "may be cleared" to "keep this" wherever the browser supports it.
++     The answer is remembered so Settings can tell the truth rather than reassure blindly. */
++  A.persistence = { supported: false, granted: null, checked: false };
++  A.ensurePersistence = function () {
++    var st = A.persistence;
++    var done = function () { st.checked = true; return st; };
++    try {
++      if (!navigator.storage || typeof navigator.storage.persist !== "function" ||
++          typeof navigator.storage.persisted !== "function") return Promise.resolve(done());
++      st.supported = true;
++      return navigator.storage.persisted().then(function (already) {
++        if (already) { st.granted = true; return done(); }
++        /* Only ask when it is not already granted. Browsers remember the answer, so this
++           does not nag, and some grant it later as the planner is used more. */
++        return navigator.storage.persist().then(function (granted) {
++          st.granted = !!granted;
++          return done();
++        });
++      }).catch(function () { return done(); });
++    } catch (e) { return Promise.resolve(done()); }
++  };
++  /* One plain sentence about how safe the saved work is, for Settings. */
++  A.persistenceNote = function () {
++    var st = A.persistence;
++    if (!st.checked || !st.supported) {
++      return "This browser cannot promise to keep saved data, so export a backup now and then.";
++    }
++    if (st.granted) {
++      return "Your browser has agreed to keep this planner's data, so it will not be cleared to free up space.";
++    }
++    return "Your browser has not promised to keep this data, so it may be cleared if you do not open the planner for a while. Adding the planner to your home screen helps, and exporting a backup now and then is the safe habit.";
++  };
++
+   /* ------------------------------------------------------------ image store (IndexedDB) */
+   /* Photos are resized, stored as blobs in IndexedDB and referenced by id from the state,
+      so recipe cards and vision boards don't eat the ~5 MB localStorage budget. */
+diff --git a/aura-planner/js/main.js b/aura-planner/js/main.js
+index 022d980..bfe4ecb 100644
+--- a/aura-planner/js/main.js
++++ b/aura-planner/js/main.js
+@@ -1,7 +1,7 @@
+ /* Aura — settings drawer (backup, restore, reset) and boot. */
+ (function () {
+   "use strict";
+-  var A = window.Aura, ic = A.ic;
++  var A = window.Aura, ic = A.ic, esc = A.esc;
+ 
+   A.acts["open-settings"] = function () {
+     var used = 0;
+@@ -13,6 +13,7 @@
+       '<button class="btn ghost" data-act="open-look">' + ic("palette") + "Colours, fonts and appearance</button>" +
+       '<div style="height:14px"></div>' +
+       '<p class="small muted">Everything is saved automatically in this browser — planner data in local storage (' + Math.round(used / 1024) + " KB), photos in IndexedDB.</p>" +
++      '<p class="small muted" style="margin:6px 0 0">' + esc(A.persistenceNote()) + "</p>" +
+       '<label class="lbl">Backup</label><div class="stack" style="gap:8px">' +
+       '<button class="btn" data-act="export">' + ic("download") + "Export backup (.json)</button>" +
+       '<label class="btn ghost">' + ic("upload") + 'Import backup<input type="file" accept="application/json,.json" hidden id="import-file" /></label>' +
+@@ -273,4 +274,9 @@
+     if (!location.hash) location.replace("#/home");
+     A.render();
+   });
++  /* Ask the browser to hold on to this planner's data. Answers in a few milliseconds,
++     long before anyone opens Settings, but re-draw if the panel is already showing. */
++  A.ensurePersistence().then(function () {
++    if (document.body.classList.contains("drawer-open")) A.render();
++  });
+ })();

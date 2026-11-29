@@ -1,0 +1,41 @@
+ENGINE: chromium 153.0.8010.12
+
+    persistence state: {"supported":true,"granted":false,"checked":true}
+PASS  the planner asks at startup and records an answer
+PASS  it records whether the browser supports the request
+    browser now reports persisted = false
+PASS  the recorded answer matches what the browser reports
+      recorded false, browser says false
+    note shown: Your browser has not promised to keep this data, so it may be cleared if you do not open the planner for a while. Adding the planner to your home screen helps, and exporting a backup now and then is the safe habit.
+PASS  the note appears in the Settings panel
+PASS  and the wording matches the actual answer, rather than reassuring blindly
+PASS  the Settings panel renders cleanly
+    already granted: {"supported":true,"granted":true,"checked":true}  persist() calls: 0
+PASS  an existing grant is recognised
+PASS  and the planner does not ask again
+      persist() called 0 times
+PASS  Settings says the data is protected
+      Your browser has agreed to keep this planner's data, so it will not be cleared to free up space.
+PASS  and that wording reaches the panel
+    with no storage API: {"supported":false,"granted":null,"checked":true}
+    note: This browser cannot promise to keep saved data, so export a backup now and then.
+PASS  an older browser is handled, not crashed
+PASS  and it says so honestly instead of claiming safety
+PASS  Settings still renders
+PASS  no errors with the API missing
+      none
+    when refused: {"supported":true,"granted":false,"checked":true}
+    note: Your browser has not promised to keep this data, so it may be cleared if you do not open the planner for a while. Adding the planner to your home screen helps, and exporting a backup now and then is the safe habit.
+PASS  a refusal is recorded as a refusal
+PASS  and the customer is told plainly, with what to do about it
+PASS  no errors when refused
+      none
+PASS  a thrown error still resolves to a known state
+      {"supported":true,"granted":null,"checked":true}
+PASS  and the planner still starts normally
+PASS  no unhandled rejection
+      none
+PASS  no JavaScript errors in the normal run
+      none
+
+chromium: 21 passed, 0 failed
