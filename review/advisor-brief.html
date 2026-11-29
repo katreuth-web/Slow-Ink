@@ -1,0 +1,219 @@
+<title>Aura Review Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+  /* Layout: one column, a status strip, then answers → finding → state → outstanding. */
+  :root {
+    --bg: #f7f6fa; --surface: #ffffff; --surface-2: #efecf6;
+    --fg: #1a1724; --muted: #5e5872; --line: #e1ddee;
+    --accent: #6d4aff; --accent-soft: #ece7ff;
+    --good: #0f7a52; --good-soft: #dcf3e9;
+    --warn: #8a5a00; --warn-soft: #fbefd9;
+    --display: "Space Grotesk", "Helvetica Neue", sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141220; --surface: #1d1a2b; --surface-2: #272236;
+      --fg: #ecebf4; --muted: #a49eba; --line: #332e47;
+      --accent: #a894ff; --accent-soft: #2b2448;
+      --good: #5fd3a3; --good-soft: #163a2d;
+      --warn: #e8c158; --warn-soft: #3a2f16;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141220; --surface: #1d1a2b; --surface-2: #272236;
+    --fg: #ecebf4; --muted: #a49eba; --line: #332e47;
+    --accent: #a894ff; --accent-soft: #2b2448;
+    --good: #5fd3a3; --good-soft: #163a2d;
+    --warn: #e8c158; --warn-soft: #3a2f16;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.6; margin: 0; font-size: 16px; }
+  .wrap {
+    max-width: 44rem; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 2.5rem 4rem;
+  }
+  h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 700; letter-spacing: -0.02em; }
+  h2 { font-size: 1.2rem; font-weight: 700; margin-top: 2.5rem; }
+  h3 { font-size: 1rem; font-weight: 700; }
+  p { margin: 0.6rem 0 0; }
+  .eyebrow { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .lede { color: var(--muted); margin-top: 0.7rem; }
+  code, .m { font-family: var(--mono); font-size: 0.85em; background: var(--surface-2); border-radius: 4px; padding: 0.08em 0.33em; overflow-wrap: anywhere; }
+
+  .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin-top: 1.5rem; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.85rem; min-width: 0; }
+  .stat .k { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .stat .v { font-family: var(--display); font-weight: 700; font-size: 1.05rem; margin-top: 0.15rem; overflow-wrap: anywhere; }
+
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.15rem; margin-top: 0.9rem; }
+  .box.flag { border-color: color-mix(in srgb, var(--warn) 50%, var(--line)); background: var(--warn-soft); }
+  .box.flag h3 { color: var(--warn); }
+  .q { font-family: var(--display); font-weight: 700; color: var(--accent); }
+  .a { margin-top: 0.35rem; }
+  .verdict { display: inline-block; font-family: var(--mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.12rem 0.45rem; border-radius: 4px; background: var(--good-soft); color: var(--good); vertical-align: 2px; }
+  pre { background: var(--surface-2); border-radius: 8px; padding: 0.7rem 0.8rem; overflow-x: auto; margin: 0.6rem 0 0; }
+  pre code { background: none; padding: 0; font-size: 0.8rem; line-height: 1.5; }
+  ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+  li { margin: 0.3rem 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.7rem; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-family: var(--mono); }
+  td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+</style>
+
+<div class="wrap">
+  <span class="eyebrow">Aura · prepared 29 Nov 2026</span>
+  <h1>Aura Review Brief</h1>
+  <p class="lede">
+    Everything outstanding from the last review, plus one finding from testing on a real iPhone
+    that changes how the planner has to be delivered. Nothing has been merged.
+  </p>
+
+  <div class="strip">
+    <div class="stat"><div class="k">Branch head</div><div class="v">f7589f3</div></div>
+    <div class="stat"><div class="k">Main unchanged at</div><div class="v">e5ee766</div></div>
+    <div class="stat"><div class="k">Assertions passing</div><div class="v">360</div></div>
+    <div class="stat"><div class="k">Engines tested</div><div class="v">Chromium + WebKit</div></div>
+  </div>
+
+  <h2>Your two questions</h2>
+
+  <div class="box">
+    <p class="q">1. Has the substring de-duplication been corrected and tested? <span class="verdict">Resolved</span></p>
+    <p class="a">
+      The <code>have.indexOf(add)</code> test is not in the code. It was removed in <code>6cc9cd7</code>.
+      The live line is <code>parts.indexOf(t) === -1</code>, where <code>parts</code> is an <strong>Array</strong>,
+      so it is exact whole-entry matching rather than a text search. The two read almost identically,
+      which is worth seeing in context.
+    </p>
+    <p class="a">Your exact scenario, run in both orderings:</p>
+    <pre><code>A then B → ["I intend to improve my financial situation.",
+            "Improve my financial situation."]
+B then A → ["Improve my financial situation.",
+            "I intend to improve my financial situation."]</code></pre>
+    <p class="a">
+      Also covered: identical entries collapse to one copy; entries differing only by surrounding
+      whitespace collapse to one; entries differing by a single character are both kept; and three
+      legacy records on one lunation merge into a single page keeping all three distinct intentions.
+    </p>
+    <p class="a">
+      <strong>How identical entries are handled:</strong> collapsed deliberately. Two records on the same
+      lunation holding word-for-word identical text are the old key-splitting bug duplicating one piece
+      of writing, not two things the customer wrote. Anything short of exact equality is kept in full.
+    </p>
+  </div>
+
+  <div class="box">
+    <p class="q">2. What happens to malformed journal keys and their text? <span class="verdict">Resolved</span></p>
+    <ul>
+      <li><strong>Accessible?</strong> Yes — shown in “Earlier moons”, labelled with the raw key instead of a date.</li>
+      <li><strong>Overwritable?</strong> No. The journal writes only to the current lunation key, which is always valid.</li>
+      <li><strong>Retained, quarantined or migrated?</strong> Intentionally retained in place. It cannot be put on the moon timeline, and filing someone's writing under a date it does not belong to would be worse than leaving it alone.</li>
+      <li><strong>Do they affect valid entries?</strong> No — a valid entry alongside them migrates correctly.</li>
+    </ul>
+    <p class="a">
+      <strong>Investigating this found real data loss, in a place nobody was looking.</strong> The import
+      filter kept an entry only if its key matched a date's shape, so a key like <code>not-a-date</code> or an
+      empty one was deleted on restore — writing the app still displayed, and that was present in the
+      exported file:
+    </p>
+    <pre><code>keys in the file : ["not-a-date","2024-13-45","","2024-01-11","2026-11-09"]
+keys after import: ["2024-13-45","2024-01-11","2026-11-09"]</code></pre>
+    <p class="a">
+      Fixed in <code>29a277c</code>. Entries were also being rebuilt from <code>intentions</code> and
+      <code>release</code> alone, so a backup written by a later version came back thinner; that is fixed too.
+      Widening the filter opened a <code>__proto__</code> hole, which is closed and permanently tested — the
+      first version of that security test missed it, because building the hostile object in JavaScript
+      never produces the dangerous case that <code>JSON.parse</code> does.
+    </p>
+  </div>
+
+  <h2>New finding: the planner cannot be delivered as a ZIP to Apple devices</h2>
+
+  <div class="box flag">
+    <h3>iOS will not run it from the Files app, and that is not fixable in code</h3>
+    <p class="a">
+      Opening the ZIP on an iPhone produces unstyled HTML and nothing else. A four-way diagnostic on the
+      device established why:
+    </p>
+    <table>
+      <thead><tr><th>Capability</th><th>Result on iOS Quick Look</th></tr></thead>
+      <tbody>
+        <tr><td>Inline CSS</td><td class="n">works</td></tr>
+        <tr><td>External CSS</td><td class="n">blocked</td></tr>
+        <tr><td><strong>Inline JavaScript</strong></td><td class="n"><strong>does not run</strong></td></tr>
+        <tr><td>External JavaScript</td><td class="n">does not run</td></tr>
+      </tbody>
+    </table>
+    <p class="a">
+      Because inline JavaScript is also refused, rebuilding Aura as a single self-contained file would not
+      help. Aura is entirely JavaScript. The planner will reach iPhones and iPads through a web address or
+      not at all.
+    </p>
+    <p class="a">
+      The hosted version has been confirmed working on a real iPhone. The plan is to sell both: a hosted
+      link for phones and tablets, and the ZIP as the permanent copy that works on any computer.
+      <strong>This is a packaging finding. The engine, charts and migration are not implicated, and it
+      would have been equally true before any of this work.</strong>
+    </p>
+  </div>
+
+  <div class="box">
+    <h3>Consequence: storage durability now matters</h3>
+    <p class="a">
+      Safari clears stored data for sites not opened in about a week. For a planner that means losing
+      someone's writing while they were simply busy, and Aura had never asked for its data to be kept.
+      Commit <code>6f6d53d</code> calls <code>navigator.storage.persist()</code> once at startup, records the
+      answer rather than assuming it, and reports it honestly in Settings — including when the browser
+      refuses. Every failure path is covered: no storage API, a refusal, and a rejected promise.
+    </p>
+  </div>
+
+  <h2>The work, commit by commit</h2>
+  <table>
+    <thead><tr><th>Commit</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="n">8e76953</td><td>Replace the built-in ephemeris with Astronomy Engine 2.1.19</td></tr>
+      <tr><td class="n">a358164</td><td>Four corrections from the astronomy review</td></tr>
+      <tr><td class="n">6cc9cd7</td><td>Protect journal text during migration; offer every time zone</td></tr>
+      <tr><td class="n">f1e6ca0</td><td>Reject impossible dates instead of rolling them forward</td></tr>
+      <tr><td class="n">29a277c</td><td>Stop a backup restore from deleting journal entries</td></tr>
+      <tr><td class="n">6f6d53d</td><td>Ask the browser to keep the planner's data, and say whether it agreed</td></tr>
+    </tbody>
+  </table>
+  <p class="a">
+    Nine files, 667 insertions, 108 deletions. The vendored engine has exactly one commit in its history —
+    the original — and still checksums to <code>f41139a8…</code>, byte-identical to the official npm release
+    of astronomy-engine 2.1.19.
+  </p>
+
+  <h2>Where things stand</h2>
+  <ul>
+    <li><strong>Not merged.</strong> <code>main</code> is untouched at <code>e5ee766</code> and remains the rollback point.</li>
+    <li><strong>Master ZIPs intact</strong>, rebuilt from <code>main</code> and verified file-by-file.</li>
+    <li><strong>360 assertions pass</strong> on Chromium and WebKit, plus a 44-check device sweep across iPhone and iPad profiles, a full look-and-feel pass, and an offline ZIP test.</li>
+    <li><strong>Every ZIP built from a commit has been verified</strong> byte-for-byte against that commit.</li>
+  </ul>
+
+  <h2>Still outstanding</h2>
+  <ul>
+    <li><strong>Your sign-off</strong> on the migration and these four follow-up commits.</li>
+    <li><strong>The manual pass on real Apple hardware</strong>, using the hosted link rather than the ZIP. A step-by-step script with exact expected values is ready.</li>
+    <li><strong>A decision on hosting</strong>: GitHub Pages will not serve a private repository on a free account, so Cloudflare Pages or Netlify is the better home.</li>
+    <li><strong>Turning the hosted version into an installable app</strong> — manifest, icon, offline support — not started, deliberately, until this review closes.</li>
+  </ul>
+
+  <footer>
+    Supporting material — full diffs, test output, per-era accuracy figures and chart screenshots — is
+    committed under <code>review/</code> on the branch, so it travels with the code rather than living in a chat log.
+  </footer>
+</div>
