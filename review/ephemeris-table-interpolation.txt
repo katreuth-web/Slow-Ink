@@ -1,0 +1,20 @@
+Four-day table, Catmull-Rom cubic interpolation, checked against daily Horizons values
+body     epoch    days   deg/day   max err deg  max err arcsec
+chiron   1700      366    0.1477     0.0000615          0.2215
+chiron   2000      367    0.1165     0.0000467          0.1681
+chiron   2200      366    0.1164     0.0000494          0.1779
+ceres    1700      366    0.4596     0.0002194          0.7898
+ceres    2000      367    0.4287     0.0003035          1.0926
+ceres    2200      366    0.3941     0.0002736          0.9848
+pallas   1700      366    0.4940     0.0003350          1.2059
+pallas   2000      367    0.4495     0.0006202          2.2327
+pallas   2200      366    0.4185     0.0002874          1.0347
+juno     1700      366    0.5885     0.0001156          0.4162
+juno     2000      367    0.4412     0.0002955          1.0638
+juno     2200      366    0.3941     0.0002290          0.8245
+vesta    1700      366    0.4515     0.0003505          1.2617
+vesta    2000      367    0.5201     0.0003641          1.3106
+vesta    2200      366    0.5392     0.0003675          1.3229
+
+worst across every body and epoch: 2.2327 arcsec  (0.0006202 deg)  — pallas in 2000
+that is 1 part in 48,371 of a zodiac sign

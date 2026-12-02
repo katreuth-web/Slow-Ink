@@ -1,0 +1,631 @@
+<title>Aura Merge Clarifications</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+  /* Layout: one column, five numbered answers matching the questions asked. */
+  :root {
+    --bg: #f7f6fa; --surface: #ffffff; --surface-2: #efecf6;
+    --fg: #191623; --muted: #5c5670; --line: #e1ddee;
+    --accent: #6d4aff; --accent-soft: #ece7ff;
+    --good: #0f7a52; --good-soft: #dcf3e9;
+    --warn: #8a5a00; --warn-soft: #fbefd9;
+    --stop: #a8201a; --stop-soft: #fbe4e2;
+    --display: "Space Grotesk", "Helvetica Neue", sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #131120; --surface: #1c192a; --surface-2: #262135;
+      --fg: #ecebf4; --muted: #a49eba; --line: #332e47;
+      --accent: #a894ff; --accent-soft: #2a2347;
+      --good: #5fd3a3; --good-soft: #153a2c;
+      --warn: #e8c158; --warn-soft: #3a2f16;
+      --stop: #ff9e96; --stop-soft: #431f1d;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #131120; --surface: #1c192a; --surface-2: #262135;
+    --fg: #ecebf4; --muted: #a49eba; --line: #332e47;
+    --accent: #a894ff; --accent-soft: #2a2347;
+    --good: #5fd3a3; --good-soft: #153a2c;
+    --warn: #e8c158; --warn-soft: #3a2f16;
+    --stop: #ff9e96; --stop-soft: #431f1d;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.62; margin: 0; font-size: 16px; }
+  .wrap {
+    max-width: 46rem; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 2.5rem 4rem;
+  }
+  h1,h2,h3,h4 { font-family: var(--display); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 700; letter-spacing: -0.02em; }
+  h2 { font-size: 1.28rem; font-weight: 700; margin-top: 3rem; padding-top: 1rem; border-top: 2px solid var(--accent); }
+  h3 { font-size: 1.04rem; font-weight: 700; margin-top: 1.8rem; }
+  h4 { font-size: 0.95rem; font-weight: 700; margin-top: 1.2rem; }
+  p { margin: 0.6rem 0 0; }
+  ul, ol { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+  li { margin: 0.3rem 0; }
+  .eyebrow { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .lede { color: var(--muted); margin-top: 0.7rem; }
+  code { font-family: var(--mono); font-size: 0.85em; background: var(--surface-2); border-radius: 4px; padding: 0.08em 0.33em; overflow-wrap: anywhere; }
+  pre { background: var(--surface-2); border-radius: 8px; padding: 0.7rem 0.85rem; overflow-x: auto; margin: 0.7rem 0 0; }
+  pre code { background: none; padding: 0; font-size: 0.77rem; line-height: 1.5; }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.88rem; }
+  th, td { text-align: left; padding: 0.42rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-family: var(--mono); }
+  td.n, th.n { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.15rem; margin-top: 1rem; }
+  .box.good { border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+  .box.warn { border-color: color-mix(in srgb, var(--warn) 50%, var(--line)); background: var(--warn-soft); }
+  .box.stop { border-color: color-mix(in srgb, var(--stop) 50%, var(--line)); background: var(--stop-soft); }
+  blockquote { margin: 0.6rem 0 0; padding-left: 0.9rem; border-left: 3px solid var(--accent); color: var(--muted); }
+  footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+</style>
+
+<div class="wrap">
+  <span class="eyebrow">Aura · 2 December 2026 · branch head f7589f3 · nothing merged</span>
+  <h1>Aura Merge Clarifications</h1>
+  <p class="lede">
+    Answers to the five clarifications, with the measurements behind them. No code was changed.
+    Everything in part two is prototype and research work held outside the planner.
+  </p>
+
+  <div class="box good">
+    <h4>New since the last report: Aura checked against JPL directly</h4>
+    <p>
+      Answering your question about Horizons settings required establishing that Horizons produces
+      Aura's coordinate frame. That turned into a second, stronger validation of the existing engine —
+      JPL rather than PyMeeus. Fifty instants per body, spread evenly from 1700 to 2200:
+    </p>
+    <pre><code>body        n     mean″     max″    worst date
+Sun        50     2.733   14.335    2190-01-29
+Moon       50    34.527  206.073    2190-01-29
+Jupiter    50     2.598    6.367    1730-01-03
+Saturn     50     2.947    9.451    1710-01-02
+Pluto      50    13.754   50.669    1740-01-04</code></pre>
+    <p>
+      <strong>Against the gold-standard reference the planets agree to about 3 arcseconds, with a worst
+      case under 10.</strong> That is roughly five times better than the PyMeeus comparison suggested, which
+      means much of the residual I previously reported belonged to PyMeeus rather than to Aura. The Moon
+      remains the outlier and remains worst in the far future.
+    </p>
+  </div>
+
+  <div class="box warn">
+    <h4>A correction to my own working</h4>
+    <p>
+      My comparison script concluded that Aura follows the "system barycentre" convention for Jupiter. That
+      conclusion was not supported. Horizons' Jupiter centre (599) and Jupiter barycentre (5) differ by only
+      <strong>0.022 arcsec on average, 0.059 at most</strong>, while Aura sits about 2.6 arcsec from both.
+      The test cannot distinguish the two conventions, and I should not have said it did. The practical point
+      stands and is better stated the other way round: at this distance the choice of centre is immaterial,
+      being about one part in two million of a zodiac sign.
+    </p>
+  </div>
+
+  <h2>1. The Chiron and asteroid tables</h2>
+
+  <h3>Object identifiers and verified coverage</h3>
+  <p>
+    Horizons needs a trailing semicolon to read an identifier as a small body. Without it, <code>1</code>
+    means Mercury barycentre rather than Ceres — a mistake I made and corrected while preparing this.
+  </p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Object</th><th>Identifier</th><th>Horizons target name</th><th>Coverage verified</th></tr></thead>
+    <tbody>
+      <tr><td>Chiron</td><td><code>2060;</code></td><td>2060 Chiron (1977 UB)</td><td>Full year fetched at 1700, 2000, 2200</td></tr>
+      <tr><td>Ceres</td><td><code>1;</code></td><td>1 Ceres (A801 AA)</td><td>Full year at 1700, 2000, 2200</td></tr>
+      <tr><td>Pallas</td><td><code>2;</code></td><td>2 Pallas</td><td>Full year at 1700, 2000, 2200</td></tr>
+      <tr><td>Juno</td><td><code>3;</code></td><td>3 Juno (A804 RA)</td><td>Full year at 1700, 2000, 2200</td></tr>
+      <tr><td>Vesta</td><td><code>4;</code></td><td>4 Vesta (A807 FA)</td><td>Full year at 1700, 2000, 2200</td></tr>
+      <tr><td>Eris</td><td><code>136199;</code></td><td>136199 Eris (2003 UB313)</td><td>Single date at 1700</td></tr>
+      <tr><td>Pholus</td><td><code>5145;</code></td><td>5145 Pholus (1992 AD)</td><td>Single date at 1700</td></tr>
+      <tr><td>Eros</td><td><code>433;</code></td><td>433 Eros (A898 PA)</td><td>Single date at 1700</td></tr>
+      <tr><td>Nessus</td><td><code>7066;</code></td><td>7066 Nessus (1993 HA2)</td><td>Single date at 1700</td></tr>
+      <tr><td>Psyche</td><td><code>16;</code></td><td>16 Psyche</td><td>Not yet re-verified</td></tr>
+      <tr><td>Hygiea</td><td><code>10;</code></td><td>10 Hygiea</td><td>Not yet re-verified</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    The last two are marked honestly. An earlier batch showed them failing at 1700, which I attributed to
+    throttling; I have since confirmed that one of those failures really was a dropped connection, but I
+    have not gone back and re-verified Psyche and Hygiea individually. <strong>Before committing to Tier 3
+    each object's span must be established properly rather than assumed.</strong>
+  </p>
+
+  <h3>Exact query settings</h3>
+  <pre><code>CENTER      = '500@399'        geocentric, Earth centre
+QUANTITIES  = '31'             ObsEcLon / ObsEcLat
+ANG_FORMAT  = 'DEG'            decimal degrees
+CAL_TYPE    = 'GREGORIAN'      no Julian-calendar switch before 1582
+APPARENT    = 'AIRLESS'        no atmospheric refraction
+EPHEM_TYPE  = 'OBSERVER'
+STEP_SIZE   = '1 d' for validation; 2-4 d for the shipped table</code></pre>
+  <p>Horizons describes that quantity, in its own output, as:</p>
+  <blockquote>
+    "Observer-centered IAU76/80 <strong>ecliptic-of-date</strong> longitude and latitude of the target centers'
+    <strong>apparent</strong> position, with light-time, gravitational deflection of light, and stellar
+    aberrations."
+  </blockquote>
+
+  <h4>Is that consistent with Aura's frame?</h4>
+  <p><strong>Yes, with one small difference worth recording.</strong></p>
+  <ul>
+    <li><strong>Reference plane and frame</strong> — ecliptic of date, IAU76/80 obliquity. Aura's
+      <code>Ecliptic()</code> produces the true ecliptic and equinox of date. Match.</li>
+    <li><strong>Centre</strong> — geocentric both sides.</li>
+    <li><strong>Corrections</strong> — Horizons applies light-time, aberration <em>and</em> gravitational
+      deflection of light. Astronomy Engine applies light-time and aberration but <strong>not</strong>
+      deflection. That term is below 0.05 arcsec except very close to the Sun, so it is far under the
+      interpolation error, but it is a real difference and not something I should paper over.</li>
+    <li><strong>Time scale</strong> — Horizons labels output UT1 before 1962 and UTC after. Aura works in
+      civil time. The two differ by under 0.9 seconds, which moves the fastest body in this group by about
+      0.0005 arcsec.</li>
+    <li><strong>Calendar</strong> — Horizons defaults to a mixed Julian/Gregorian calendar. Every query here
+      sets <code>CAL_TYPE='GREGORIAN'</code>. This matters: a calendar mismatch is exactly the error that
+      produced false results earlier in this project.</li>
+  </ul>
+
+  <h3>Interpolation method and maximum error</h3>
+  <p>
+    Catmull-Rom cubic interpolation through four stored samples, on longitudes unwrapped so the 360°
+    boundary does not break continuity. Validated by fetching a full year of <em>daily</em> Horizons values,
+    keeping every <em>n</em>th day as the table, reconstructing the days between, and comparing. The figure
+    below is the worst case, not the mean.
+  </p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Body</th><th class="n">Step</th><th class="n">1700 max″</th><th class="n">2000 max″</th><th class="n">2200 max″</th><th class="n">Fastest °/day</th></tr></thead>
+    <tbody>
+      <tr><td>Chiron</td><td class="n">4 d</td><td class="n">0.222</td><td class="n">0.168</td><td class="n">0.178</td><td class="n">0.148</td></tr>
+      <tr><td>Ceres</td><td class="n">4 d</td><td class="n">0.790</td><td class="n">1.093</td><td class="n">0.985</td><td class="n">0.460</td></tr>
+      <tr><td>Pallas</td><td class="n">4 d</td><td class="n">1.206</td><td class="n">2.233</td><td class="n">1.035</td><td class="n">0.494</td></tr>
+      <tr><td>Juno</td><td class="n">4 d</td><td class="n">0.416</td><td class="n">1.064</td><td class="n">0.824</td><td class="n">0.589</td></tr>
+      <tr><td>Vesta</td><td class="n">4 d</td><td class="n">1.262</td><td class="n">1.311</td><td class="n">1.323</td><td class="n">0.539</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    <strong>Worst case anywhere: 2.23 arcsec, Pallas in 2000</strong> — one part in 48,000 of a sign. That is
+    comparable to the existing engine's own 2.6 arcsec agreement with JPL, so a four-day table would not be
+    the weakest link, but it would be level with it. Because cubic error falls roughly as the fourth power
+    of step size, <strong>halving to two days for the four main-belt asteroids cuts this by about sixteen
+    times</strong>, to well under a quarter of an arcsecond. Chiron is slow enough to stay at four days.
+    That is the configuration I would ship.
+  </p>
+
+  <h3>Orbital uncertainty and historical extrapolation</h3>
+  <p>
+    This is the part where the interpolation figures could mislead, so I want to be plain. The numbers above
+    measure only <em>how faithfully a table reproduces Horizons</em>. They say nothing about how well Horizons
+    reflects where the object actually was.
+  </p>
+  <ul>
+    <li><strong>Chiron is the weakest case.</strong> It is a Centaur crossing the orbits of Saturn and Uranus,
+      and its motion is formally chaotic — close encounters amplify small differences, so errors grow
+      faster than linearly backwards in time. Its orbit is fitted to observations since 1977 plus
+      pre-discovery plates. A position for 1700 is a three-century backward integration of a chaotic orbit
+      and should be treated as indicative, not exact.</li>
+    <li><strong>The four main-belt asteroids are much better behaved.</strong> Ceres, Pallas, Juno and Vesta
+      are large, long-observed since the early 1800s, and not in chaotic resonances. Backward integration to
+      1700 is an extrapolation of about a century before first observation rather than three.</li>
+    <li><strong>Tier 3 objects are worse again.</strong> Eris, Pholus and Nessus were discovered in the 1990s
+      and 2000s and have correspondingly short observational arcs.</li>
+    <li><strong>A table freezes a solution in time.</strong> JPL refines orbits as observations accumulate.
+      A shipped table reflects the solution on the day it was generated, so it should record which solution
+      it came from — Horizons reports this, for example <code>JPL#171</code> for Chiron — and be
+      regenerated periodically.</li>
+  </ul>
+  <p>
+    My recommendation: ship the table for 1700–2200 to match the planets, and have the chart treat minor
+    bodies outside roughly 1900–2100 the way it already treats out-of-range births — shown, with a note
+    saying the position is less certain. The honest-disclosure mechanism already exists.
+  </p>
+
+  <h3>Data file size, measured rather than estimated</h3>
+  <p>
+    Built from real Horizons output, encoded as a shipped table would be: fixed point at 1e-5°, delta
+    encoded, 32-bit, gzipped.
+  </p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Span</th><th class="n">Samples</th><th class="n">Raw</th><th class="n">Gzipped</th></tr></thead>
+    <tbody>
+      <tr><td>1700–2200, Chiron 4 d + four asteroids 2 d</td><td class="n">410,895</td><td class="n">1,605 KB</td><td class="n">1,296 KB</td></tr>
+      <tr><td>1900–2100, same steps</td><td class="n">164,358</td><td class="n">642 KB</td><td class="n">519 KB</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    About 1.3 MB over the wire for the full five-century span. Dropping precision to 1e-4° — 0.36 arcsec,
+    still six times finer than the interpolation error — makes the deltas fit in 16 bits and roughly halves
+    that again. For a hosted app this is unremarkable; for the downloadable ZIP it is the single largest
+    addition, so it is worth deciding deliberately rather than by default.
+  </p>
+
+  <h2>2. Black Moon Lilith and the lunar nodes</h2>
+  <p>
+    I prototyped all four calculations and validated them. Nothing was added to Aura.
+  </p>
+
+  <h3>Methods</h3>
+  <h4>Mean node and mean Lilith</h4>
+  <p>
+    Closed-form polynomials in time from Meeus's <em>Astronomical Algorithms</em>, chapter 47. The mean
+    ascending node is a direct series. Mean Black Moon Lilith is the <strong>mean lunar apogee</strong>,
+    obtained as the mean longitude of perigee — mean longitude minus mean anomaly — plus 180°. Roughly
+    twenty lines of arithmetic, no dependency, accurate to about an arcsecond as a representation of the
+    mean elements.
+  </p>
+  <h4>True node and true Lilith</h4>
+  <p>
+    Taken from the osculating elements of the Moon's orbit at the instant in question. Astronomy Engine
+    supplies the Moon's geocentric position; velocity comes from a central difference. From those,
+    <code>h = r × v</code> gives the orbital plane and its intersection with the ecliptic is the node; the
+    eccentricity vector gives the direction of perigee, and apogee is opposite it. Again no new dependency —
+    this uses the engine already in the product.
+  </p>
+
+  <h3>Validation</h3>
+  <p>
+    Both true calculations can be checked exactly, because the engine can independently find the moments
+    when the Moon is <em>at</em> the point being computed.
+  </p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Check</th><th class="n">Samples</th><th class="n">Worst disagreement</th></tr></thead>
+    <tbody>
+      <tr><td>True node vs <code>SearchMoonNode</code> crossings, from 1700</td><td class="n">400</td><td class="n">0.51″</td></tr>
+      <tr><td>True Lilith vs <code>SearchLunarApsis</code> apogees, from 1700</td><td class="n">300</td><td class="n">0.10″</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    At a node crossing the Moon sits on the node by definition, and at apogee it sits at the apogee point.
+    Agreement to half an arcsecond over four hundred crossings is about as direct a validation as this
+    admits. Mean values cannot be checked this way — there is no observable instant for a mean element —
+    so those should be cross-checked against published tables before shipping.
+  </p>
+
+  <h3>Mean and true are different definitions, not different precisions</h3>
+  <p>
+    Taking your instruction seriously: <strong>the true calculation is not a more accurate version of the
+    mean one.</strong> They answer different questions. The mean node and mean apogee describe a smoothed,
+    averaged orbit with the short-period wobbles deliberately removed. The true values describe the
+    instantaneous osculating orbit including every perturbation. Each is exact for what it defines. Neither
+    is an approximation of the other, and astrological traditions differ on which is meaningful.
+  </p>
+  <p>How far apart they get, measured weekly over 55 years:</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Factor</th><th class="n">Mean difference</th><th class="n">Largest</th></tr></thead>
+    <tbody>
+      <tr><td>Node</td><td class="n">0.96°</td><td class="n">1.97°</td></tr>
+      <tr><td>Black Moon Lilith</td><td class="n">14.21°</td><td class="n">46.15°</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    <strong>Forty-six degrees is more than a sign and a half.</strong> For a worked example, at
+    1985-03-12 09:30 UTC:
+  </p>
+  <pre><code>mean North Node          51.4240°   Taurus 21°25′
+true North Node          49.9642°   Taurus 19°58′
+mean Black Moon Lilith   20.8710°   Aries 20°52′
+true Black Moon Lilith  344.6616°   Pisces 14°40′</code></pre>
+  <p>
+    The nodes agree on the sign; the two Liliths do not, and are 36° apart. <strong>Labelling the convention
+    is therefore not a nicety, it is a correctness requirement.</strong> A customer told "Lilith in Aries"
+    without being told which Lilith has been given information they cannot check and may contradict
+    elsewhere. I would show the convention in the wheel legend, in the placements table and in the opening
+    line of the reading, and let it be switched.
+  </p>
+
+  <h3>Interpolated or natural apogee</h3>
+  <p>
+    There is a documented third convention, usually called the interpolated or natural apogee. The osculating
+    apogee wobbles sharply and can even appear to reverse; the interpolated version smooths that by taking
+    the apogee implied by the surrounding real apogee passages. It is a reasonable middle ground between the
+    mean and true figures and some practitioners prefer it.
+  </p>
+  <p>
+    <strong>Feasible as a later addition.</strong> The engine's <code>SearchLunarApsis</code> and
+    <code>NextLunarApsis</code> already provide the surrounding apogee instants, which is the input the
+    method needs, so no new dependency arises. I would not put it in the first release: three conventions
+    on one point is a lot to explain, and I would rather see whether customers ask for it.
+  </p>
+
+  <h3>Black Moon Lilith is not asteroid 1181 Lilith</h3>
+  <p>
+    These are unrelated and the names collide badly. For the same instant as above:
+  </p>
+  <pre><code>asteroid 1181 Lilith     257.47°   Sagittarius 17°28′   a real rock in the main belt
+mean Black Moon Lilith    20.87°   Aries 20°52′         a calculated point, the mean lunar apogee
+true Black Moon Lilith   344.66°   Pisces 14°40′        the osculating lunar apogee</code></pre>
+  <p>
+    Three different answers in three different signs. There is also a fourth claimant, the hypothetical
+    "Dark Moon" Lilith of Waldemath, a supposed second satellite of Earth that does not exist. I would
+    support Black Moon Lilith, name it in full everywhere, and if asteroid 1181 is ever added, never
+    abbreviate either to "Lilith" alone.
+  </p>
+
+  <h2>3. JPL data licensing</h2>
+  <p>
+    You asked me not to assume all NASA-hosted data shares one licence. That caution is justified, and
+    checking changed what I would say.
+  </p>
+
+  <h4>a. Copyright in the numbers themselves</h4>
+  <p>
+    A planetary position is a measured and computed fact. Under United States law facts are not
+    copyrightable — the governing authority is <em>Feist Publications v. Rural Telephone Service</em> (1991),
+    which held that a compilation attracts protection only through originality in selection or arrangement,
+    and that effort alone does not create a copyright. A table of positions on a regular time grid has no
+    original selection or arrangement; its content is dictated entirely by physics and by the chosen step.
+    This is the strongest leg of the argument and it does not depend on who published the numbers.
+  </p>
+
+  <h4>b. The source software and ephemeris files</h4>
+  <p>
+    A separate question, and one where the answer would differ. The Horizons software, and the underlying
+    JPL development ephemeris and SPK kernel files, are JPL/Caltech products with their own terms. We would
+    be redistributing <strong>neither</strong>. The proposal ships only numbers queried from the public
+    service. If the plan ever changed to bundling SPK kernels or porting JPL code, this analysis would have
+    to be redone from scratch.
+  </p>
+
+  <h4>c. Terms attached to the data product or service</h4>
+  <p>
+    <strong>JPL publishes no licence or terms of use for Horizons output.</strong> I read the Horizons
+    service page in full: it describes interfaces, uptime and time spans, and says nothing about permitted
+    use, attribution or redistribution. There is no click-through agreement on the API.
+  </p>
+  <p>
+    The document most often cited in this context is the JPL Image Use Policy, and <strong>it does not
+    apply.</strong> Its own first sentence scopes it: "images and video on JPL public web sites". Ephemeris
+    data is neither. Citing it would be the mistake you warned against.
+  </p>
+  <p>
+    Two things from that policy are still worth carrying across as good practice, because they reflect how
+    JPL expects to be treated: a credit line of the form "Courtesy NASA/JPL-Caltech", and an explicit
+    prohibition on implying NASA, JPL or Caltech endorsement of a product. NASA insignia and the JPL logo
+    require written permission and should not appear anywhere in Aura.
+  </p>
+  <p>
+    One genuine complication: JPL is a federally funded research centre <strong>operated by Caltech</strong>,
+    a private institution. The rule that works of the US Government are not copyrightable applies to federal
+    employees, and JPL staff are Caltech employees. So "it is a government work, therefore public domain"
+    is <strong>not</strong> a safe argument here. The facts-are-not-copyrightable argument in (a) does not
+    depend on it and is the one to rely on.
+  </p>
+
+  <h4>d. Proposed third-party notice</h4>
+  <pre><code>Minor body positions (Chiron, Ceres, Pallas, Juno, Vesta)
+Derived from ephemerides generated by the JPL Horizons On-Line Ephemeris
+System, Solar System Dynamics Group, Jet Propulsion Laboratory.
+Courtesy NASA/JPL-Caltech.
+
+Positions were generated on [date] from Horizons orbit solutions
+[solution ids] and are distributed here as precomputed numerical tables.
+No JPL or NASA software or data files are redistributed with this product.
+NASA, JPL and Caltech do not endorse this product and are not associated
+with it. Any errors in these tables are ours, not theirs.</code></pre>
+
+  <div class="box warn">
+    <h4>Where I would stop and get advice</h4>
+    <p>
+      I am confident about the structure of this: facts are not copyrightable, no terms are published, the
+      Image Use Policy is out of scope, and we redistribute no software. I am not a lawyer, the absence of a
+      stated restriction is not the same as an explicit grant, and <strong>this is a commercial product
+      whose central feature would depend on the conclusion.</strong> It is worth an hour of a qualified
+      opinion before launch. The question to put is narrow and cheap to answer: <em>may we redistribute
+      precomputed numerical tables derived from JPL Horizons output inside a paid proprietary product?</em>
+    </p>
+  </div>
+
+  <h2>4. Interpretation structure</h2>
+
+  <h3>What exists today</h3>
+  <p>Aura currently holds <strong>159 passages</strong>:</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Table</th><th class="n">Count</th><th>Covers</th></tr></thead>
+    <tbody>
+      <tr><td><code>astroText.sun/moon/rising</code></td><td class="n">36</td><td>Three factors × twelve signs, the large cards</td></tr>
+      <tr><td><code>astroPlacement</code></td><td class="n">96</td><td>Mercury–Pluto × twelve signs</td></tr>
+      <tr><td><code>astroHouse</code></td><td class="n">12</td><td>One passage per house, shared by every body</td></tr>
+      <tr><td><code>astroKeyword</code></td><td class="n">10</td><td>One phrase per body, used in aspect sentences</td></tr>
+      <tr><td><code>astroAspect</code></td><td class="n">5</td><td>One passage per aspect type, shared by every pair</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    <strong>The current aspect text is exactly the concatenation you said you do not want.</strong> Every
+    aspect reads as a generic sentence about the aspect type followed by the two bodies' keywords joined
+    with "Together:". It works, but it is formulaic, and repeating that pattern across eight new factors
+    would make it conspicuous.
+  </p>
+
+  <h3>What the expansion requires</h3>
+  <p>
+    Eight new interpretive factors: North Node, South Node, Black Moon Lilith, Chiron, Ceres, Pallas, Juno,
+    Vesta. Mean and true are conventions for locating the same point, so they share interpretation text
+    rather than doubling it.
+  </p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Tier</th><th>Content</th><th class="n">Passages</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Factor × sign, written per factor</td><td class="n">96</td><td>Unavoidable; the core of each reading</td></tr>
+      <tr><td>A</td><td>Factor × house, written per factor</td><td class="n">96</td><td>Generic house text would be the concatenation you rejected</td></tr>
+      <tr><td>A</td><td>Retrograde, bodies only</td><td class="n">5</td><td>Nodes and Lilith are points; retrograde does not apply the same way</td></tr>
+      <tr><td>A</td><td>Keyword and short descriptor per factor</td><td class="n">8</td><td>Needed by the chart and aspect lines</td></tr>
+      <tr><td>B</td><td>Bespoke aspects: eight new factors × seven anchors × two tones</td><td class="n">112</td><td>Anchors: Sun, Moon, Ascendant, Mercury, Venus, Mars, Saturn</td></tr>
+      <tr><td>C</td><td>Everything else falls back to the existing generic template</td><td class="n">—</td><td>Honest fallback rather than 765 thin passages</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    <strong>About 317 new passages</strong>, roughly tripling the written content. Writing every aspect
+    combination bespoke would mean 153 pairs × 5 types = <strong>765 passages</strong>, which would either
+    not get written or would get written badly. Tier C is the deliberate compromise: the combinations a
+    reader is most likely to look up are bespoke, the long tail stays templated.
+  </p>
+
+  <h3>Interactions between placements</h3>
+  <p>
+    You asked for these specifically, and they are where generic systems fall down. Three that matter:
+  </p>
+  <ul>
+    <li><strong>The nodes are a single axis, not two placements.</strong> North and South Node are always
+      opposite. They should be written as one passage describing a tension, not two independent readings
+      that happen to contradict each other.</li>
+    <li><strong>Chiron conjunct an angle or a luminary</strong> is conventionally read as far more significant
+      than Chiron elsewhere. A flat sign-plus-house system misses that entirely.</li>
+    <li><strong>A factor in the sign it is associated with</strong>, or on a house cusp, conventionally
+      changes emphasis. This needs a small set of override passages rather than a general rule.</li>
+  </ul>
+  <p>
+    I would implement these as a short list of named overrides checked before the default text, perhaps
+    twenty to thirty in total, each with a condition that is verifiable in a test.
+  </p>
+
+  <h3>A writing and review process</h3>
+  <ol>
+    <li><strong>A style sheet first, before any passage.</strong> Voice, length, tense, and explicitly what
+      Aura will not say: no fatalism, no predictions of death, illness, pregnancy or financial outcome, no
+      claims about other named people in the reader's life. This is also a brand-safety document.</li>
+    <li><strong>Write one factor at a time, completely.</strong> All twelve signs, twelve houses, retrograde
+      and key aspects for Chiron, then move on. Voice stays consistent within a factor, which is what a
+      reader notices.</li>
+    <li><strong>Review in two passes by different criteria</strong> — is it astrologically defensible, and is
+      it worth reading — because they catch different faults.</li>
+    <li><strong>Batches of about 24 passages</strong>, which is one factor's signs and houses, is a reviewable
+      unit. Larger batches get skimmed.</li>
+    <li><strong>A coverage test alongside</strong>, the same kind already running: every factor-and-sign and
+      factor-and-house combination must have non-empty text, and the text displayed must be the one the
+      calculated placement selects.</li>
+  </ol>
+  <p>
+    At roughly fifteen minutes per passage including review, 317 passages is on the order of
+    <strong>eighty hours of writing</strong>. That is the real schedule driver for this phase, and it is
+    several times the engineering effort. It is also the part that cannot be rushed without it showing.
+  </p>
+  <p>No interpretation text has been written. This is structure and estimate only, as instructed.</p>
+
+  <h2>5. Merge recommendation</h2>
+
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Commit</th><th>Changes</th><th>Depends on</th><th>Astronomy?</th><th>Storage or delivery?</th><th>Risk / defer?</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="n">8e769537d437ce55<br>341dd7aa85297a0a<br>aa3349e1</td>
+        <td>Vendors Astronomy Engine 2.1.19; rewrites <code>astro.js</code> positions; adds Pluto text; measured lunar phases in <code>core.js</code>; range, clock and polar guards; third-party licence file. 7 files.</td>
+        <td>Nothing</td>
+        <td><strong>Yes — this is the engine</strong></td>
+        <td>No</td>
+        <td>Largest diff, but the most heavily tested. Do not defer; everything else builds on it.</td>
+      </tr>
+      <tr>
+        <td class="n">a3581647def1a7f2<br>ce88f0a1c43b428f<br>184ed242</td>
+        <td>True lunar age; corrected lunation key plus the journal migration; calendar markers on the event day; house-system labelling; 121 time zones. 4 files.</td>
+        <td><code>8e76953</code></td>
+        <td><strong>Partly.</strong> Lunar age and markers are astronomy; the migration is data integrity. The two cannot be separated — correcting the age is what moved the keys.</td>
+        <td>No</td>
+        <td>Contains the migration, so it carries the most customer-data risk of the six. Also the most tested for that reason.</td>
+      </tr>
+      <tr>
+        <td class="n">6cc9cd790dea12a5<br>5043874be1625341<br>aba112e0</td>
+        <td>Stops the merge discarding writing; carries every field; full browser time-zone list. 3 files.</td>
+        <td><code>a358164</code> — edits the migration it introduced</td>
+        <td>No</td>
+        <td>No</td>
+        <td>Fixes real data loss. Deferring it would mean shipping the bug.</td>
+      </tr>
+      <tr>
+        <td class="n">f1e6ca09fff1fde8<br>ff1c9437532e50de<br>bead83b3</td>
+        <td>Strict date parsing; <code>fmtDay</code> tolerates a missing date. 1 file.</td>
+        <td><code>a358164</code> for the key logic</td>
+        <td>No</td>
+        <td>No</td>
+        <td>Small. Note it <em>must</em> ship with the <code>fmtDay</code> guard — stricter parsing alone would blank six pages.</td>
+      </tr>
+      <tr>
+        <td class="n">29a277cd93aa9fdf<br>96be8842bd7b197f<br>21d3b26e</td>
+        <td>Import keeps every journal entry and field; <code>__proto__</code> refused as key and field. 1 file.</td>
+        <td>Journal entry shape from the chain above</td>
+        <td>No</td>
+        <td><strong>Touches restore</strong>, not storage policy</td>
+        <td>Widens the import filter. Mitigated by caps, typing, escaping and 20 security checks, but it is the one place where attack surface grew.</td>
+      </tr>
+      <tr>
+        <td class="n">6f6d53d63529fbee<br>69c5a0ab280fcc47<br>f9668230</td>
+        <td>Requests persistent storage once at startup; reports the answer in Settings. 2 files.</td>
+        <td>Nothing — independent of all the above</td>
+        <td>No</td>
+        <td><strong>Yes — this is the storage commit</strong></td>
+        <td>Lowest risk of the six. Additive, no behaviour change when the browser refuses, more relevant hosted than it was as a ZIP.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="box good">
+    <h4>Can the existing work merge independently of Chiron, the asteroids, Lilith and the nodes?</h4>
+    <p>
+      <strong>Yes, without qualification.</strong> None of the new work exists in the branch. Not one line of
+      the proposal in part two has been written into the planner. The expansion is purely additive — new
+      factors alongside the existing ten, a new data file, new text tables — and it changes nothing about how
+      the current ten bodies are calculated, displayed or interpreted.
+    </p>
+    <p>
+      Holding the merge would make the expansion <em>harder</em> to review, not easier: it would be developed
+      against an unmerged branch and reviewed as one large change rather than as a clean addition to a
+      settled base.
+    </p>
+  </div>
+
+  <h3>Recommendation</h3>
+  <p>
+    <strong>Merge all six, in the order listed</strong>, plus the documentation commits under
+    <code>review/</code>, which touch no planner code. There is no commit I would defer. The only separable
+    one is <code>6f6d53d6</code>, and separating it would mean leaving a genuine protection out of a product
+    about to be delivered over the web.
+  </p>
+  <p>
+    <strong>Then treat the expansion as its own phase</strong>, starting with the nodes and Lilith, which
+    need no new dependency, carry no licensing exposure, and are independently verifiable against the engine
+    already in the product.
+  </p>
+
+  <h3>On not revisiting this again</h3>
+  <p>
+    Three things in this round would have been caught before release by the process we now have, and were
+    not caught by code review alone: Pluto measured against the wrong reference frame, a comparison script
+    drawing a conclusion its own data could not support, and a planner that could not run on an iPhone at
+    all. Each was found by testing against an independent source and then checking the test itself when the
+    answer looked surprising.
+  </p>
+  <p>
+    What would keep the foundation settled is modest: the accuracy comparison and the chart-structure checks
+    run as a suite against any future change to the astronomy, each new factor validated against JPL rather
+    than against the table that produced it, and the habit of treating a surprising measurement as a
+    suspected fault in the measurement first. All of that now exists and is committed under
+    <code>review/</code> rather than living in a chat log.
+  </p>
+
+  <footer>
+    No code changed. <code>main</code> at <code>e5ee766</code>, branch at <code>f7589f3</code>.
+    Figures here come from JPL Horizons queries, from the bundled Astronomy Engine, and from prototypes held
+    outside the planner — all made while preparing this document, with the harnesses committed alongside.
+  </footer>
+</div>
