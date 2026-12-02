@@ -387,13 +387,19 @@ f1e6ca09fff1fde8ff1c9437532e50debead83b3   impossible dates rejected, safe forma
 29a277cd93aa9fdf96be8842bd7b197f21d3b26e   restore no longer deletes entries, __proto__
 6f6d53d63529fbee69c5a0ab280fcc47f9668230   persistent storage requested and reported</code></pre>
   <p>
-    <strong>Merge candidate (branch head):</strong>
-    <code>b99ebee9a60310a10533c54aff4d664930631b40</code>
+    <strong>Merge candidate, stated so it cannot go stale:</strong> the planner code to be merged is the
+    six commits above, the last of which is
+    <code>6f6d53d63529fbee69c5a0ab280fcc47f9668230</code>.
   </p>
-  <p style="color:var(--muted); font-size:0.92em">
-    That head includes the evidence committed alongside this document. The planner code it carries is
-    unchanged from <code>6f6d53d6</code>; only files under <code>review/</code> differ.
+  <p>
+    Every later commit on this branch touches only <code>review/</code>, so the branch head keeps moving as
+    evidence is added while the planner code does not change. The check that matters, and that stays true
+    whatever the head is:
   </p>
+  <pre><code>git diff 6f6d53d HEAD -- aura-planner/     # returns nothing</code></pre>
+  <p>
+    Merging the branch brings the six code commits plus the documentation. Merging only the code is
+    <code>main..6f6d53d</code>.
   <p>
     Every commit after <code>6f6d53d6</code> on this branch touches only <code>review/</code>. Verified:
     <code>git diff 6f6d53d HEAD -- aura-planner/</code> returns nothing, so the planner code at the branch
