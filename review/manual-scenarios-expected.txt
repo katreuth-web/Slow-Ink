@@ -1,0 +1,147 @@
+================================================================
+SCENARIO 1 — a normal birth date and time
+  input: 1985-03-12 09:30  London  lat 51.5072  lon -0.1276  Europe/London
+  footer      : 1985-03-12 at 09:30 · London · ASC Gemini 15°12′ · MC Aquarius 9°54′ · Placidus houses
+  big card    : Sun in Pisces
+  big card    : Moon in Sagittarius
+  big card    : Rising in Gemini
+  big card    : Sun in Pisces 21°45′ · house 11
+  big card    : Moon in Sagittarius 4°41′ · house 6
+  placement   : Sun in Pisces 21°45′ · house 11
+  placement   : Moon in Sagittarius 4°41′ · house 6
+  placement   : Mercury in Aries 8°54′ · house 11
+  placement   : Venus in Aries 22°15′ · house 12
+  placement   : Mars in Aries 27°56′ · house 12
+  placement   : Jupiter in Aquarius 7°18′ · house 9
+  placement   : Saturn in Scorpio 28°06′ · house 6 · retrograde
+  placement   : Uranus in Sagittarius 17°56′ · house 7
+  placement   : Neptune in Capricorn 3°27′ · house 7
+  placement   : Pluto in Scorpio 4°24′ · house 6 · retrograde
+  House 1 · Gemini 15°12′
+  House 10 · Aquarius 9°54′
+  flags       : {"houseFallback":false,"outOfRange":false,"clock":{"nonexistent":false,"ambiguous":false}}
+
+================================================================
+SCENARIO 2 — unknown birth time (must fall back to noon and say so)
+  input: 1985-03-12 (time unknown)  London  lat 51.5072  lon -0.1276  Europe/London
+  footer      : 1985-03-12 · London · ASC Cancer 19°03′ · MC Pisces 19°04′ · Placidus houses
+  big card    : Sun in Pisces
+  big card    : Moon in Sagittarius
+  big card    : Rising in Cancer
+  big card    : Sun in Pisces 21°51′ · house 10
+  big card    : Moon in Sagittarius 6°09′ · house 5
+  placement   : Sun in Pisces 21°51′ · house 10
+  placement   : Moon in Sagittarius 6°09′ · house 5
+  placement   : Mercury in Aries 9°03′ · house 10
+  placement   : Venus in Aries 22°15′ · house 10
+  placement   : Mars in Aries 28°01′ · house 11
+  placement   : Jupiter in Aquarius 7°19′ · house 8
+  placement   : Saturn in Scorpio 28°06′ · house 5 · retrograde
+  placement   : Uranus in Sagittarius 17°56′ · house 6
+  placement   : Neptune in Capricorn 3°27′ · house 6
+  placement   : Pluto in Scorpio 4°24′ · house 5 · retrograde
+  House 1 · Cancer 19°03′
+  House 10 · Pisces 19°04′
+  NOTE        : Birth time unknown: the chart uses 12:00 noon. Your Rising sign and houses are approximate.
+  flags       : {"houseFallback":false,"outOfRange":false,"clock":{"nonexistent":false,"ambiguous":false}}
+
+================================================================
+SCENARIO 3a — a clock time that never existed (spring forward)
+  input: 1985-03-31 01:30  London  lat 51.5072  lon -0.1276  Europe/London
+  footer      : 1985-03-31 at 01:30 · London · ASC Sagittarius 27°55′ · MC Scorpio 2°57′ · Placidus houses
+  big card    : Sun in Aries
+  big card    : Moon in Cancer
+  big card    : Rising in Sagittarius
+  big card    : Sun in Aries 10°17′ · house 3
+  big card    : Moon in Cancer 27°00′ · house 7
+  placement   : Sun in Aries 10°17′ · house 3
+  placement   : Moon in Cancer 27°00′ · house 7
+  placement   : Mercury in Aries 16°24′ · house 3 · retrograde
+  placement   : Venus in Aries 16°29′ · house 3 · retrograde
+  placement   : Mars in Taurus 11°25′ · house 4
+  placement   : Jupiter in Aquarius 10°46′ · house 1
+  placement   : Saturn in Scorpio 27°40′ · house 11 · retrograde
+  placement   : Uranus in Sagittarius 17°57′ · house 12 · retrograde
+  placement   : Neptune in Capricorn 3°36′ · house 1
+  placement   : Pluto in Scorpio 4°00′ · house 10 · retrograde
+  House 1 · Sagittarius 27°55′
+  House 10 · Scorpio 2°57′
+  NOTE        : The clocks went forward over this birth time, so that time did not exist at this place. The chart uses the closest real moment — if you know whether y
+  flags       : {"houseFallback":false,"outOfRange":false,"clock":{"nonexistent":true,"ambiguous":false}}
+
+================================================================
+SCENARIO 3b — a clock time that happened twice (clocks back)
+  input: 1985-10-27 01:30  London  lat 51.5072  lon -0.1276  Europe/London
+  footer      : 1985-10-27 at 01:30 · London · ASC Virgo 7°17′ · MC Taurus 29°55′ · Placidus houses
+  big card    : Sun in Scorpio
+  big card    : Moon in Aries
+  big card    : Rising in Virgo
+  big card    : Sun in Scorpio 3°34′ · house 3
+  big card    : Moon in Aries 15°23′ · house 8
+  placement   : Sun in Scorpio 3°34′ · house 3
+  placement   : Moon in Aries 15°23′ · house 8
+  placement   : Mercury in Scorpio 23°52′ · house 3
+  placement   : Venus in Libra 13°03′ · house 2
+  placement   : Mars in Virgo 29°38′ · house 2
+  placement   : Jupiter in Aquarius 8°02′ · house 5
+  placement   : Saturn in Scorpio 27°33′ · house 3
+  placement   : Uranus in Sagittarius 15°40′ · house 4
+  placement   : Neptune in Capricorn 1°22′ · house 4
+  placement   : Pluto in Scorpio 4°38′ · house 3
+  House 1 · Virgo 7°17′
+  House 10 · Taurus 29°55′
+  NOTE        : The clocks went back over this birth time, so it happened twice at this place. The chart uses the later of the two. If you were born before the change
+  flags       : {"houseFallback":false,"outOfRange":false,"clock":{"nonexistent":false,"ambiguous":true}}
+  within 1 deg of a sign edge: Mars Virgo 29.6404
+
+================================================================
+SCENARIO 4 — inside the polar circle (house system must fall back)
+  input: 1985-03-12 09:30  Tromso  lat 69.6496  lon 18.956  Europe/Oslo
+  footer      : 1985-03-12 at 09:30 · Tromso · ASC Leo 1°16′ · MC Aquarius 13°55′ · Equal houses
+  big card    : Sun in Pisces
+  big card    : Moon in Sagittarius
+  big card    : Rising in Leo
+  big card    : Sun in Pisces 21°42′ · house 8
+  big card    : Moon in Sagittarius 4°06′ · house 5
+  placement   : Sun in Pisces 21°42′ · house 8
+  placement   : Moon in Sagittarius 4°06′ · house 5
+  placement   : Mercury in Aries 8°51′ · house 9
+  placement   : Venus in Aries 22°15′ · house 9
+  placement   : Mars in Aries 27°55′ · house 9
+  placement   : Jupiter in Aquarius 7°18′ · house 7
+  placement   : Saturn in Scorpio 28°06′ · house 4 · retrograde
+  placement   : Uranus in Sagittarius 17°56′ · house 5
+  placement   : Neptune in Capricorn 3°27′ · house 6
+  placement   : Pluto in Scorpio 4°24′ · house 4 · retrograde
+  House 1 · Leo 1°16′
+  House 10 · Taurus 1°16′
+  NOTE        : This birth place is inside the polar circle, where Placidus houses have no answer — several cusps would land on the same degree. The chart falls back 
+  flags       : {"houseFallback":true,"outOfRange":false,"clock":{"nonexistent":false,"ambiguous":false}}
+
+SCENARIO 5 search: closest sign-boundary case found in 1980-1983 (New York, noon)
+  Sun at Pisces 29.99809  (0.11 arcmin from the edge of the sign)  on 1981-03-20
+
+================================================================
+SCENARIO 5 — a placement sitting on a sign boundary
+  input: 1981-03-20 12:00  New York  lat 40.7128  lon -74.006  America/New_York
+  footer      : 1981-03-20 at 12:00 · New York · ASC Cancer 18°11′ · MC Pisces 29°03′ · Placidus houses
+  big card    : Sun in Pisces
+  big card    : Moon in Libra
+  big card    : Rising in Cancer
+  big card    : Sun in Pisces 29°59′ · house 10
+  big card    : Moon in Libra 0°45′ · house 4
+  placement   : Sun in Pisces 29°59′ · house 10
+  placement   : Moon in Libra 0°45′ · house 4
+  placement   : Mercury in Pisces 2°51′ · house 9
+  placement   : Venus in Pisces 25°30′ · house 9
+  placement   : Mars in Aries 2°47′ · house 10
+  placement   : Jupiter in Libra 6°12′ · house 4 · retrograde
+  placement   : Saturn in Libra 6°56′ · house 4 · retrograde
+  placement   : Uranus in Sagittarius 0°00′ · house 5 · retrograde
+  placement   : Neptune in Sagittarius 24°50′ · house 6
+  placement   : Pluto in Libra 23°35′ · house 4 · retrograde
+  House 1 · Cancer 18°11′
+  House 10 · Pisces 29°03′
+  flags       : {"houseFallback":false,"outOfRange":false,"clock":{"nonexistent":false,"ambiguous":false}}
+  within 1 deg of a sign edge: Sun Pisces 29.9981, Moon Libra 0.7571, Uranus Sagittarius 0.0021
+

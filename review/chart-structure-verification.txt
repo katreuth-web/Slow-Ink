@@ -1,0 +1,22 @@
+    30 charts examined across 5 places and 6 moments
+PASS  cusps, angles, signs, houses, aspects and retrograde all self-consistent
+      no discrepancies
+    angles written for independent checking: 30 charts
+    bodies checked on the rendered page: 11
+      Sun in Pisces 21°45′ · house 11
+      Moon in Sagittarius 4°41′ · house 6
+      Mercury in Aries 8°54′ · house 11
+PASS  every calculated body appears on the page
+      all 11
+PASS  the sign shown is the sign that was calculated
+      all match
+PASS  the house shown is the house that was calculated
+      all match
+PASS  every calculated placement has interpretation text
+      all present
+PASS  the interpretation on the page is the one selected by the calculated sign
+      all 11 match
+PASS  no JavaScript errors
+      none
+
+7 passed, 0 failed
