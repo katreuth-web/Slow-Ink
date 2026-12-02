@@ -38,7 +38,10 @@ const dot = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const mag = a => Math.sqrt(dot(a, a));
 
 /* GM of the Earth-Moon system in AU^3/day^2 */
-const MU = 8.997011346712e-10 * (1 + 1/81.30056);
+/* GM of the Earth-Moon system, AU^3/day^2. This constant ALREADY includes the
+   Moon; multiplying by the mass ratio again overstates it by 1.23%, which rotates
+   the computed apogee by up to 20 degrees. */
+const MU = 8.997011546044e-10;
 
 function trueNode(date) {
   const { r, v } = state(date);

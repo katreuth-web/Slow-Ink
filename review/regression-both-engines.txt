@@ -1,0 +1,195 @@
+=== CHROMIUM ===
+ENGINE: chromium 158.0.8127.36
+
+--- the Saturn corrections
+    1916-10-05  Saturn 119.3148  Cancer  (old engine said Leo)
+PASS  1916-10-05: Saturn reads Cancer
+PASS  1916-10-05: within 0.01° of reference
+      0.00000
+    1919-08-07  Saturn 149.3667  Leo  (old engine said Virgo)
+PASS  1919-08-07: Saturn reads Leo
+PASS  1919-08-07: within 0.01° of reference
+      0.00003
+
+--- Pluto, structure, retrograde
+PASS  Pluto 1800-01-01: Pisces with a house
+      Pisces h11
+PASS  Pluto 1930-02-18: Cancer with a house
+      Cancer h2
+PASS  Pluto 2026-11-11: Aquarius with a house
+      Aquarius h12
+PASS  Pluto 2200-01-01: Leo with a house
+      Leo h5
+PASS  ten bodies in the chart
+PASS  planet keys unchanged
+      deg,house,lon,name,retro,sign,signIndex
+PASS  retrograde works and never flags Sun or Moon
+      Saturn,Uranus,Neptune,Pluto
+
+--- the Sun sign-boundary rounding case
+    Sun    359.99809°  -> Pisces 29.9981  (0.11′ from Aries)
+    Uranus 240.00214°  -> Sagittarius 0.0021
+PASS  the Sun at 29.998° stays in Pisces, not rounded into Aries
+PASS  its degree stays inside the sign
+      29.99809
+PASS  Uranus at 0.002° reads Sagittarius, not Scorpio
+PASS  and the page prints it as Pisces 29°5x′
+      Sun in Pisces
+PASS  the page never shows it as Aries
+
+--- honesty guards
+PASS  1650 flagged out of range
+PASS  1990 not flagged
+PASS  a time that never existed is flagged
+PASS  a time that happened twice is flagged
+PASS  the polar fallback triggers at 69.6°N
+PASS  and the fallback cusps form one proper ring
+      360.00
+PASS  the MC is reported separately from the 10th cusp under equal houses
+PASS  normal latitudes still use Placidus with MC = 10th cusp
+
+--- house-system labelling
+PASS  London: chart names "Placidus houses"
+PASS  Tromso: chart names "Equal houses"
+
+--- lunar calendar
+    400 days: 14 new moons, 13 full moons
+PASS  one calendar marker per new moon, on the right day
+      spurious: []  missed: []  marks=14 events=14
+PASS  and one per full moon
+      13 vs 13
+PASS  moon age is true elapsed time since the new moon
+PASS  phase name and lit fraction sane
+      Waxing crescent 9.6%
+
+--- time zones
+PASS  the full browser zone list is offered
+      425 options
+PASS  a zone outside the common list is selected
+PASS  Indiana 1985 summer matches Chicago, differs from New York (historically correct)
+PASS  Indiana 1985 winter matches New York, differs from Chicago
+
+--- storage persistence
+    {"supported":true,"granted":false,"checked":true}
+PASS  persistence is requested and an answer recorded
+PASS  and Settings reports the real answer
+      Your browser has not promised to keep this data, so it may be cleared …
+
+--- backup, restore and import
+    {"key":"2026-11-09","name":"Regression","birth":"1916-10-05","intentions":"a sentence to find again","release":"something to let go of","mood":4,"version":2}
+PASS  backup format still v2
+PASS  profile survives the round trip
+PASS  the birth record survives
+PASS  journal text survives
+PASS  and a field beyond the two the page writes survives
+PASS  and it is still there after a reload
+PASS  the restored 1916 chart recomputes correctly
+      Saturn Cancer, 10 bodies
+
+--- pages
+PASS  every page renders with no undefined, NaN or Invalid Date
+      all clean
+PASS  zero network requests
+      none
+PASS  no JavaScript errors
+      none
+
+chromium: 46 passed, 0 failed
+
+=== WEBKIT ===
+ENGINE: webkit 26.6
+
+--- the Saturn corrections
+    1916-10-05  Saturn 119.3148  Cancer  (old engine said Leo)
+PASS  1916-10-05: Saturn reads Cancer
+PASS  1916-10-05: within 0.01° of reference
+      0.00000
+    1919-08-07  Saturn 149.3667  Leo  (old engine said Virgo)
+PASS  1919-08-07: Saturn reads Leo
+PASS  1919-08-07: within 0.01° of reference
+      0.00003
+
+--- Pluto, structure, retrograde
+PASS  Pluto 1800-01-01: Pisces with a house
+      Pisces h11
+PASS  Pluto 1930-02-18: Cancer with a house
+      Cancer h2
+PASS  Pluto 2026-11-11: Aquarius with a house
+      Aquarius h12
+PASS  Pluto 2200-01-01: Leo with a house
+      Leo h5
+PASS  ten bodies in the chart
+PASS  planet keys unchanged
+      deg,house,lon,name,retro,sign,signIndex
+PASS  retrograde works and never flags Sun or Moon
+      Saturn,Uranus,Neptune,Pluto
+
+--- the Sun sign-boundary rounding case
+    Sun    359.99809°  -> Pisces 29.9981  (0.11′ from Aries)
+    Uranus 240.00214°  -> Sagittarius 0.0021
+PASS  the Sun at 29.998° stays in Pisces, not rounded into Aries
+PASS  its degree stays inside the sign
+      29.99809
+PASS  Uranus at 0.002° reads Sagittarius, not Scorpio
+PASS  and the page prints it as Pisces 29°5x′
+      Sun in Pisces
+PASS  the page never shows it as Aries
+
+--- honesty guards
+PASS  1650 flagged out of range
+PASS  1990 not flagged
+PASS  a time that never existed is flagged
+PASS  a time that happened twice is flagged
+PASS  the polar fallback triggers at 69.6°N
+PASS  and the fallback cusps form one proper ring
+      360.00
+PASS  the MC is reported separately from the 10th cusp under equal houses
+PASS  normal latitudes still use Placidus with MC = 10th cusp
+
+--- house-system labelling
+PASS  London: chart names "Placidus houses"
+PASS  Tromso: chart names "Equal houses"
+
+--- lunar calendar
+    400 days: 14 new moons, 13 full moons
+PASS  one calendar marker per new moon, on the right day
+      spurious: []  missed: []  marks=14 events=14
+PASS  and one per full moon
+      13 vs 13
+PASS  moon age is true elapsed time since the new moon
+PASS  phase name and lit fraction sane
+      Waxing crescent 9.6%
+
+--- time zones
+PASS  the full browser zone list is offered
+      445 options
+PASS  a zone outside the common list is selected
+PASS  Indiana 1985 summer matches Chicago, differs from New York (historically correct)
+PASS  Indiana 1985 winter matches New York, differs from Chicago
+
+--- storage persistence
+    {"supported":true,"granted":false,"checked":true}
+PASS  persistence is requested and an answer recorded
+PASS  and Settings reports the real answer
+      Your browser has not promised to keep this data, so it may be cleared …
+
+--- backup, restore and import
+    {"key":"2026-11-09","name":"Regression","birth":"1916-10-05","intentions":"a sentence to find again","release":"something to let go of","mood":4,"version":2}
+PASS  backup format still v2
+PASS  profile survives the round trip
+PASS  the birth record survives
+PASS  journal text survives
+PASS  and a field beyond the two the page writes survives
+PASS  and it is still there after a reload
+PASS  the restored 1916 chart recomputes correctly
+      Saturn Cancer, 10 bodies
+
+--- pages
+PASS  every page renders with no undefined, NaN or Invalid Date
+      all clean
+PASS  zero network requests
+      none
+PASS  no JavaScript errors
+      none
+
+webkit: 46 passed, 0 failed

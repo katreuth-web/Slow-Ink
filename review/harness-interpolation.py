@@ -40,18 +40,18 @@ def catmull(y0, y1, y2, y3, t):
     return ((a0*t + a1)*t + a2)*t + y1
 
 
-STEP = 4
-print('Four-day table, Catmull-Rom cubic interpolation, checked against daily Horizons values')
-print(f"{'body':9}{'epoch':7}{'days':>6}{'deg/day':>10}{'max err deg':>14}{'max err arcsec':>16}")
+PLAN = {'chiron': 4, 'ceres': 2, 'pallas': 2, 'juno': 2, 'vesta': 2}
+print('Proposed table spacing, Catmull-Rom cubic interpolation, checked against daily Horizons values')
+print(f"{'body':9}{'step':>5}{'epoch':>7}{'days':>6}{'deg/day':>10}{'max err deg':>14}{'max err arcsec':>16}")
 rows = []
-for body in ['chiron', 'ceres', 'pallas', 'juno', 'vesta']:
+for body, STEP in PLAN.items():
     for yr in [1700, 2000, 2200]:
         path = f'hz/{body}_{yr}.txt'
         if not os.path.exists(path):
             continue
         v = parse(path)
         if len(v) < 60:
-            print(f"{body:9}{yr:<7}{'(no data)':>6}")
+            print(f"{body:9}{STEP:>5}{yr:>7}{'(no data)':>6}")
             continue
         v = unwrap(v)
         speed = max(abs(v[i+1]-v[i]) for i in range(len(v)-1))
@@ -61,7 +61,7 @@ for body in ['chiron', 'ceres', 'pallas', 'juno', 'vesta']:
                 est = catmull(v[i-STEP], v[i], v[i+STEP], v[i+2*STEP], k/STEP)
                 worst = max(worst, abs(est - v[i+k]))
         rows.append((body, yr, worst))
-        print(f"{body:9}{yr:<7}{len(v):>6}{speed:>10.4f}{worst:>14.7f}{worst*3600:>16.4f}")
+        print(f"{body:9}{STEP:>5}{yr:>7}{len(v):>6}{speed:>10.4f}{worst:>14.7f}{worst*3600:>16.4f}")
 
 if rows:
     w = max(rows, key=lambda r: r[2])

@@ -7,13 +7,13 @@ LUNAR NODES AND BLACK MOON LILITH — prototype validation
    worst disagreement: 0.51 arcsec (0.000141°)
 
 2. True (osculating) Lilith vs 300 engine-found lunar apogees
-   worst disagreement: 0.10 arcsec (0.000028°)
+   worst disagreement: 0.12 arcsec (0.000034°)
 
 3. Mean versus true, sampled weekly over ~55 years from 1900
    Node:
    mean difference 0.962°, largest 1.974° (on 1923-10-22)
    Black Moon Lilith:
-   mean difference 14.210°, largest 46.152° (on 1936-12-21)
+   mean difference 10.889°, largest 29.952° (on 1923-12-31)
 
 4. Worked example — 1985-03-12 09:30 UTC
    mean North Node          51.4240°   Taurus 21°25′
@@ -21,4 +21,4 @@ LUNAR NODES AND BLACK MOON LILITH — prototype validation
    true North Node          49.9642°   Taurus 19°58′
    true South Node         229.9642°   Scorpio 19°58′
    mean Black Moon Lilith   20.8710°   Aries 20°52′
-   true Black Moon Lilith  344.6616°   Pisces 14°40′
+   true Black Moon Lilith  356.6212°   Pisces 26°37′
