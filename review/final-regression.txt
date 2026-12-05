@@ -1,0 +1,18 @@
+REGRESSION AGAINST FINAL MERGE CANDIDATE
+commit: cf75ff0ccebefb87703599da263dd75f686aedd0
+run:    2026-12-05T21:15Z
+
+regression           chromium  OK     46 passed
+regression           webkit    OK     46 passed
+journal_integrity    chromium  OK     18 passed
+journal_integrity    webkit    OK     18 passed
+migration_edges      chromium  OK     15 passed
+migration_edges      webkit    OK     15 passed
+import_safety        chromium  OK     20 passed
+import_safety        webkit    OK     20 passed
+datestrict           chromium  OK     10 passed
+datestrict           webkit    OK     10 passed
+chart_verify         chromium  OK     7 passed
+chart_verify         webkit    OK     7 passed
+
+TOTAL: 232 passed, 0 failed
