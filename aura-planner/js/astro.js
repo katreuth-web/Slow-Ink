@@ -1,7 +1,10 @@
 /* Aura — Birth Chart: works out your natal chart from your birth date, time and place, and reads it in plain words.
-   Positions come from Astronomy Engine 2.1.19 (vendor/astronomy.browser.min.js, MIT, Don Cross), which agrees
-   with JPL Horizons to under half an arcminute for every body including Pluto. House cusps are still Aura's own
-   Placidus calculation. Everything is worked out on the device; nothing is sent anywhere. */
+   Positions come from Astronomy Engine 2.1.19 (vendor/astronomy.browser.min.js, MIT, Don Cross). Compared with
+   JPL Horizons at 50 sampled instants spread over 1700-2200, the MEAN difference was about 3 arcseconds for the
+   planets, 14 for Pluto and 35 for the Moon; the LARGEST difference at any sampled instant was 9 arcseconds for
+   Saturn, 51 for Pluto and 206 for the Moon, the worst cases falling at the far edges of that range. Those are
+   sampled figures, not a bound that holds for every date. House cusps are still Aura's own Placidus calculation.
+   Everything is worked out on the device; nothing is sent anywhere. */
 (function () {
   "use strict";
   var A = window.Aura, esc = A.esc, ic = A.ic, T = A.astroText;
