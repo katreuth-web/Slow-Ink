@@ -267,10 +267,49 @@ function eqjToEcl(v) {
     </p>
     <p>Both are fixed in the replacement, which now lists every compared body with both figures.</p>
   </div>
-  <p><strong>Final wording, commit <code>b256c99ba9d341eb48ca67e905fd3ae74ca40769</code></strong>. One file, comment only.</p>
-  <pre><code>/* Aura — Birth Chart: works out your natal chart from your birth date, time and place, and reads it in plain words.
+  <div class="box warn">
+    <h4>And you caught a second thing: two of the five were barycentres</h4>
+    <p>
+      You asked whether Saturn and Pluto were compared against the planets or their barycentres. They were
+      compared against the <strong>barycentres</strong>, and the comment did not say so. The exact Horizons
+      targets, read back from the saved response headers:
+    </p>
+    <pre><code>sun.txt           Target body name: Sun (10)                   {source: DE441}
+moon.txt          Target body name: Moon (301)                 {source: DE441}
+jupiter.txt       Target body name: Jupiter (599)              {source: jup365_merged}
+jupiter_bary.txt  Target body name: Jupiter Barycenter (5)     {source: DE441}
+saturn_bary.txt   Target body name: Saturn Barycenter (6)      {source: DE441}
+pluto_bary.txt    Target body name: Pluto Barycenter (9)       {source: DE441}</code></pre>
+    <p>
+      <strong>Jupiter is the planet itself.</strong> The figures in the comment, 2.6 mean and 6.4 largest,
+      are from <code>jupiter.txt</code>, target 599. I fetched the barycentre as well, and it gives 2.596
+      and 6.343 &mdash; so close to the centre's 2.598 and 6.367 that the two cannot be told apart at this
+      level. That is why I withdrew the earlier claim that the comparison showed Aura following the
+      barycentre convention: the two Horizons series differ from each other by about 0.02&Prime; while Aura
+      sits 2.6&Prime; from both, so this test does not discriminate between them.
+    </p>
+    <p>
+      <strong>Saturn and Pluto had no choice.</strong> The planet centres carry no Horizons ephemeris
+      across a 1700&ndash;2200 range, and I re-confirmed both refusals rather than quote them from memory:
+    </p>
+    <pre><code>COMMAND=699   No ephemeris for target "Saturn" prior to A.D. 1749-DEC-30 23:59:42.6783 UT
+COMMAND=999   No ephemeris for target "Pluto"  prior to A.D. 1800-JAN-02 23:59:41.3795 UT</code></pre>
+    <p>
+      So for the span you asked to be covered, barycentres were the only available targets. For Saturn the
+      centre-to-barycentre offset in ecliptic longitude is small compared with the 2.9&Prime; figure; for
+      Pluto it is larger relative to a 13.8&Prime; figure, and I have not measured it, so I am not claiming
+      how much of Pluto's 13.8&Prime; is engine disagreement and how much is the centre-barycentre
+      difference. The comment now names the targets so the number is read against the right object.
+    </p>
+  </div>
+
+  <p><strong>Final wording, commit <code>b38b876b90b1cc051233f0f0eb21bec871f22801</code></strong>. One file, comment only.</p>
+  <pre><code>/* Aura &mdash; Birth Chart: works out your natal chart from your birth date, time and place, and reads it in plain words.
    Positions come from Astronomy Engine 2.1.19 (vendor/astronomy.browser.min.js, MIT, Don Cross). Five bodies
-   were compared with JPL Horizons at 50 sampled instants spread over 1700-2200, in arcseconds:
+   were compared with JPL Horizons at 50 sampled instants spread over 1700-2200. The Horizons targets were
+   Sun (10), Moon (301), Jupiter (599), Saturn Barycenter (6) and Pluto Barycenter (9): the Saturn and Pluto
+   planet centres carry no Horizons ephemeris before 1749 and 1800, so their barycentres were the only
+   targets covering this range. Differences in arcseconds:
        MEAN     Jupiter 2.6   Sun 2.7   Saturn 2.9   Pluto 13.8   Moon 34.5
        LARGEST  Jupiter 6.4   Saturn 9.5   Sun 14.3   Pluto 50.7   Moon 206.1
    The largest differences fall at the far edges of that range. These are sampled figures for those five
@@ -282,9 +321,11 @@ function eqjToEcl(v) {
     <li><strong>Mean and maximum are separated</strong>, both given per body with no grouping to hide behind.</li>
     <li><strong>No maximum is understated.</strong> Every compared body's maximum is listed, the Sun's 14.3
       included, in ascending order so the largest is unmissable.</li>
-    <li><strong>It does not imply every date was tested</strong> — "50 sampled instants" and an explicit
-      statement that these are not a bound holding for every date.</li>
-    <li><strong>It does not imply every body was tested</strong> — "Five bodies", and a closing clause
+    <li><strong>The compared objects are named</strong>, with their Horizons IDs, and the two barycentres
+      are identified as barycentres with the reason they were used.</li>
+    <li><strong>It does not imply every date was tested</strong> &mdash; "50 sampled instants" and an
+      explicit statement that these are not a bound holding for every date.</li>
+    <li><strong>It does not imply every body was tested</strong> &mdash; "Five bodies", and a closing clause
       saying the other five were not part of the comparison.</li>
   </ul>
   <p>
@@ -294,7 +335,18 @@ function eqjToEcl(v) {
 
   <h2>5. The merge</h2>
 
-  <h3>The seven commits, in order</h3>
+  <div class="box warn">
+    <h4>A correction to your count: there are eight planner commits, not seven</h4>
+    <p>
+      You asked me to confirm "the seven approved planner commits". There are now <strong>eight</strong>.
+      The seventh was <code>cf75ff0</code>, the first comment correction. Fixing the Sun maximum added
+      <code>b256c99</code>, and naming the Horizons targets added <code>b38b876</code>. All three are
+      comment-only and each supersedes the last, so the <em>code</em> is still the six commits you
+      approved: taken together, the three comment commits change not one executable byte.
+    </p>
+  </div>
+
+  <h3>The eight commits, in order</h3>
   <pre><code>8e769537d437ce55341dd7aa85297a0aaa3349e1   engine, Pluto, lunar phases, guards
 a3581647def1a7f2ce88f0a1c43b428f184ed242   lunar age, journal keys + migration,
                                            markers, house labelling, time zones
@@ -302,7 +354,9 @@ a3581647def1a7f2ce88f0a1c43b428f184ed242   lunar age, journal keys + migration,
 f1e6ca09fff1fde8ff1c9437532e50debead83b3   impossible dates rejected, safe formatting
 29a277cd93aa9fdf96be8842bd7b197f21d3b26e   restore no longer deletes entries, __proto__
 6f6d53d63529fbee69c5a0ab280fcc47f9668230   persistent storage requested and reported
-cf75ff0ccebefb87703599da263dd75f686aedd0   comment-only accuracy correction  ← new</code></pre>
+cf75ff0ccebefb87703599da263dd75f686aedd0   comment only: accuracy correction
+b256c99ba9d341eb48ca67e905fd3ae74ca40769   comment only: Sun maximum, five bodies
+b38b876b90b1cc051233f0f0eb21bec871f22801   comment only: Horizons targets named  ← head</code></pre>
   <p>Those are the only commits touching <code>aura-planner/</code> since <code>main</code>.</p>
 
   <h3>Confirmations</h3>
@@ -310,7 +364,7 @@ cf75ff0ccebefb87703599da263dd75f686aedd0   comment-only accuracy correction  ←
   <table>
     <thead><tr><th>Check</th><th>Result</th></tr></thead>
     <tbody>
-      <tr><td>Six original hashes plus the comment-only commit</td><td class="ok">Confirmed, above</td></tr>
+      <tr><td>Six code commits plus three comment-only commits</td><td class="ok">Confirmed, above &mdash; and <code>git diff cf75ff0 b38b876 -- aura-planner/</code> shows the comment block alone</td></tr>
       <tr><td>No expanded-chart prototypes in the planner</td><td class="ok">Confirmed — a case-insensitive search of every tracked file under <code>aura-planner/</code> for Chiron, Lilith, Ceres, Pallas, Vesta, Juno and the nodes returns nothing outside the vendor bundle. Prototypes live in <code>review/</code> and are never loaded by the app.</td></tr>
       <tr><td>No unrelated changes</td><td class="ok">Confirmed — 9 files, 670 insertions, 108 deletions, of which 258 lines are the vendored engine</td></tr>
       <tr><td>Suites rerun against the exact final candidate</td><td class="ok">232 assertions, 0 failures, Chromium and WebKit</td></tr>
@@ -319,7 +373,7 @@ cf75ff0ccebefb87703599da263dd75f686aedd0   comment-only accuracy correction  ←
   </table>
   </div>
 
-  <h4>Regression against <code>b256c99</code>, the final candidate</h4>
+  <h4>Regression against <code>b38b876</code>, the final candidate</h4>
   <pre><code>regression          chromium  46    webkit  46
 journal_integrity   chromium  18    webkit  18
 migration_edges     chromium  15    webkit  15
@@ -331,22 +385,68 @@ chart_verify        chromium   7    webkit   7
   <p>
     That includes the Sun sign-boundary case, the journal migration, and backup, restore and import, each
     of which you asked to see individually and each of which passes on both engines. The accounting is the
-    same 232 assertions as before, re-run against <code>b256c99</code> rather than carried over: the raw
-    output of all twelve runs is in <code>review/suites-final-b256c99.txt</code>.
+    same 232 assertions as before, re-run against <code>b38b876</code> rather than carried over: the raw
+    output of all twelve runs is in <code>review/suites-final-b38b876.txt</code>. The earlier run against
+    <code>b256c99</code> gave the same 232/232 and was superseded by this one.
   </p>
 
   <div class="box good">
     <h4>The commit to merge</h4>
     <p style="font-family:var(--mono); font-size:1rem; font-weight:700; margin-top:0.4rem">
-      cf75ff0ccebefb87703599da263dd75f686aedd0
+      b38b876b90b1cc051233f0f0eb21bec871f22801
     </p>
     <p>
-      Merging the branch at or after this commit brings all seven planner commits plus the
-      <code>review/</code> documentation. Later commits on the branch touch only <code>review/</code>, so
-      this check stays true whatever the head is:
+      This is the exact tested candidate: the 232 assertions above ran against this commit, on both
+      engines. Merging the branch at or after it brings all eight planner commits plus the
+      <code>review/</code> documentation.
     </p>
-    <pre><code>git diff cf75ff0 HEAD -- aura-planner/     # returns nothing</code></pre>
   </div>
+
+  <h3>Hash reconciliation, as you asked</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Hash</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td><code>b256c99</code></td><td>The Sun-maximum comment correction. It <strong>was</strong> the
+        tested candidate when I reported it, and it is now superseded by <code>b38b876</code>, which adds
+        the Horizons target names you asked for.</td></tr>
+      <tr><td><code>a7f890b</code></td><td>A <code>review/</code>-only commit: the record, the suite output,
+        and the engine argument added to the <code>chart_verify</code> harness. Nothing under
+        <code>aura-planner/</code>.</td></tr>
+      <tr><td><code>b38b876</code></td><td><strong>The current tested candidate.</strong> Comment-only on
+        top of <code>b256c99</code>; all 232 assertions re-run against it.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The planner-directory diff checks, run against the pushed branch:</p>
+  <pre><code>$ git diff --stat b256c99 a7f890b -- aura-planner/
+(no output)
+
+$ git diff --stat b38b876 HEAD -- aura-planner/
+(no output)
+
+$ git log --oneline main..HEAD -- aura-planner/
+b38b876 Name the JPL Horizons targets in the birth chart accuracy comment
+b256c99 Correct the accuracy comment in the birth chart source
+cf75ff0 Aura: correct an overstated accuracy claim in the astro.js header
+6f6d53d Aura: ask the browser to keep the planner's data, and say whether it agreed
+29a277c Aura: stop a backup restore from deleting journal entries
+f1e6ca0 Aura: reject impossible dates instead of rolling them forward
+6cc9cd7 Aura: protect journal text during migration, and offer every time zone
+a358164 Aura: four corrections from the astronomy review
+8e76953 Aura: replace the built-in ephemeris with Astronomy Engine 2.1.19
+
+$ # every commit on the branch, checked for files outside aura-planner/ and review/
+(no output - the branch touches nothing else)
+
+$ git rev-parse main origin/main
+e5ee766282be2ef846939d948b18bffba830a8a0
+e5ee766282be2ef846939d948b18bffba830a8a0</code></pre>
+  <p>
+    One housekeeping note while I was checking this: <code>review/</code> held two copies of the
+    <code>chart_verify</code> harness, one of them a stale duplicate under a slightly different filename.
+    I deleted the duplicate so the record holds one copy, and it is the copy that ran.
+  </p>
 
   <h3>Not merged, as instructed</h3>
   <ul>

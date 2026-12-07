@@ -242,7 +242,7 @@ PASS  the key stays put instead of moving to 2025-02-28
 PASS  and the writing is untouched
 
 --- 4. Pages that format stored dates
-    #/home                  1131 ->  1131 chars  InvalidDate:false  NaN/undefined:false
+    #/home                  1134 ->  1134 chars  InvalidDate:false  NaN/undefined:false
     #/planner               1431 ->  1431 chars  InvalidDate:false  NaN/undefined:false
     #/manifest               922 ->   922 chars  InvalidDate:false  NaN/undefined:false
     #/align                 1431 ->  1431 chars  InvalidDate:false  NaN/undefined:false
@@ -530,7 +530,7 @@ PASS  the key stays put instead of moving to 2025-02-28
 PASS  and the writing is untouched
 
 --- 4. Pages that format stored dates
-    #/home                  1131 ->  1131 chars  InvalidDate:false  NaN/undefined:false
+    #/home                  1134 ->  1134 chars  InvalidDate:false  NaN/undefined:false
     #/planner               1439 ->  1439 chars  InvalidDate:false  NaN/undefined:false
     #/manifest               843 ->   843 chars  InvalidDate:false  NaN/undefined:false
     #/align                 1439 ->  1439 chars  InvalidDate:false  NaN/undefined:false
