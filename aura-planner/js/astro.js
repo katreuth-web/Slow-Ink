@@ -1,6 +1,9 @@
 /* Aura — Birth Chart: works out your natal chart from your birth date, time and place, and reads it in plain words.
    Positions come from Astronomy Engine 2.1.19 (vendor/astronomy.browser.min.js, MIT, Don Cross). Five bodies
-   were compared with JPL Horizons at 50 sampled instants spread over 1700-2200, in arcseconds:
+   were compared with JPL Horizons at 50 sampled instants spread over 1700-2200. The Horizons targets were
+   Sun (10), Moon (301), Jupiter (599), Saturn Barycenter (6) and Pluto Barycenter (9): the Saturn and Pluto
+   planet centres carry no Horizons ephemeris before 1749 and 1800, so their barycentres were the only
+   targets covering this range. Differences in arcseconds:
        MEAN     Jupiter 2.6   Sun 2.7   Saturn 2.9   Pluto 13.8   Moon 34.5
        LARGEST  Jupiter 6.4   Saturn 9.5   Sun 14.3   Pluto 50.7   Moon 206.1
    The largest differences fall at the far edges of that range. These are sampled figures for those five
