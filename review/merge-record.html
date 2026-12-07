@@ -336,35 +336,90 @@ COMMAND=999   No ephemeris for target "Pluto"  prior to A.D. 1800-JAN-02 23:59:4
   <h2>5. The merge</h2>
 
   <div class="box warn">
-    <h4>A correction to your count: there are eight planner commits, not seven</h4>
+    <h4>I got the count wrong, twice. It is nine.</h4>
     <p>
-      You asked me to confirm "the seven approved planner commits". There are now <strong>eight</strong>.
-      The seventh was <code>cf75ff0</code>, the first comment correction. Fixing the Sun maximum added
-      <code>b256c99</code>, and naming the Horizons targets added <code>b38b876</code>. All three are
-      comment-only and each supersedes the last, so the <em>code</em> is still the six commits you
-      approved: taken together, the three comment commits change not one executable byte.
+      You asked me to confirm seven planner commits. I answered eight, while also saying six code commits
+      plus three comment-only commits &mdash; which is nine. Your arithmetic was right and my total was
+      wrong. Counted from the log rather than from my own narrative:
+    </p>
+    <pre><code>$ git log --oneline main..HEAD -- aura-planner/ | wc -l
+9</code></pre>
+    <p>
+      Six code commits, then three comment-only commits, each superseding the last. Nine in total.
     </p>
   </div>
 
-  <h3>The eight commits, in order</h3>
-  <pre><code>8e769537d437ce55341dd7aa85297a0aaa3349e1   engine, Pluto, lunar phases, guards
-a3581647def1a7f2ce88f0a1c43b428f184ed242   lunar age, journal keys + migration,
-                                           markers, house labelling, time zones
-6cc9cd790dea12a55043874be1625341aba112e0   journal merge protection, full zone list
-f1e6ca09fff1fde8ff1c9437532e50debead83b3   impossible dates rejected, safe formatting
-29a277cd93aa9fdf96be8842bd7b197f21d3b26e   restore no longer deletes entries, __proto__
-6f6d53d63529fbee69c5a0ab280fcc47f9668230   persistent storage requested and reported
-cf75ff0ccebefb87703599da263dd75f686aedd0   comment only: accuracy correction
-b256c99ba9d341eb48ca67e905fd3ae74ca40769   comment only: Sun maximum, five bodies
-b38b876b90b1cc051233f0f0eb21bec871f22801   comment only: Horizons targets named  ← head</code></pre>
-  <p>Those are the only commits touching <code>aura-planner/</code> since <code>main</code>.</p>
+  <h3>The nine commits, oldest first, with full hashes</h3>
+  <p><strong>The six that change code</strong> &mdash; these are the ones you approved:</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Full hash</th><th>Purpose</th><th>Files under <code>aura-planner/</code></th></tr></thead>
+    <tbody>
+      <tr><td><code>8e769537d437ce55341dd7aa85297a0aaa3349e1</code></td>
+          <td>Replace the built-in ephemeris with Astronomy Engine 2.1.19; fix the duplicated lunar phase</td>
+          <td><code>THIRD-PARTY-LICENSES.txt</code>, <code>index.html</code>, <code>js/astro-text.js</code>, <code>js/astro.js</code>, <code>js/core.js</code>, <code>js/practice.js</code>, <code>vendor/astronomy.browser.min.js</code></td></tr>
+      <tr><td><code>a3581647def1a7f2ce88f0a1c43b428f184ed242</code></td>
+          <td>Four corrections from the astronomy review: exact lunar age, journal keys and their migration, calendar markers, house labelling</td>
+          <td><code>js/astro.js</code>, <code>js/calendar.js</code>, <code>js/core.js</code>, <code>js/practice.js</code></td></tr>
+      <tr><td><code>6cc9cd790dea12a55043874be1625341aba112e0</code></td>
+          <td>Protect journal text during migration (the substring de-duplication that deleted writing), and offer every time zone</td>
+          <td><code>js/astro.js</code>, <code>js/core.js</code>, <code>js/practice.js</code></td></tr>
+      <tr><td><code>f1e6ca09fff1fde8ff1c9437532e50debead83b3</code></td>
+          <td>Reject impossible dates instead of rolling them forward, and format dates safely</td>
+          <td><code>js/core.js</code></td></tr>
+      <tr><td><code>29a277cd93aa9fdf96be8842bd7b197f21d3b26e</code></td>
+          <td>Stop a backup restore from deleting journal entries; close the <code>__proto__</code> hole in import</td>
+          <td><code>js/main.js</code></td></tr>
+      <tr><td><code>6f6d53d63529fbee69c5a0ab280fcc47f9668230</code></td>
+          <td>Ask the browser to keep the planner's data, and say honestly whether it agreed</td>
+          <td><code>js/core.js</code>, <code>js/main.js</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>The three that change only the comment</strong> &mdash; each supersedes the one before it:</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Full hash</th><th>Purpose</th><th>Files</th></tr></thead>
+    <tbody>
+      <tr><td><code>cf75ff0ccebefb87703599da263dd75f686aedd0</code></td>
+          <td>Replace the overstated "under half an arcminute for every body" claim with measured mean and maximum figures</td>
+          <td><code>js/astro.js</code></td></tr>
+      <tr><td><code>b256c99ba9d341eb48ca67e905fd3ae74ca40769</code></td>
+          <td>Correct the Sun maximum (14.3&Prime;, larger than Saturn's 9.5&Prime;) and stop implying all ten bodies were compared</td>
+          <td><code>js/astro.js</code></td></tr>
+      <tr><td><code>b38b876b90b1cc051233f0f0eb21bec871f22801</code></td>
+          <td>Name the Horizons targets, identifying Saturn and Pluto as barycentres and Jupiter as the planet</td>
+          <td><code>js/astro.js</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>
+    That the last three are comment-only is checked mechanically, not asserted. Stripping the leading
+    comment block from <code>astro.js</code> at the last code commit and at each comment commit gives one
+    digest throughout:
+  </p>
+  <pre><code>6f6d53d   27a3ffc00126752339a541e1106e9d03dc32a1cfc0d4ec4e5a9de3f52c2451ef
+cf75ff0   27a3ffc00126752339a541e1106e9d03dc32a1cfc0d4ec4e5a9de3f52c2451ef
+b256c99   27a3ffc00126752339a541e1106e9d03dc32a1cfc0d4ec4e5a9de3f52c2451ef
+b38b876   27a3ffc00126752339a541e1106e9d03dc32a1cfc0d4ec4e5a9de3f52c2451ef</code></pre>
+  <p>
+    Earlier in this review I quoted that same check as
+    <code>e2489e13fcf8019da3b8e37c53f3e93ef3439a29b1ecd35b9e8268406b7f4dc0</code>. Both are correct and
+    they are not in conflict: the earlier figure started at the first line after the comment block, this
+    one starts at the byte immediately after <code>*/</code>, so it includes one extra newline. Same bytes,
+    different slice boundary. No other file under <code>aura-planner/</code> is touched by any of the three.
+  </p>
+  <p>
+    Those nine are the only commits touching <code>aura-planner/</code> since <code>main</code>. Everything
+    else on the branch is under <code>review/</code>.
+  </p>
 
   <h3>Confirmations</h3>
   <div class="scroll">
   <table>
     <thead><tr><th>Check</th><th>Result</th></tr></thead>
     <tbody>
-      <tr><td>Six code commits plus three comment-only commits</td><td class="ok">Confirmed, above &mdash; and <code>git diff cf75ff0 b38b876 -- aura-planner/</code> shows the comment block alone</td></tr>
+      <tr><td>Six code commits plus three comment-only commits, nine in all</td><td class="ok">Confirmed from the log, above, with full hashes and a per-commit digest check</td></tr>
       <tr><td>No expanded-chart prototypes in the planner</td><td class="ok">Confirmed — a case-insensitive search of every tracked file under <code>aura-planner/</code> for Chiron, Lilith, Ceres, Pallas, Vesta, Juno and the nodes returns nothing outside the vendor bundle. Prototypes live in <code>review/</code> and are never loaded by the app.</td></tr>
       <tr><td>No unrelated changes</td><td class="ok">Confirmed — 9 files, 670 insertions, 108 deletions, of which 258 lines are the vendored engine</td></tr>
       <tr><td>Suites rerun against the exact final candidate</td><td class="ok">232 assertions, 0 failures, Chromium and WebKit</td></tr>
@@ -397,7 +452,7 @@ chart_verify        chromium   7    webkit   7
     </p>
     <p>
       This is the exact tested candidate: the 232 assertions above ran against this commit, on both
-      engines. Merging the branch at or after it brings all eight planner commits plus the
+      engines. Merging the branch at or after it brings all nine planner commits plus the
       <code>review/</code> documentation.
     </p>
   </div>
@@ -405,19 +460,29 @@ chart_verify        chromium   7    webkit   7
   <h3>Hash reconciliation, as you asked</h3>
   <div class="scroll">
   <table>
-    <thead><tr><th>Hash</th><th>What it is</th></tr></thead>
+    <thead><tr><th>Full hash</th><th>What it is</th></tr></thead>
     <tbody>
-      <tr><td><code>b256c99</code></td><td>The Sun-maximum comment correction. It <strong>was</strong> the
-        tested candidate when I reported it, and it is now superseded by <code>b38b876</code>, which adds
-        the Horizons target names you asked for.</td></tr>
-      <tr><td><code>a7f890b</code></td><td>A <code>review/</code>-only commit: the record, the suite output,
-        and the engine argument added to the <code>chart_verify</code> harness. Nothing under
-        <code>aura-planner/</code>.</td></tr>
-      <tr><td><code>b38b876</code></td><td><strong>The current tested candidate.</strong> Comment-only on
-        top of <code>b256c99</code>; all 232 assertions re-run against it.</td></tr>
+      <tr><td><code>b256c99ba9d341eb48ca67e905fd3ae74ca40769</code></td>
+        <td>The Sun-maximum comment correction. It <strong>was</strong> the tested candidate when I
+        reported it; superseded by <code>b38b876</code>, which adds the Horizons target names.</td></tr>
+      <tr><td><code>a7f890bb6fe921223a8e6896fc388fdb39113ca1</code></td>
+        <td>A <code>review/</code>-only commit: the record, the suite output, and the engine argument added
+        to the <code>chart_verify</code> harness. Nothing under <code>aura-planner/</code>.</td></tr>
+      <tr><td><code>b38b876b90b1cc051233f0f0eb21bec871f22801</code></td>
+        <td><strong>The tested candidate.</strong> Comment-only on top of <code>b256c99</code>; all 232
+        assertions re-run against it on both engines.</td></tr>
+      <tr><td><code>68ac39b0ed35403eb6a4603d61b3a9e5ede7885f</code></td>
+        <td>The <code>review/</code>-only commit that published the previous version of this record.</td></tr>
     </tbody>
   </table>
   </div>
+  <p>
+    A document cannot carry its own commit hash, so the branch head is one commit later than the last hash
+    above: it is the <code>review/</code>-only commit that carries this revision, and it is reported in the
+    message that delivered this page. For the planner, the head does not matter &mdash;
+    <code>git diff b38b876 &lt;any later head&gt; -- aura-planner/</code> returns nothing, so merging the
+    branch at or after <code>b38b876</code> brings exactly the tested planner code either way.
+  </p>
   <p>The planner-directory diff checks, run against the pushed branch:</p>
   <pre><code>$ git diff --stat b256c99 a7f890b -- aura-planner/
 (no output)
