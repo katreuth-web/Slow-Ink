@@ -226,11 +226,24 @@ function eqjToEcl(v) {
   </table>
   </div>
   <p>
-    What survives the correction is the comparative point, which does not depend on the frame: <strong>Chiron's
-    orbit uncertainty at 1700 is an order of magnitude larger than the main belt's</strong>, and it is the
-    dominant term for that object while interpolation dominates for the others. If a combined longitude
-    figure is ever needed, it requires the covariance transformation above, and I would not produce one
-    without it.
+    <strong>What those uncertainty figures are, exactly:</strong> each is a single instant — 1 June of 1700,
+    2000 and 2200 — not a profile across the interval. Three sampled points per object, nine values in all
+    per column.
+  </p>
+  <p>
+    So the defensible statement is narrow: <strong>at the three sampled instants, Chiron's 3σ plane-of-sky
+    uncertainty is 3.693″, 0.069″ and 0.255″, against 0.351″, 0.025″ and 0.118″ for Pallas and below the
+    0.001″ reporting resolution for Ceres.</strong> At the 1700 sample Chiron is roughly ten times Pallas and
+    over three thousand times Ceres.
+  </p>
+  <p>
+    I previously wrote that Chiron "should carry a wider caveat outside roughly 1900–2100". <strong>Three
+    sampled instants do not support a boundary at a particular year</strong>, and that claim is withdrawn. What
+    the three points do support is a direction: Chiron's uncertainty grows markedly away from the present
+    while the main belt's stays small, which is consistent with it being a Centaur on a chaotic orbit with a
+    shorter observational arc. Establishing where any threshold actually falls would need the uncertainty
+    sampled across the interval, not at three dates. If a combined longitude figure is ever needed, it
+    requires the covariance transformation above, and I would not produce one without it.
   </p>
 
   <h4>c. Ceres is not zero</h4>
@@ -243,30 +256,36 @@ function eqjToEcl(v) {
   </p>
 
   <h2>4. The source comment correction</h2>
-  <p><strong>Commit <code>cf75ff0ccebefb87703599da263dd75f686aedd0</code></strong>. One file, comment only.</p>
-  <pre><code>diff --git a/aura-planner/js/astro.js b/aura-planner/js/astro.js
-@@ -1,7 +1,10 @@
- /* Aura — Birth Chart: works out your natal chart from your birth date, time and place, and reads it in plain words.
--   Positions come from Astronomy Engine 2.1.19 (vendor/astronomy.browser.min.js, MIT, Don Cross), which agrees
--   with JPL Horizons to under half an arcminute for every body including Pluto. House cusps are still Aura's own
--   Placidus calculation. Everything is worked out on the device; nothing is sent anywhere. */
-+   Positions come from Astronomy Engine 2.1.19 (vendor/astronomy.browser.min.js, MIT, Don Cross). Compared with
-+   JPL Horizons at 50 sampled instants spread over 1700-2200, the MEAN difference was about 3 arcseconds for the
-+   planets, 14 for Pluto and 35 for the Moon; the LARGEST difference at any sampled instant was 9 arcseconds for
-+   Saturn, 51 for Pluto and 206 for the Moon, the worst cases falling at the far edges of that range. Those are
-+   sampled figures, not a bound that holds for every date. House cusps are still Aura's own Placidus calculation.
-+   Everything is worked out on the device; nothing is sent anywhere. */
- (function () {
-   "use strict";
-   var A = window.Aura, esc = A.esc, ic = A.ic, T = A.astroText;</code></pre>
-  <p>Against your three constraints:</p>
+  <div class="box warn">
+    <h4>You caught an error in my first correction</h4>
+    <p>
+      The version in <code>cf75ff0</code> said the largest difference was "9 arcseconds for Saturn". The
+      <strong>Sun's maximum is 14.3 arcseconds</strong> — larger than Saturn's — so naming Saturn as the
+      worst of the planets understated it. Checking that also exposed a second overstatement: the comment
+      said "the planets", but <strong>only five bodies were compared with Horizons</strong> (Sun, Moon,
+      Jupiter, Saturn, Pluto). The other five were never part of that comparison.
+    </p>
+    <p>Both are fixed in the replacement, which now lists every compared body with both figures.</p>
+  </div>
+  <p><strong>Final wording, commit <code>b256c99ba9d341eb48ca67e905fd3ae74ca40769</code></strong>. One file, comment only.</p>
+  <pre><code>/* Aura — Birth Chart: works out your natal chart from your birth date, time and place, and reads it in plain words.
+   Positions come from Astronomy Engine 2.1.19 (vendor/astronomy.browser.min.js, MIT, Don Cross). Five bodies
+   were compared with JPL Horizons at 50 sampled instants spread over 1700-2200, in arcseconds:
+       MEAN     Jupiter 2.6   Sun 2.7   Saturn 2.9   Pluto 13.8   Moon 34.5
+       LARGEST  Jupiter 6.4   Saturn 9.5   Sun 14.3   Pluto 50.7   Moon 206.1
+   The largest differences fall at the far edges of that range. These are sampled figures for those five
+   bodies only: they are not a bound that holds for every date, and the other five bodies were not part of
+   this comparison. House cusps are still Aura's own Placidus calculation. Everything is worked out on the
+   device; nothing is sent anywhere. */</code></pre>
+  <p>Against your constraints:</p>
   <ul>
-    <li><strong>Mean and maximum are separated explicitly</strong>, labelled and given per body.</li>
-    <li><strong>It does not imply the maxima are about three arcseconds.</strong> The three-arcsecond figure
-      is attached to the word MEAN and to the planets only; the maxima are stated separately as 9, 51 and 206.</li>
-    <li><strong>It does not imply every date was tested.</strong> "50 sampled instants" appears in the first
-      sentence, and the last sentence says outright that these are sampled figures, not a bound holding for
-      every date.</li>
+    <li><strong>Mean and maximum are separated</strong>, both given per body with no grouping to hide behind.</li>
+    <li><strong>No maximum is understated.</strong> Every compared body's maximum is listed, the Sun's 14.3
+      included, in ascending order so the largest is unmissable.</li>
+    <li><strong>It does not imply every date was tested</strong> — "50 sampled instants" and an explicit
+      statement that these are not a bound holding for every date.</li>
+    <li><strong>It does not imply every body was tested</strong> — "Five bodies", and a closing clause
+      saying the other five were not part of the comparison.</li>
   </ul>
   <p>
     The change is inside the leading comment block. No executable line is touched, and every number the
@@ -300,7 +319,7 @@ cf75ff0ccebefb87703599da263dd75f686aedd0   comment-only accuracy correction  ←
   </table>
   </div>
 
-  <h4>Regression against <code>cf75ff0</code></h4>
+  <h4>Regression against <code>b256c99</code>, the final candidate</h4>
   <pre><code>regression          chromium  46    webkit  46
 journal_integrity   chromium  18    webkit  18
 migration_edges     chromium  15    webkit  15
@@ -311,7 +330,9 @@ chart_verify        chromium   7    webkit   7
                               116           116     232 total, zero failures</code></pre>
   <p>
     That includes the Sun sign-boundary case, the journal migration, and backup, restore and import, each
-    of which you asked to see individually and each of which passes on both engines.
+    of which you asked to see individually and each of which passes on both engines. The accounting is the
+    same 232 assertions as before, re-run against <code>b256c99</code> rather than carried over: the raw
+    output of all twelve runs is in <code>review/suites-final-b256c99.txt</code>.
   </p>
 
   <div class="box good">

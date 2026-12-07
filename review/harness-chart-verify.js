@@ -3,6 +3,7 @@
    whether the chart shown to the customer uses the same placements the interpretation
    text is chosen from. */
 const pw = require('playwright');
+const ENG = process.argv[2] || 'chromium';
 const fs = require('fs');
 const S = '/tmp/claude-0/-home-user-Slow-Ink/13e99d9a-dcb4-5949-94a1-9c8982c0fad1/scratchpad/';
 const U = 'file:///home/user/Slow-Ink/aura-planner/index.html';
@@ -21,7 +22,8 @@ const WHEN = ['1947-02-03T04:15', '1968-11-21T19:40', '1985-03-12T09:30',
               '1999-07-07T23:05', '2011-05-19T11:11', '2026-01-30T06:45'];
 
 (async () => {
-  const br = await pw.chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const br = await pw[ENG].launch(ENG === 'chromium' ? { executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] } : {});
+  console.log('ENGINE: ' + ENG + ' ' + br.version() + '\n');
   const p = await (await br.newContext()).newPage();
   const errs = [];
   p.on('pageerror', e => errs.push(String(e).split('\n')[0]));
