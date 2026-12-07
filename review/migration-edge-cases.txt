@@ -1,0 +1,54 @@
+ENGINE: chromium 153.0.8010.12
+
+    legacy keys 2024-01-01 and 2024-01-02 both belong to the lunation of 2024-01-11
+--- 1. One entry contained inside another
+PASS  short first: both survive as separate paragraphs
+      ["I want peace","I want peace and quiet in my home"]
+PASS  long first: both survive as separate paragraphs
+      ["I want peace and quiet in my home","I want peace"]
+
+--- 2. Identical entries
+PASS  collapse to one copy, not duplicated
+      {"intentions":"A steady month","release":"old worries"}
+
+--- 3. Overlapping but distinct entries
+PASS  both kept in full
+      ["calling in rest and ease","calling in rest and courage"]
+
+--- 4. Fields beyond intentions and release
+    merged entry: {"intentions":"one\n\nthree","release":"two","mood":4,"notes":"a side note\n\nanother note","starred":true,"tags":["calm"],"custom":"x"}
+PASS  every field is carried through
+      kept: intentions, release, mood, notes, starred, tags, custom
+PASS  non-text values keep their type and value
+PASS  text in an unknown field is merged, not dropped
+      "a side note\n\nanother note"
+PASS  and the known fields still merge
+
+--- 5. Keys that are not dates
+    keys after migration: ["not-a-date","2025-02-28","","2024-01-11"]
+PASS  no writing is lost, whatever the key looked like
+PASS  an unparseable key is left where it is, not filed under a date it does not belong to
+    {"len":918,"invalid":false,"earlier":true,"shows":["junk key entry","impossible date","empty key","a real one"]}
+PASS  the journal page still renders, with no "Invalid Date"
+PASS  and every preserved entry is visible to the customer
+      junk key entry | impossible date | empty key | a real one
+
+--- 6. Running it twice
+PASS  second run moves nothing and changes nothing
+      {"moved":0,"same":true}
+
+--- 7. A journal that is already correct
+PASS  8 correctly-keyed entries pass through untouched
+      {"moved":0,"same":true,"n":8}
+PASS  no JavaScript errors anywhere in this run
+      none
+
+chromium: 15 passed, 0 failed
+
+=== substring regression: old build vs new ===
+BEFORE (a3581647)
+   short first   merged: true   short kept: true   long kept: true   -> ["I want peace","I want peace and quiet in my home"]
+   long first    merged: true   short kept: false  long kept: true   -> ["I want peace and quiet in my home"]
+AFTER  (this fix)
+   short first   merged: true   short kept: true   long kept: true   -> ["I want peace","I want peace and quiet in my home"]
+   long first    merged: true   short kept: true   long kept: true   -> ["I want peace and quiet in my home","I want peace"]

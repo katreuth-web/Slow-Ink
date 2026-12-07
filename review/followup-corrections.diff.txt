@@ -1,0 +1,270 @@
+commit a3581647def1a7f2ce88f0a1c43b428f184ed242
+author Claude
+date   2026-11-22T19:58:45+00:00
+
+Aura: four corrections from the astronomy review
+
+Follow-ups to 8e76953, each raised in independent review of that commit.
+
+Lunar age is now real elapsed time
+  moonAge scaled the phase angle by the average month, which is off by up
+  to 0.9 days because the Moon does not travel at a constant rate. It is
+  now measured from the new moon that actually began the cycle.
+
+  This exposed a worse bug behind it. The moon journal is filed under the
+  date its lunation began, derived from that drifting age, so one cycle
+  could be filed under two different dates - 900 days produced 62 journal
+  keys where there were only 30 lunations, meaning a customer writing on
+  day 3 and day 20 of one cycle could land on two separate pages. Keys now
+  come from the real new-moon date: 900 days, 32 keys.
+
+  Because that moves roughly half of all existing keys, A.repairMoonKeys
+  re-files saved journals under the corrected dates, merging any lunation
+  that was split. It runs on load and after a restore, never drops text,
+  and does nothing once the keys are right.
+
+Calendar markers land on the event
+  The grid marked every day whose phase bucket was "new" or "full", so
+  December 2026 showed three rings and four dots for one new moon and one
+  full moon - while the caption promised one of each. A.moonEventOn asks
+  whether the event itself falls on that day. December 2026 now shows one
+  ring on the 9th and one dot on the 24th.
+
+The house system is named
+  A chart never said which system produced its cusps, so twelve equal
+  houses could be read as Placidus. The wheel footer and the houses card
+  now name the system, and say why when it is not Placidus.
+
+Time zone coverage
+  25 zones meant customers outside a short list had to choose a neighbour
+  with a different daylight-saving history, which the new birth-time
+  guards depend on. Now 121 zones, each checked against the browser.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2
+
+
+ aura-planner/js/astro.js    | 14 ++++++--
+ aura-planner/js/calendar.js |  4 +--
+ aura-planner/js/core.js     | 78 +++++++++++++++++++++++++++++++++++++++++++--
+ aura-planner/js/practice.js |  6 +++-
+ 4 files changed, 93 insertions(+), 9 deletions(-)
+commit a3581647def1a7f2ce88f0a1c43b428f184ed242
+Author: Claude <noreply@anthropic.com>
+Date:   Sun Nov 22 19:58:45 2026 +0000
+
+    Aura: four corrections from the astronomy review
+    
+    Follow-ups to 8e76953, each raised in independent review of that commit.
+    
+    Lunar age is now real elapsed time
+      moonAge scaled the phase angle by the average month, which is off by up
+      to 0.9 days because the Moon does not travel at a constant rate. It is
+      now measured from the new moon that actually began the cycle.
+    
+      This exposed a worse bug behind it. The moon journal is filed under the
+      date its lunation began, derived from that drifting age, so one cycle
+      could be filed under two different dates - 900 days produced 62 journal
+      keys where there were only 30 lunations, meaning a customer writing on
+      day 3 and day 20 of one cycle could land on two separate pages. Keys now
+      come from the real new-moon date: 900 days, 32 keys.
+    
+      Because that moves roughly half of all existing keys, A.repairMoonKeys
+      re-files saved journals under the corrected dates, merging any lunation
+      that was split. It runs on load and after a restore, never drops text,
+      and does nothing once the keys are right.
+    
+    Calendar markers land on the event
+      The grid marked every day whose phase bucket was "new" or "full", so
+      December 2026 showed three rings and four dots for one new moon and one
+      full moon - while the caption promised one of each. A.moonEventOn asks
+      whether the event itself falls on that day. December 2026 now shows one
+      ring on the 9th and one dot on the 24th.
+    
+    The house system is named
+      A chart never said which system produced its cusps, so twelve equal
+      houses could be read as Placidus. The wheel footer and the houses card
+      now name the system, and say why when it is not Placidus.
+    
+    Time zone coverage
+      25 zones meant customers outside a short list had to choose a neighbour
+      with a different daylight-saving history, which the new birth-time
+      guards depend on. Now 121 zones, each checked against the browser.
+    
+    Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2
+
+diff --git a/aura-planner/js/astro.js b/aura-planner/js/astro.js
+index 7ddff0a..579f185 100644
+--- a/aura-planner/js/astro.js
++++ b/aura-planner/js/astro.js
+@@ -288,7 +288,9 @@
+     ["Melbourne", "Australia", -37.8136, 144.9631, "Australia/Melbourne"], ["Brisbane", "Australia", -27.4698, 153.0251, "Australia/Brisbane"],
+     ["Perth", "Australia", -31.9505, 115.8605, "Australia/Perth"], ["Auckland", "New Zealand", -36.8485, 174.7633, "Pacific/Auckland"]
+   ];
+-  var ZONES = ["UTC", "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Anchorage", "Pacific/Honolulu", "America/Toronto", "America/Sao_Paulo", "America/Mexico_City", "Europe/London", "Europe/Paris", "Europe/Berlin", "Europe/Madrid", "Europe/Rome", "Europe/Moscow", "Africa/Cairo", "Africa/Johannesburg", "Asia/Dubai", "Asia/Kolkata", "Asia/Bangkok", "Asia/Shanghai", "Asia/Tokyo", "Australia/Sydney", "Pacific/Auckland"];
++  /* IANA zones offered for a hand-entered birth place. Wide enough that a customer can
++     pick their own zone rather than a neighbour with a different DST history. */
++  var ZONES = ["UTC", "America/St_Johns", "America/Halifax", "America/New_York", "America/Toronto", "America/Detroit", "America/Chicago", "America/Winnipeg", "America/Mexico_City", "America/Denver", "America/Edmonton", "America/Phoenix", "America/Los_Angeles", "America/Vancouver", "America/Anchorage", "Pacific/Honolulu", "America/Guatemala", "America/Panama", "America/Havana", "America/Jamaica", "America/Puerto_Rico", "America/Bogota", "America/Lima", "America/Caracas", "America/La_Paz", "America/Santiago", "America/Argentina/Buenos_Aires", "America/Montevideo", "America/Sao_Paulo", "Atlantic/Reykjavik", "Europe/Dublin", "Europe/Lisbon", "Europe/London", "Europe/Amsterdam", "Europe/Brussels", "Europe/Paris", "Europe/Madrid", "Europe/Berlin", "Europe/Zurich", "Europe/Rome", "Europe/Vienna", "Europe/Prague", "Europe/Copenhagen", "Europe/Oslo", "Europe/Stockholm", "Europe/Helsinki", "Europe/Warsaw", "Europe/Budapest", "Europe/Belgrade", "Europe/Athens", "Europe/Bucharest", "Europe/Sofia", "Europe/Kyiv", "Europe/Riga", "Europe/Vilnius", "Europe/Tallinn", "Europe/Istanbul", "Europe/Moscow", "Africa/Casablanca", "Africa/Algiers", "Africa/Tunis", "Africa/Lagos", "Africa/Accra", "Africa/Abidjan", "Africa/Cairo", "Africa/Khartoum", "Africa/Addis_Ababa", "Africa/Nairobi", "Africa/Kampala", "Africa/Dar_es_Salaam", "Africa/Kinshasa", "Africa/Luanda", "Africa/Harare", "Africa/Johannesburg", "Asia/Jerusalem", "Asia/Beirut", "Asia/Amman", "Asia/Damascus", "Asia/Baghdad", "Asia/Riyadh", "Asia/Kuwait", "Asia/Qatar", "Asia/Dubai", "Asia/Tehran", "Asia/Baku", "Asia/Tbilisi", "Asia/Yerevan", "Asia/Karachi", "Asia/Tashkent", "Asia/Kabul", "Asia/Kolkata", "Asia/Colombo", "Asia/Kathmandu", "Asia/Dhaka", "Asia/Yangon", "Asia/Bangkok", "Asia/Ho_Chi_Minh", "Asia/Jakarta", "Asia/Kuala_Lumpur", "Asia/Singapore", "Asia/Manila", "Asia/Hong_Kong", "Asia/Taipei", "Asia/Shanghai", "Asia/Seoul", "Asia/Tokyo", "Asia/Almaty", "Asia/Novosibirsk", "Asia/Vladivostok", "Australia/Perth", "Australia/Darwin", "Australia/Adelaide", "Australia/Brisbane", "Australia/Sydney", "Australia/Melbourne", "Australia/Hobart", "Pacific/Auckland", "Pacific/Fiji", "Pacific/Guam", "Pacific/Port_Moresby", "Pacific/Tongatapu"];
+ 
+   function birthForm(b) {
+     var pl = b && b.place, pick = "other";
+@@ -324,6 +326,12 @@
+     var head = A.head("Align", 'Birth <span class="soft">chart</span>', "Your natal chart is the sky as it was the moment you were born. Use it as a mirror for reflection, not as a prediction of what will happen.");
+     if (!b) return head + A.card("Your birth details", birthForm(null), { icon: "sun", tone: "butter" });
+     var ch = natal(b), lat = b.place.lat, flags = lastChartNotes;
++    /* Say plainly which house system produced these cusps, so the twelve houses are never
++       read as Placidus when the chart quietly fell back to equal houses. */
++    var hsName = flags.houseFallback ? "Equal" : "Placidus";
++    var hsSub = flags.houseFallback
++      ? "Equal houses, measured from the Ascendant. Placidus has no solution this far north or south."
++      : "Placidus house system, the most widely used in modern Western astrology.";
+     var notes = [];
+     if (b.unknownTime) notes.push("Birth time unknown: the chart uses 12:00 noon. Your Rising sign and houses are approximate.");
+     if (flags.outOfRange) notes.push("This birth year is outside " + YEAR_MIN + "–" + YEAR_MAX + ", the range the position tables are checked against. The placements are still shown, but treat them as approximate.");
+@@ -351,12 +359,12 @@
+     return head +
+       '<div class="grid">' +
+         '<div class="c12">' + A.card("Your chart", '<div class="birth-wheel-wrap">' + wheel(ch) + "</div>" +
+-          '<p class="small muted" style="text-align:center;margin:8px 0 0">' + esc(b.date) + (b.unknownTime ? "" : " at " + esc(b.time)) + " · " + esc(b.place.name) + " · ASC " + ch.asc.sign + " " + dms(ch.asc.deg) + " · MC " + ch.mc.sign + " " + dms(ch.mc.deg) + "</p>", { icon: "compass", tint: "grad" }) + "</div>" +
++          '<p class="small muted" style="text-align:center;margin:8px 0 0">' + esc(b.date) + (b.unknownTime ? "" : " at " + esc(b.time)) + " · " + esc(b.place.name) + " · ASC " + ch.asc.sign + " " + dms(ch.asc.deg) + " · MC " + ch.mc.sign + " " + dms(ch.mc.deg) + " · " + hsName + " houses</p>", { icon: "compass", tint: "grad" }) + "</div>" +
+         (notes.length ? '<div class="c12">' + A.card("Good to know", '<ul class="insights" style="margin:0">' + notes.map(function (n) { return '<li class="li"><span class="li-text">' + esc(n) + "</span></li>"; }).join("") + "</ul>", { icon: "eye", tone: "" }) + "</div>" : "") +
+         big +
+         '<div class="c6">' + A.card("Everyday placements", '<ul class="list" style="margin:0">' + lumin + others + "</ul>", { icon: "star", tone: "mint" }) + "</div>" +
+         '<div class="c6">' + A.card("Aspects", '<ul class="list" style="margin:0">' + aspects + "</ul>", { icon: "sparkle", tone: "sky" }) + "</div>" +
+-        '<div class="c12">' + A.card("The twelve houses", '<ul class="list" style="margin:0">' + houseList.join("") + "</ul>", { icon: "home", tone: "" }) + "</div>" +
++        '<div class="c12">' + A.card("The twelve houses", '<ul class="list" style="margin:0">' + houseList.join("") + "</ul>", { icon: "home", tone: "", sub: hsSub }) + "</div>" +
+         '<div class="c12">' + A.card("Your details", birthForm(b), { icon: "feather", tone: "" }) + "</div>" +
+       "</div>";
+   };
+diff --git a/aura-planner/js/calendar.js b/aura-planner/js/calendar.js
+index faf94de..643e878 100644
+--- a/aura-planner/js/calendar.js
++++ b/aura-planner/js/calendar.js
+@@ -113,8 +113,8 @@
+   /* ------------------------------------------------------------ month */
+   /* A small marker on new and full moon days. */
+   function moonDot(d) {
+-    var ph = A.moonPhase(d);
+-    return ph.idx === 0 ? '<i class="mn new" title="New moon"></i>' : ph.idx === 4 ? '<i class="mn full" title="Full moon"></i>' : "";
++    var e = A.moonEventOn(d);
++    return e === "new" ? '<i class="mn new" title="New moon"></i>' : e === "full" ? '<i class="mn full" title="Full moon"></i>' : "";
+   }
+ 
+   A.views.month = function (ymArg) {
+diff --git a/aura-planner/js/core.js b/aura-planner/js/core.js
+index 0dee2eb..da3dd98 100644
+--- a/aura-planner/js/core.js
++++ b/aura-planner/js/core.js
+@@ -102,6 +102,46 @@
+     A.state = merge(A.defaults(), saved || {});
+     delete A.state.sync; /* drop settings left over from the removed board sync */
+     A.state.actions = A.cleanActions(A.state.actions);
++    A.repairMoonKeys();
++  };
++
++  /* The moon journal is filed under the date its lunation began. Older versions worked
++     that date out from an average cycle, which drifted by up to a day, so one cycle could
++     end up split across two entries. Re-file every entry under the real new-moon date and
++     merge anything that was split. Runs on load and after a backup is restored; once the
++     keys are right it finds nothing to do. Text is never dropped. */
++  A.repairMoonKeys = function () {
++    var moon = A.state && A.state.rituals && A.state.rituals.moon;
++    if (!moon || !window.Astronomy) return 0;
++    var keys = Object.keys(moon), moved = 0, out = {};
++    keys.forEach(function (k) {
++      var entry = moon[k] || {}, d = A.parseD(k), target = k;
++      if (d && !isNaN(d)) {
++        /* k is meant to BE a new moon, so take whichever real one is nearest it. */
++        var prev = A.prevNewMoon(A.addDays(d, 2));
++        if (prev) {
++          var nxt = window.Astronomy.SearchMoonPhase(0, new Date(prev.getTime() + 3600000), 32);
++          var noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
++          var cand = [prev].concat(nxt ? [nxt.date] : []);
++          var best = cand[0], bd = Math.abs(noon - cand[0]);
++          cand.forEach(function (c) { var gap = Math.abs(noon - c); if (gap < bd) { bd = gap; best = c; } });
++          target = A.ymd(best);
++        }
++      }
++      if (target !== k) moved++;
++      if (!out[target]) { out[target] = { intentions: "", release: "" }; }
++      ["intentions", "release"].forEach(function (f) {
++        var add = typeof entry[f] === "string" ? entry[f].trim() : "";
++        if (!add) return;
++        var have = out[target][f];
++        if (!have) out[target][f] = add;
++        else if (have.indexOf(add) === -1) out[target][f] = have + "\n\n" + add;
++      });
++    });
++    /* drop entries that were empty to begin with, so we do not invent blank lunations */
++    Object.keys(out).forEach(function (k) { if (!out[k].intentions && !out[k].release) delete out[k]; });
++    A.state.rituals.moon = out;
++    return moved;
+   };
+   /* Inspired actions, kept to a known shape so a hand-edited or older file can't break the page. */
+   A.cleanActions = function (raw) {
+@@ -262,12 +302,44 @@
+   function moonNoon(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); }
+   /* How far the Moon has travelled from the Sun, 0 at new moon through 360. */
+   A.moonElong = function (d) { return window.Astronomy.MoonPhase(moonNoon(d)); };
+-  /* Days since the new moon. Same meaning and range as before, measured properly. */
+-  A.moonAge = function (d) { return A.moonElong(d) / 360 * SYNODIC; };
++
++  /* The new moon that began the cycle this day belongs to: the last one at or before
++     local noon. Searching a 32-day window can turn up two, so we keep the later. */
++  var nmCache = {};
++  A.prevNewMoon = function (d) {
++    var t = moonNoon(d), ck = t.getTime();
++    if (ck in nmCache) return nmCache[ck];
++    var from = new Date(ck - 31 * 86400000), last = null, guard = 0, q;
++    while (guard++ < 4) {
++      q = window.Astronomy.SearchMoonPhase(0, from, 32);
++      if (!q || q.date > t) break;
++      last = q.date;
++      from = new Date(q.date.getTime() + 3600000);
++    }
++    nmCache[ck] = last;
++    return last;
++  };
++  /* Days since that new moon. The Moon does not travel at a constant rate, so this is
++     the real elapsed time, not the phase angle scaled by an average month. */
++  A.moonAge = function (d) {
++    var p = A.prevNewMoon(d);
++    return p ? (moonNoon(d) - p) / 86400000 : A.moonElong(d) / 360 * SYNODIC;
++  };
++  /* Whether a new or full moon actually falls on this calendar day: "new", "full" or "".
++     Used for calendar markers, which should land on the event, not on the phase it opens. */
++  A.moonEventOn = function (d) {
++    var start = new Date(d.getFullYear(), d.getMonth(), d.getDate()),
++        end = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), q;
++    q = window.Astronomy.SearchMoonPhase(0, start, 1.5);
++    if (q && q.date >= start && q.date < end) return "new";
++    q = window.Astronomy.SearchMoonPhase(180, start, 1.5);
++    if (q && q.date >= start && q.date < end) return "full";
++    return "";
++  };
+   A.moonPhase = function (d) {
+     var elong = A.moonElong(d), idx = Math.floor(elong / 360 * 8 + 0.5) % 8;
+     var lit = window.Astronomy.Illumination(window.Astronomy.Body.Moon, moonNoon(d)).phase_fraction;
+-    return { age: elong / 360 * SYNODIC, idx: idx, name: PHASES[idx][0], key: PHASES[idx][1], prompt: PHASES[idx][2], lit: lit };
++    return { age: A.moonAge(d), idx: idx, name: PHASES[idx][0], key: PHASES[idx][1], prompt: PHASES[idx][2], lit: lit };
+   };
+   /* The next time the Moon reaches a given angle from the Sun:
+      0 new, 90 first quarter, 180 full, 270 third quarter. Returns a Date, or null. */
+diff --git a/aura-planner/js/practice.js b/aura-planner/js/practice.js
+index 6bc3211..7b01339 100644
+--- a/aura-planner/js/practice.js
++++ b/aura-planner/js/practice.js
+@@ -287,7 +287,11 @@
+     A.save(); A.render();
+   };
+ 
+-  function lunationKey(d) { return A.ymd(A.addDays(d, -Math.floor(A.moonAge(d)))); }
++  /* One journal page per lunation, filed under the date that lunation's new moon fell on. */
++  function lunationKey(d) {
++    var p = A.prevNewMoon(d);
++    return A.ymd(p ? p : A.addDays(d, -Math.floor(A.moonAge(d))));
++  }
+   function moonSvg(key, size) {
+     var svg = A.stickerSvg ? A.stickerSvg(key) : "";
+     return '<span class="moon-art" style="width:' + size + 'px;height:' + size + 'px">' + svg + "</span>";

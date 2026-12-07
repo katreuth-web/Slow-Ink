@@ -1,0 +1,24 @@
+LUNAR NODES AND BLACK MOON LILITH — prototype validation
+
+    crossing 1700-01-09: Moon 165.3589°, computed node 165.3589°
+    crossing 1700-01-23: Moon 344.27699°, computed node 164.27686°
+    crossing 1700-02-05: Moon 163.9472°, computed node 163.9472°
+1. True node vs 400 engine-found node crossings (1700 onward)
+   worst disagreement: 0.51 arcsec (0.000141°)
+
+2. True (osculating) Lilith vs 300 engine-found lunar apogees
+   worst disagreement: 0.12 arcsec (0.000034°)
+
+3. Mean versus true, sampled weekly over ~55 years from 1900
+   Node:
+   mean difference 0.962°, largest 1.974° (on 1923-10-22)
+   Black Moon Lilith:
+   mean difference 10.889°, largest 29.952° (on 1923-12-31)
+
+4. Worked example — 1985-03-12 09:30 UTC
+   mean North Node          51.4240°   Taurus 21°25′
+   mean South Node         231.4240°   Scorpio 21°25′
+   true North Node          49.9642°   Taurus 19°58′
+   true South Node         229.9642°   Scorpio 19°58′
+   mean Black Moon Lilith   20.8710°   Aries 20°52′
+   true Black Moon Lilith  356.6212°   Pisces 26°37′

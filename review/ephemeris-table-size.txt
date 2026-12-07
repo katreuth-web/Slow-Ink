@@ -1,0 +1,21 @@
+Measured from one year of real daily values per body, then scaled to the span.
+Encoding: 1e-5 deg fixed point, delta-encoded 32-bit, gzipped.
+
+--- 1700-2200  (182,621 days) ---
+body       step   samples    raw KB   gzip KB
+chiron        4    45,655       178       158
+ceres         2    91,310       357       283
+pallas        2    91,310       357       277
+juno          2    91,310       357       285
+vesta         2    91,310       357       293
+TOTAL                          1605      1296
+
+--- 1900-2100  (73,049 days) ---
+body       step   samples    raw KB   gzip KB
+chiron        4    18,262        71        63
+ceres         2    36,524       143       113
+pallas        2    36,524       143       111
+juno          2    36,524       143       114
+vesta         2    36,524       143       117
+TOTAL                           642       519
+

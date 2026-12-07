@@ -20,7 +20,14 @@
   A.ym = function (d) { return d.getFullYear() + "-" + A.pad(d.getMonth() + 1); };
   A.parseD = function (s) {
     var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(s || "");
-    return m ? new Date(+m[1], +m[2] - 1, m[3] ? +m[3] : 1) : null;
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], dy = m[3] ? +m[3] : 1;
+    var d = new Date(y, mo - 1, dy);
+    /* The regex only checks the shape. JavaScript accepts an impossible date and counts
+       forward from it - 2024-13-45 silently becomes 14 February 2025 - so check the date
+       it built is the one that was asked for, and treat anything else as no date at all. */
+    if (d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== dy) return null;
+    return d;
   };
   A.today = function () { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
   A.todayKey = function () { return A.ymd(A.today()); };
@@ -35,7 +42,12 @@
     return Math.ceil(((t - y0) / 864e5 + 1) / 7);
   };
   A.daysIn = function (y, m) { return new Date(y, m + 1, 0).getDate(); };
-  A.fmtDay = function (d, opts) { return d.toLocaleDateString(undefined, opts || { weekday: "long", month: "long", day: "numeric" }); };
+  /* Tolerates a missing or invalid date: callers that format a stored key should show
+     nothing rather than take their whole page down. */
+  A.fmtDay = function (d, opts) {
+    if (!d || isNaN(d)) return "";
+    return d.toLocaleDateString(undefined, opts || { weekday: "long", month: "long", day: "numeric" });
+  };
   A.money = function (n) {
     var cur = (A.state && A.state.finance && A.state.finance.currency) || "$";
     return (n < 0 ? "−" : "") + cur + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
@@ -102,6 +114,73 @@
     A.state = merge(A.defaults(), saved || {});
     delete A.state.sync; /* drop settings left over from the removed board sync */
     A.state.actions = A.cleanActions(A.state.actions);
+    A.repairMoonKeys();
+  };
+
+  /* The moon journal is filed under the date its lunation began. Older versions worked
+     that date out from an average cycle, which drifted by up to a day, so one cycle could
+     end up split across two entries. Re-file every entry under the real new-moon date and
+     merge anything that was split. Runs on load and after a backup is restored; once the
+     keys are right it finds nothing to do. Text is never dropped. */
+  /* The date a saved key was meant to name: the real new moon nearest it. A key that is
+     not a date at all cannot be placed on the moon timeline, so it is left exactly as it
+     is - the text is never moved under a date it does not belong to. */
+  function correctedMoonKey(k) {
+    var d = A.parseD(k);
+    if (!d || isNaN(d)) return k;
+    var prev = A.prevNewMoon(A.addDays(d, 2));
+    if (!prev) return k;
+    var nxt = window.Astronomy.SearchMoonPhase(0, new Date(prev.getTime() + 3600000), 32);
+    var noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
+    var best = prev, bd = Math.abs(noon - prev);
+    if (nxt && Math.abs(noon - nxt.date) < bd) best = nxt.date;
+    return A.ymd(best);
+  }
+
+  A.repairMoonKeys = function () {
+    var moon = A.state && A.state.rituals && A.state.rituals.moon;
+    if (!moon || !window.Astronomy) return 0;
+    var moved = 0, groups = {}, order = [];
+    Object.keys(moon).forEach(function (k) {
+      var entry = moon[k];
+      if (!entry || typeof entry !== "object") return;
+      var target = correctedMoonKey(k);
+      if (target !== k) moved++;
+      if (!groups[target]) { groups[target] = []; order.push(target); }
+      groups[target].push(entry);
+    });
+    var out = {};
+    order.forEach(function (target) {
+      var entries = groups[target], merged = {}, fields = [];
+      /* carry every field these entries hold, not only the two the page writes today,
+         so a field added later is never quietly dropped by this migration */
+      entries.forEach(function (e) {
+        Object.keys(e).forEach(function (f) { if (fields.indexOf(f) === -1) fields.push(f); });
+      });
+      fields.forEach(function (f) {
+        var parts = [], other;
+        entries.forEach(function (e) {
+          var v = e[f];
+          if (typeof v === "string") {
+            /* collapse only entries that are word-for-word identical. One piece of writing
+               containing another is still two pieces of writing, and both are kept. */
+            var t = v.trim();
+            if (t && parts.indexOf(t) === -1) parts.push(t);
+          } else if (v !== undefined && other === undefined) other = v;
+        });
+        if (parts.length) merged[f] = parts.join("\n\n");
+        else if (other !== undefined) merged[f] = other;
+        else merged[f] = "";
+      });
+      var hasContent = fields.some(function (f) {
+        var v = merged[f];
+        return typeof v === "string" ? v !== "" : v !== undefined && v !== null;
+      });
+      /* never invent a blank lunation out of an entry that was already empty */
+      if (hasContent) out[target] = merged;
+    });
+    A.state.rituals.moon = out;
+    return moved;
   };
   /* Inspired actions, kept to a known shape so a hand-edited or older file can't break the page. */
   A.cleanActions = function (raw) {
@@ -243,9 +322,11 @@
   };
 
   /* ------------------------------------------------------------ moon phases */
-  /* An average-month calculation from a known new moon. It is accurate to within about a day,
-     which is plenty for planning rituals, but it is not an astronomical almanac. */
-  var SYNODIC = 29.530588853, NEW_MOON_EPOCH = Date.UTC(2000, 0, 6, 18, 14);
+  /* Worked out by Astronomy Engine (vendor/astronomy.browser.min.js), so the phase shown on
+     Home, the Calendar and the Rituals pages all come from the same place and match an
+     almanac. The old average-month estimate named the wrong phase on about one day in ten.
+     SYNODIC is kept only to express the age in days, which the pages still show. */
+  var SYNODIC = 29.530588853;
   var PHASES = [
     ["New moon", "moon-new", "Plant the seed: set an intention and write down what you’re calling in."],
     ["Waxing crescent", "moon-wax-cres", "Take one small, inspired step toward what you planted."],
@@ -256,21 +337,95 @@
     ["Last quarter", "moon-last", "Let go of what no longer fits. Forgive, tidy, simplify."],
     ["Waning crescent", "moon-wan-cres", "Rest and reset before the next new moon."]
   ];
+  /* Local noon on the given day: the pages describe a whole day, not an instant. */
+  function moonNoon(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); }
+  /* How far the Moon has travelled from the Sun, 0 at new moon through 360. */
+  A.moonElong = function (d) { return window.Astronomy.MoonPhase(moonNoon(d)); };
+
+  /* The new moon that began the cycle this day belongs to: the last one at or before
+     local noon. Searching a 32-day window can turn up two, so we keep the later. */
+  var nmCache = {};
+  A.prevNewMoon = function (d) {
+    var t = moonNoon(d), ck = t.getTime();
+    if (ck in nmCache) return nmCache[ck];
+    var from = new Date(ck - 31 * 86400000), last = null, guard = 0, q;
+    while (guard++ < 4) {
+      q = window.Astronomy.SearchMoonPhase(0, from, 32);
+      if (!q || q.date > t) break;
+      last = q.date;
+      from = new Date(q.date.getTime() + 3600000);
+    }
+    nmCache[ck] = last;
+    return last;
+  };
+  /* Days since that new moon. The Moon does not travel at a constant rate, so this is
+     the real elapsed time, not the phase angle scaled by an average month. */
   A.moonAge = function (d) {
-    var t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12).getTime();
-    return (((t - NEW_MOON_EPOCH) / 864e5) % SYNODIC + SYNODIC) % SYNODIC;
+    var p = A.prevNewMoon(d);
+    return p ? (moonNoon(d) - p) / 86400000 : A.moonElong(d) / 360 * SYNODIC;
+  };
+  /* Whether a new or full moon actually falls on this calendar day: "new", "full" or "".
+     Used for calendar markers, which should land on the event, not on the phase it opens. */
+  A.moonEventOn = function (d) {
+    var start = new Date(d.getFullYear(), d.getMonth(), d.getDate()),
+        end = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), q;
+    q = window.Astronomy.SearchMoonPhase(0, start, 1.5);
+    if (q && q.date >= start && q.date < end) return "new";
+    q = window.Astronomy.SearchMoonPhase(180, start, 1.5);
+    if (q && q.date >= start && q.date < end) return "full";
+    return "";
   };
   A.moonPhase = function (d) {
-    var age = A.moonAge(d), idx = Math.floor(age / SYNODIC * 8 + 0.5) % 8;
-    return { age: age, idx: idx, name: PHASES[idx][0], key: PHASES[idx][1], prompt: PHASES[idx][2], lit: (1 - Math.cos(2 * Math.PI * age / SYNODIC)) / 2 };
+    var elong = A.moonElong(d), idx = Math.floor(elong / 360 * 8 + 0.5) % 8;
+    var lit = window.Astronomy.Illumination(window.Astronomy.Body.Moon, moonNoon(d)).phase_fraction;
+    return { age: A.moonAge(d), idx: idx, name: PHASES[idx][0], key: PHASES[idx][1], prompt: PHASES[idx][2], lit: lit };
   };
-  /* The next new (0) or full (1) moon after `from`, to the nearest day. */
-  A.nextMoon = function (from, full) {
-    for (var i = 1; i <= 35; i++) {
-      var a0 = A.moonAge(A.addDays(from, i - 1)), a1 = A.moonAge(A.addDays(from, i)), half = SYNODIC / 2;
-      if (full ? (a0 < half && a1 >= half) : a1 < a0) return A.addDays(from, i);
+  /* The next time the Moon reaches a given angle from the Sun:
+     0 new, 90 first quarter, 180 full, 270 third quarter. Returns a Date, or null. */
+  A.nextMoonPhase = function (from, deg) {
+    /* Searches forward from the exact moment given, not from noon of that day:
+       snapping backwards would re-find an event that has already happened. */
+    var t = window.Astronomy.SearchMoonPhase(deg, from, 40);
+    return t ? t.date : null;
+  };
+  /* Kept for the pages that ask for the next new (0) or full (1) moon. */
+  A.nextMoon = function (from, full) { return A.nextMoonPhase(from, full ? 180 : 0); };
+
+  /* ------------------------------------------------------------ keeping saved work */
+  /* A browser may clear a site's saved data when it tidies up. Safari does this for sites
+     that have not been opened for about a week, which for a planner would mean losing
+     somebody's writing while they were simply busy. Asking for persistent storage moves
+     this planner from "may be cleared" to "keep this" wherever the browser supports it.
+     The answer is remembered so Settings can tell the truth rather than reassure blindly. */
+  A.persistence = { supported: false, granted: null, checked: false };
+  A.ensurePersistence = function () {
+    var st = A.persistence;
+    var done = function () { st.checked = true; return st; };
+    try {
+      if (!navigator.storage || typeof navigator.storage.persist !== "function" ||
+          typeof navigator.storage.persisted !== "function") return Promise.resolve(done());
+      st.supported = true;
+      return navigator.storage.persisted().then(function (already) {
+        if (already) { st.granted = true; return done(); }
+        /* Only ask when it is not already granted. Browsers remember the answer, so this
+           does not nag, and some grant it later as the planner is used more. */
+        return navigator.storage.persist().then(function (granted) {
+          st.granted = !!granted;
+          return done();
+        });
+      }).catch(function () { return done(); });
+    } catch (e) { return Promise.resolve(done()); }
+  };
+  /* One plain sentence about how safe the saved work is, for Settings. */
+  A.persistenceNote = function () {
+    var st = A.persistence;
+    if (!st.checked || !st.supported) {
+      return "This browser cannot promise to keep saved data, so export a backup now and then.";
     }
-    return null;
+    if (st.granted) {
+      return "Your browser has agreed to keep this planner's data, so it will not be cleared to free up space.";
+    }
+    return "Your browser has not promised to keep this data, so it may be cleared if you do not open the planner for a while. Adding the planner to your home screen helps, and exporting a backup now and then is the safe habit.";
   };
 
   /* ------------------------------------------------------------ image store (IndexedDB) */

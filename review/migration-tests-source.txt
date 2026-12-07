@@ -1,0 +1,629 @@
+AURA - MOON JOURNAL MIGRATION: TEST CASES
+Commit 29a277cd93aa9fdf96be8842bd7b197f21d3b26e
+
+Four suites cover the migration. Each runs against the real application in a
+real browser, on Chromium and on WebKit (Safari's engine).
+
+  journal_integrity.js  18 checks  the two questions from this review
+  migration_edges.js    15 checks  merge behaviour and idempotency
+  import_safety.js      20 checks  a tampered backup cannot do harm
+  datestrict.js         10 checks  impossible dates, and nothing crashes
+
+Results are in journal-integrity-tests.txt and migration-edge-cases.txt.
+The sources follow.
+
+################################################################
+# journal_integrity.js
+################################################################
+/* The two issues raised in review:
+   1. substring de-duplication must not discard distinct writing
+   2. what actually happens to a malformed journal key, end to end */
+const pw = require('playwright');
+const ENG = process.argv[2] || 'chromium';
+const U = 'file:///home/user/Slow-Ink/aura-planner/index.html';
+let pass = 0, fail = 0;
+const ok = (c, m, x) => { c ? (pass++, console.log('PASS  ' + m)) : (fail++, console.log('FAIL  ' + m)); if (x !== undefined) console.log('      ' + x); };
+const info = m => console.log('    ' + m);
+
+const A_TEXT = 'I intend to improve my financial situation.';
+const B_TEXT = 'Improve my financial situation.';
+
+(async () => {
+  process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
+  const br = await pw[ENG].launch(ENG === 'chromium' ? { executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] } : {});
+  console.log('ENGINE: ' + ENG + ' ' + br.version() + '\n');
+  const p = await (await br.newContext()).newPage();
+  const errs = [];
+  p.on('pageerror', e => errs.push(String(e).split('\n')[0]));
+  await p.goto(U);
+  await p.waitForTimeout(1600);
+
+  /* ================= ISSUE 1 ================= */
+  console.log('=== ISSUE 1: substring de-duplication ===\n');
+
+  const src = await p.evaluate(() => {
+    const s = (window.Aura.repairMoonKeys || function () {}).toString();
+    return { hasOldSubstring: /have\.indexOf\(add\)/.test(s), snippet: (s.match(/parts\.indexOf\([^)]*\)[^;]*/) || [''])[0] };
+  });
+  ok(!src.hasOldSubstring, 'the old substring test have.indexOf(add) is gone from the shipped code');
+  info('the live de-duplication line is: ' + src.snippet);
+  info('parts is an Array, so .indexOf is exact whole-entry matching, not a text search');
+
+  // find legacy keys that collide on one lunation
+  const keys = await p.evaluate(() => {
+    const A = window.Aura;
+    const correct = k => { A.state.rituals.moon = { [k]: { intentions: 'probe' } }; A.repairMoonKeys(); return Object.keys(A.state.rituals.moon)[0]; };
+    const found = [];
+    for (let i = 0; i < 400 && found.length < 3; i++) {
+      const d = A.ymd(new Date(2024, 0, 1 + i));
+      const t = correct(d);
+      if (!found.length) { found.push({ k: d, t: t }); continue; }
+      if (t === found[0].t && found.every(f => f.k !== d)) found.push({ k: d, t: t });
+    }
+    return found;
+  });
+  info(`legacy keys ${keys.map(x => x.k).join(', ')} all belong to lunation ${keys[0].t}`);
+
+  const run = m => p.evaluate(x => {
+    const A = window.Aura;
+    A.state.rituals.moon = JSON.parse(JSON.stringify(x));
+    A.repairMoonKeys();
+    return JSON.parse(JSON.stringify(A.state.rituals.moon));
+  }, m);
+  const parasOf = (out, key) => String((out[key] || {}).intentions || '').split('\n\n').map(s => s.trim()).filter(Boolean);
+
+  // the exact scenario requested, in both orderings
+  for (const [label, first, second] of [['A then B', A_TEXT, B_TEXT], ['B then A', B_TEXT, A_TEXT]]) {
+    const out = await run({ [keys[0].k]: { intentions: first }, [keys[1].k]: { intentions: second } });
+    const ps = parasOf(out, keys[0].t);
+    ok(ps.length === 2 && ps.indexOf(A_TEXT) !== -1 && ps.indexOf(B_TEXT) !== -1,
+       `${label}: both distinct entries survive`, JSON.stringify(ps));
+  }
+
+  // identical
+  const idOut = await run({ [keys[0].k]: { intentions: A_TEXT }, [keys[1].k]: { intentions: A_TEXT } });
+  const idPs = parasOf(idOut, keys[0].t);
+  ok(idPs.length === 1 && idPs[0] === A_TEXT,
+     'word-for-word identical entries collapse to a single copy', JSON.stringify(idPs));
+
+  // identical except for surrounding whitespace -> still one copy
+  const wsOut = await run({ [keys[0].k]: { intentions: A_TEXT }, [keys[1].k]: { intentions: '  ' + A_TEXT + '\n ' } });
+  ok(parasOf(wsOut, keys[0].t).length === 1,
+     'entries differing only by surrounding whitespace also collapse to one');
+
+  // differing by a single character -> both kept
+  const oneCharOut = await run({ [keys[0].k]: { intentions: A_TEXT }, [keys[1].k]: { intentions: A_TEXT.replace('.', '!') } });
+  ok(parasOf(oneCharOut, keys[0].t).length === 2,
+     'entries differing by one character are both kept');
+
+  // three records on one lunation, with a containment pair among them
+  const three = {};
+  three[keys[0].k] = { intentions: A_TEXT, release: 'let go of fear' };
+  three[keys[1].k] = { intentions: B_TEXT, release: 'let go of fear' };
+  three[keys[2].k] = { intentions: 'Save consistently.', release: '' };
+  const threeOut = await run(three);
+  const tPs = parasOf(threeOut, keys[0].t);
+  const tRel = String((threeOut[keys[0].t] || {}).release || '').split('\n\n').map(s => s.trim()).filter(Boolean);
+  ok(Object.keys(threeOut).length === 1, 'three legacy records collapse onto one lunation', JSON.stringify(Object.keys(threeOut)));
+  ok(tPs.length === 3, 'all three distinct intentions survive', JSON.stringify(tPs));
+  ok(tRel.length === 1, 'and the release text, identical on two of them, appears once', JSON.stringify(tRel));
+
+  /* ================= ISSUE 2 ================= */
+  console.log('\n=== ISSUE 2: malformed journal keys ===\n');
+
+  const BADS = { 'not-a-date': 'shape-invalid', '2024-13-45': 'impossible but shape-valid', '': 'empty key' };
+
+  // (a) retained by the migration?
+  const retained = await run({
+    'not-a-date': { intentions: 'text under a shape-invalid key' },
+    '2024-13-45': { intentions: 'text under an impossible date' },
+    '': { intentions: 'text under an empty key' },
+    [keys[0].k]: { intentions: 'a perfectly valid entry' }
+  });
+  info('keys after migration: ' + JSON.stringify(Object.keys(retained)));
+  const allTxt = Object.keys(retained).map(k => retained[k].intentions).join(' ~ ');
+  ok(['shape-invalid', 'impossible date', 'empty key', 'valid entry'].every(t => allTxt.indexOf(t) !== -1),
+     '(a) every malformed entry keeps its text through migration');
+  ok(Object.keys(retained).indexOf(keys[0].t) !== -1,
+     '(b) the valid entry still migrates correctly alongside them', 'moved to ' + keys[0].t);
+  ok(Object.keys(retained).filter(k => k in BADS).length === 3,
+     '(c) malformed keys are left exactly as they are, not relabelled as dates');
+
+  // (d) is the text reachable in the journal UI?
+  const shown = await p.evaluate(async () => {
+    window.Aura.save();
+    location.hash = '#/rituals/moon';
+    await new Promise(r => setTimeout(r, 800));
+    const t = document.body.innerText;
+    return {
+      visible: ['shape-invalid', 'impossible date', 'empty key', 'valid entry'].filter(x => t.indexOf(x) !== -1),
+      invalidDate: /Invalid Date/.test(t), len: t.length
+    };
+  });
+  info(JSON.stringify(shown));
+  ok(shown.visible.length === 4, '(d) all four entries are visible to the customer in the journal');
+  ok(!shown.invalidDate && shown.len > 400, '    the page renders cleanly, no "Invalid Date"');
+
+  // (e) can a malformed entry be overwritten by normal use?
+  const overwrite = await p.evaluate(async () => {
+    const A = window.Aura;
+    const before = JSON.parse(JSON.stringify(A.state.rituals.moon));
+    // the key the page writes to today
+    const todayKey = A.ymd(A.prevNewMoon(A.today()));
+    A.setPath('rituals.moon.' + todayKey + '.intentions', 'something written today');
+    A.save();
+    const after = A.state.rituals.moon;
+    return {
+      todayKey: todayKey,
+      todayKeyIsMalformed: todayKey in { 'not-a-date': 1, '2024-13-45': 1, '': 1 },
+      malformedUnchanged: ['not-a-date', '2024-13-45', ''].every(k =>
+        JSON.stringify(after[k]) === JSON.stringify(before[k])),
+      wroteOk: (after[todayKey] || {}).intentions === 'something written today'
+    };
+  });
+  info(JSON.stringify(overwrite));
+  ok(!overwrite.todayKeyIsMalformed && overwrite.wroteOk && overwrite.malformedUnchanged,
+     '(e) normal writing goes to a valid lunation key and cannot overwrite a malformed one');
+
+  // (f) does a malformed entry survive a backup round-trip?
+  const roundTrip = await p.evaluate(() => {
+    const A = window.Aura;
+    const exported = JSON.parse(JSON.stringify({ v: 2, state: A.state }));
+    const cleaned = A.cleanState(exported.state);
+    const before = Object.keys(A.state.rituals.moon);
+    const after = Object.keys(cleaned.rituals.moon);
+    return { before: before, after: after, lost: before.filter(k => after.indexOf(k) === -1) };
+  });
+  info('keys in the file : ' + JSON.stringify(roundTrip.before));
+  info('keys after import: ' + JSON.stringify(roundTrip.after));
+  ok(roundTrip.lost.length === 0,
+     '(f) a backup round-trip keeps every journal entry',
+     roundTrip.lost.length ? 'LOST ON IMPORT: ' + JSON.stringify(roundTrip.lost) : 'nothing lost');
+
+  // (g) extra fields through a backup round-trip
+  const fieldTrip = await p.evaluate(() => {
+    const A = window.Aura;
+    const k = A.ymd(A.prevNewMoon(A.today()));
+    A.state.rituals.moon = {}; A.state.rituals.moon[k] = { intentions: 'i', release: 'r', mood: 4, notes: 'n' };
+    const cleaned = A.cleanState(JSON.parse(JSON.stringify(A.state)));
+    return { kept: Object.keys(cleaned.rituals.moon[k] || {}) };
+  });
+  ok(fieldTrip.kept.indexOf('mood') !== -1 && fieldTrip.kept.indexOf('notes') !== -1,
+     '(g) extra fields on an entry survive a backup round-trip too',
+     'kept after import: ' + JSON.stringify(fieldTrip.kept));
+
+  ok(errs.length === 0, 'no JavaScript errors', errs.slice(0, 4).join(' | ') || 'none');
+  console.log(`\n${ENG}: ${pass} passed, ${fail} failed`);
+  await br.close();
+  process.exit(fail ? 1 : 0);
+})();
+
+################################################################
+# migration_edges.js
+################################################################
+/* The migration edge cases raised in review:
+   substring overlap, identical entries, overlapping-but-distinct, extra fields,
+   invalid keys, and what the journal page does with each. */
+const pw = require('playwright');
+const ENG = process.argv[2] || 'chromium';
+const U = 'file:///home/user/Slow-Ink/aura-planner/index.html';
+let pass = 0, fail = 0;
+const ok = (c, m, x) => { c ? (pass++, console.log('PASS  ' + m)) : (fail++, console.log('FAIL  ' + m)); if (x !== undefined) console.log('      ' + x); };
+const info = m => console.log('    ' + m);
+
+(async () => {
+  process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
+  const br = await pw[ENG].launch(ENG === 'chromium' ? { executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] } : {});
+  console.log('ENGINE: ' + ENG + ' ' + br.version() + '\n');
+  const p = await (await br.newContext()).newPage();
+  const errs = [];
+  p.on('pageerror', e => errs.push(String(e).split('\n')[0]));
+  await p.goto(U);
+  await p.waitForTimeout(1600);
+
+  // Two legacy keys one day apart that the old scheme produced for ONE lunation,
+  // so the migration is forced to merge them.
+  // Ask the migration itself where a key lands, rather than re-deriving its rule here.
+  const pair = await p.evaluate(() => {
+    const A = window.Aura;
+    const correct = k => {
+      A.state.rituals.moon = { [k]: { intentions: 'probe' } };
+      A.repairMoonKeys();
+      return Object.keys(A.state.rituals.moon)[0];
+    };
+    for (let i = 0; i < 400; i++) {
+      const a = A.ymd(new Date(2024, 0, 1 + i)), b = A.ymd(new Date(2024, 0, 2 + i));
+      const ka = correct(a), kb = correct(b);
+      if (ka === kb) return { a: a, b: b, target: ka };
+    }
+    return null;
+  });
+  info(`legacy keys ${pair.a} and ${pair.b} both belong to the lunation of ${pair.target}`);
+
+  const run = (moonObj) => p.evaluate(m => {
+    const A = window.Aura;
+    A.state.rituals.moon = JSON.parse(JSON.stringify(m));
+    const moved = A.repairMoonKeys();
+    return { moved: moved, after: JSON.parse(JSON.stringify(A.state.rituals.moon)) };
+  }, moonObj);
+
+  /* ---- 1. substring overlap, BOTH orderings ---- */
+  console.log('--- 1. One entry contained inside another');
+  const SHORT = 'I want peace';
+  const LONG = 'I want peace and quiet in my home';
+  for (const [label, first, second] of [['short first', SHORT, LONG], ['long first', LONG, SHORT]]) {
+    const r = await run({
+      [pair.a]: { intentions: first, release: '' },
+      [pair.b]: { intentions: second, release: '' }
+    });
+    const txt = Object.keys(r.after).map(k => r.after[k].intentions).join(' ~ ');
+    const keptShort = txt.indexOf(SHORT) !== -1;
+    // the long one must appear in full, and the short one must survive as its own paragraph
+    const paras = (r.after[pair.target] || {}).intentions || '';
+    const asParagraphs = paras.split('\n\n').map(s => s.trim());
+    ok(keptShort && asParagraphs.indexOf(SHORT) !== -1 && asParagraphs.indexOf(LONG) !== -1,
+       `${label}: both survive as separate paragraphs`, JSON.stringify(asParagraphs));
+  }
+
+  /* ---- 2. word-for-word identical entries ---- */
+  console.log('\n--- 2. Identical entries');
+  const same = await run({
+    [pair.a]: { intentions: 'A steady month', release: 'old worries' },
+    [pair.b]: { intentions: 'A steady month', release: 'old worries' }
+  });
+  const sameOut = same.after[pair.target] || {};
+  ok(sameOut.intentions === 'A steady month' && sameOut.release === 'old worries',
+     'collapse to one copy, not duplicated', JSON.stringify(sameOut));
+
+  /* ---- 3. overlapping but distinct ---- */
+  console.log('\n--- 3. Overlapping but distinct entries');
+  const ov = await run({
+    [pair.a]: { intentions: 'calling in rest and ease', release: '' },
+    [pair.b]: { intentions: 'calling in rest and courage', release: '' }
+  });
+  const ovParas = ((ov.after[pair.target] || {}).intentions || '').split('\n\n').map(s => s.trim());
+  ok(ovParas.length === 2 && ovParas.indexOf('calling in rest and ease') !== -1
+     && ovParas.indexOf('calling in rest and courage') !== -1,
+     'both kept in full', JSON.stringify(ovParas));
+
+  /* ---- 4. every field survives, not just the two the page writes ---- */
+  console.log('\n--- 4. Fields beyond intentions and release');
+  const rich = await run({
+    [pair.a]: { intentions: 'one', release: 'two', mood: 4, notes: 'a side note', starred: true, tags: ['calm'] },
+    [pair.b]: { intentions: 'three', release: '', notes: 'another note', custom: 'x' }
+  });
+  const rv = rich.after[pair.target] || {};
+  info('merged entry: ' + JSON.stringify(rv));
+  const fieldsKept = ['intentions', 'release', 'mood', 'notes', 'starred', 'tags', 'custom'].filter(f => f in rv);
+  ok(fieldsKept.length === 7, 'every field is carried through', 'kept: ' + fieldsKept.join(', '));
+  ok(rv.mood === 4 && rv.starred === true && JSON.stringify(rv.tags) === '["calm"]',
+     'non-text values keep their type and value');
+  ok((rv.notes || '').indexOf('a side note') !== -1 && (rv.notes || '').indexOf('another note') !== -1,
+     'text in an unknown field is merged, not dropped', JSON.stringify(rv.notes));
+  ok((rv.intentions || '').indexOf('one') !== -1 && (rv.intentions || '').indexOf('three') !== -1,
+     'and the known fields still merge');
+
+  /* ---- 5. invalid keys ---- */
+  console.log('\n--- 5. Keys that are not dates');
+  const bad = await run({
+    'not-a-date': { intentions: 'junk key entry', release: '' },
+    '2024-13-45': { intentions: 'impossible date', release: '' },
+    '': { intentions: 'empty key', release: '' },
+    [pair.a]: { intentions: 'a real one', release: '' }
+  });
+  const badKeys = Object.keys(bad.after);
+  info('keys after migration: ' + JSON.stringify(badKeys));
+  const allText = badKeys.map(k => bad.after[k].intentions).join(' ~ ');
+  ok(['junk key entry', 'impossible date', 'empty key', 'a real one'].every(t => allText.indexOf(t) !== -1),
+     'no writing is lost, whatever the key looked like');
+  ok(badKeys.indexOf('not-a-date') !== -1,
+     'an unparseable key is left where it is, not filed under a date it does not belong to');
+
+  // and the page must survive them
+  const render = await p.evaluate(async () => {
+    window.Aura.save();
+    location.hash = '#/rituals/moon';
+    await new Promise(r => setTimeout(r, 900));
+    const t = document.body.innerText;
+    return { len: t.length, invalid: /Invalid Date/.test(t), earlier: /Earlier moons/.test(t),
+             shows: ['junk key entry', 'impossible date', 'empty key', 'a real one'].filter(x => t.indexOf(x) !== -1) };
+  });
+  info(JSON.stringify(render));
+  ok(render.len > 400 && !render.invalid, 'the journal page still renders, with no "Invalid Date"');
+  ok(render.shows.length === 4, 'and every preserved entry is visible to the customer', render.shows.join(' | '));
+
+  /* ---- 6. idempotent on all of the above ---- */
+  console.log('\n--- 6. Running it twice');
+  const idem = await p.evaluate(() => {
+    const before = JSON.stringify(window.Aura.state.rituals.moon);
+    const moved = window.Aura.repairMoonKeys();
+    return { moved: moved, same: JSON.stringify(window.Aura.state.rituals.moon) === before };
+  });
+  ok(idem.same && idem.moved === 0, 'second run moves nothing and changes nothing', JSON.stringify(idem));
+
+  /* ---- 7. a realistic already-correct journal is untouched ---- */
+  console.log('\n--- 7. A journal that is already correct');
+  const good = await p.evaluate(() => {
+    const A = window.Aura, m = {};
+    let from = new Date(2025, 0, 1);
+    for (let i = 0; i < 8; i++) {
+      const nm = A.nextMoon(from, false);
+      m[A.ymd(nm)] = { intentions: 'cycle ' + i, release: 'release ' + i };
+      from = new Date(nm.getTime() + 3600000);
+    }
+    const before = JSON.stringify(m);
+    A.state.rituals.moon = JSON.parse(before);
+    const moved = A.repairMoonKeys();
+    return { moved: moved, same: JSON.stringify(A.state.rituals.moon) === before, n: Object.keys(m).length };
+  });
+  ok(good.moved === 0 && good.same, `${good.n} correctly-keyed entries pass through untouched`, JSON.stringify(good));
+
+  ok(errs.length === 0, 'no JavaScript errors anywhere in this run', errs.join(' | ') || 'none');
+  console.log(`\n${ENG}: ${pass} passed, ${fail} failed`);
+  await br.close();
+  process.exit(fail ? 1 : 0);
+})();
+
+################################################################
+# import_safety.js
+################################################################
+/* The import filter for moon entries was widened to stop it deleting customer writing.
+   A backup file is untrusted, so check the widening did not open anything. */
+const pw = require('playwright');
+const ENG = process.argv[2] || 'chromium';
+const U = 'file:///home/user/Slow-Ink/aura-planner/index.html';
+let pass = 0, fail = 0;
+const ok = (c, m, x) => { c ? (pass++, console.log('PASS  ' + m)) : (fail++, console.log('FAIL  ' + m)); if (x !== undefined) console.log('      ' + x); };
+const info = m => console.log('    ' + m);
+
+(async () => {
+  process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
+  const br = await pw[ENG].launch(ENG === 'chromium' ? { executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] } : {});
+  console.log('ENGINE: ' + ENG + ' ' + br.version() + '\n');
+  const p = await (await br.newContext()).newPage();
+  const errs = [];
+  p.on('pageerror', e => errs.push(String(e).split('\n')[0]));
+  let alerted = false;
+  p.on('dialog', async d => { alerted = true; await d.dismiss(); });
+  await p.goto(U);
+  await p.waitForTimeout(1600);
+
+  const EVIL_KEY = '<img src=x onerror="window.__pwned=1">';
+  const EVIL_TEXT = '<script>window.__pwned2=1<\/script>';
+
+  const res = await p.evaluate(a => {
+    const A = window.Aura;
+    const hostile = {
+      rituals: { moon: {} }
+    };
+    hostile.rituals.moon[a.key] = { intentions: a.text, release: '' };
+    hostile.rituals.moon['__proto__'] = { intentions: 'proto', polluted: 'yes' };
+    hostile.rituals.moon['constructor'] = { intentions: 'ctor' };
+    hostile.rituals.moon['x'.repeat(200)] = { intentions: 'oversized key' };
+    hostile.rituals.moon['2026-01-01'] = {
+      intentions: 'z'.repeat(20000),
+      release: '',
+      nested: { deep: { deeper: 'object value' } },
+      fn: '(function(){window.__pwned3=1})()',
+      huge: new Array(500).fill('item'),
+      __proto__: { bad: 1 }
+    };
+    let longFieldName = {};
+    longFieldName['f'.repeat(100)] = 1;
+    Object.assign(hostile.rituals.moon['2026-01-01'], longFieldName);
+
+    const cleaned = A.cleanState(hostile);
+    const moon = cleaned.rituals.moon;
+    const entry = moon['2026-01-01'] || {};
+    return {
+      keys: Object.keys(moon),
+      protoPolluted: ({}).polluted !== undefined || ({}).bad !== undefined,
+      objectProtoIntentions: Object.prototype.intentions !== undefined,
+      evilKeyPresent: Object.keys(moon).indexOf(a.key) !== -1,
+      oversizedKeyDropped: Object.keys(moon).every(k => k.length <= 64),
+      textCapped: (entry.intentions || '').length <= 6000,
+      nestedDropped: entry.nested === undefined,
+      fnIsString: typeof entry.fn === 'string',
+      arrayCapped: Array.isArray(entry.huge) ? entry.huge.length <= 50 : 'not an array',
+      longFieldNameDropped: Object.keys(entry).every(f => f.length <= 40),
+      fieldCount: Object.keys(entry).length
+    };
+  }, { key: EVIL_KEY, text: EVIL_TEXT });
+
+  info('keys kept: ' + JSON.stringify(res.keys.map(k => k.length > 30 ? k.slice(0, 30) + '…' : k)));
+  ok(!res.protoPolluted && !res.objectProtoIntentions, 'no prototype pollution from __proto__ or constructor keys');
+  ok(res.oversizedKeyDropped, 'keys longer than 64 characters are dropped');
+  ok(res.textCapped, 'entry text is capped at 6000 characters');
+  ok(res.nestedDropped, 'nested objects are not carried through');
+  ok(res.fnIsString, 'a field holding code text stays an inert string');
+  ok(res.arrayCapped === true, 'arrays are capped at 50 items', String(res.arrayCapped));
+  ok(res.longFieldNameDropped, 'field names longer than 40 characters are dropped');
+  ok(res.fieldCount <= 26, 'field count per entry is bounded', 'fields: ' + res.fieldCount);
+
+  // A real backup arrives as text through JSON.parse, which turns "__proto__" into a
+  // genuine own key. Assigning it would set the journal object's prototype, letting a
+  // tampered file shadow lookups for entries that were never saved.
+  const proto = await p.evaluate(() => {
+    const A = window.Aura;
+    const raw = '{"rituals":{"moon":{'
+      + '"__proto__":{"intentions":"p","polluted":"YES"},'
+      + '"2026-01-01":{"intentions":"ok","__proto__":{"deepPolluted":"YES"},"constructor":{"x":1}}'
+      + '}}}';
+    const parsed = JSON.parse(raw);
+    const cleaned = A.cleanState(parsed);
+    const moon = cleaned.rituals.moon;
+    return {
+      jsonGaveOwnProtoKey: Object.prototype.hasOwnProperty.call(parsed.rituals.moon, '__proto__'),
+      keys: Object.keys(moon),
+      objectPrototypeClean: ({}).polluted === undefined && ({}).deepPolluted === undefined,
+      journalPrototypeClean: Object.getPrototypeOf(moon) === Object.prototype,
+      shadowed: moon.polluted !== undefined || moon.intentions !== undefined,
+      entryKeys: Object.keys(moon['2026-01-01'] || {}),
+      entryPrototypeClean: Object.getPrototypeOf(moon['2026-01-01'] || {}) === Object.prototype
+    };
+  });
+  info(JSON.stringify(proto));
+  ok(proto.jsonGaveOwnProtoKey, 'JSON.parse really does hand us a __proto__ key (the case is live)');
+  ok(proto.objectPrototypeClean, 'Object.prototype is untouched by a hostile backup');
+  ok(proto.journalPrototypeClean, 'the journal object keeps its own prototype');
+  ok(!proto.shadowed, 'and no lookup can be shadowed through it');
+  ok(proto.keys.indexOf('__proto__') === -1, '__proto__ is never used as an entry key', JSON.stringify(proto.keys));
+  ok(proto.entryKeys.indexOf('__proto__') === -1 && proto.entryKeys.indexOf('constructor') === -1,
+     'nor as a field name inside an entry', JSON.stringify(proto.entryKeys));
+  ok(proto.entryPrototypeClean, 'and an entry keeps its own prototype');
+
+  // now render the hostile key and text in the journal and confirm nothing executes
+  const render = await p.evaluate(async a => {
+    const A = window.Aura;
+    A.state.rituals.moon = {};
+    A.state.rituals.moon[a.key] = { intentions: a.text, release: '' };
+    A.save();
+    location.hash = '#/rituals/moon';
+    await new Promise(r => setTimeout(r, 900));
+    return {
+      pwned: !!(window.__pwned || window.__pwned2 || window.__pwned3),
+      injectedImg: !!document.querySelector('img[src="x"]'),
+      injectedScript: Array.from(document.querySelectorAll('script')).some(s => /__pwned/.test(s.textContent || '')),
+      textVisible: document.body.innerText.indexOf('<script>') !== -1 || document.body.innerText.indexOf('onerror') !== -1,
+      len: document.body.innerText.length
+    };
+  }, { key: EVIL_KEY, text: EVIL_TEXT });
+  info(JSON.stringify(render));
+  ok(!render.pwned, 'no injected code ran');
+  ok(!render.injectedImg && !render.injectedScript, 'the hostile key and text produced no live elements');
+  ok(!alerted, 'no dialog was triggered');
+  ok(render.len > 300, 'and the page still renders');
+
+  ok(errs.length === 0, 'no JavaScript errors', errs.slice(0, 3).join(' | ') || 'none');
+  console.log(`\n${ENG}: ${pass} passed, ${fail} failed`);
+  await br.close();
+  process.exit(fail ? 1 : 0);
+})();
+
+################################################################
+# datestrict.js
+################################################################
+/* Impossible dates must be rejected, and nothing may crash because of it. */
+const pw = require('playwright');
+const ENG = process.argv[2] || 'chromium';
+const U = 'file:///home/user/Slow-Ink/aura-planner/index.html';
+let pass = 0, fail = 0;
+const ok = (c, m, x) => { c ? (pass++, console.log('PASS  ' + m)) : (fail++, console.log('FAIL  ' + m)); if (x !== undefined) console.log('      ' + x); };
+const info = m => console.log('    ' + m);
+
+(async () => {
+  process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
+  const br = await pw[ENG].launch(ENG === 'chromium' ? { executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] } : {});
+  console.log('ENGINE: ' + ENG + ' ' + br.version() + '\n');
+  const p = await (await br.newContext()).newPage();
+  const errs = [];
+  p.on('pageerror', e => errs.push(String(e).split('\n')[0]));
+  await p.goto(U);
+  await p.waitForTimeout(1600);
+
+  /* ---- 1. the parser ---- */
+  console.log('--- 1. Impossible dates are rejected');
+  const r = await p.evaluate(() => {
+    const A = window.Aura;
+    const bad = ['2024-13-45', '2024-02-30', '2023-02-29', '2024-00-10', '2024-01-00',
+                 '2024-01-32', '2024-04-31', '2024-13-01', 'not-a-date', '', '2024-1-5'];
+    const good = ['2024-02-29', '2023-02-28', '2024-12-31', '2024-01-01', '2024-04-30', '2024-11'];
+    return {
+      rejected: bad.filter(s => A.parseD(s) === null),
+      wronglyRejected: good.filter(s => A.parseD(s) === null),
+      accepted: good.map(s => { const d = A.parseD(s); return s + '->' + (d ? A.ymd(d) : 'null'); })
+    };
+  });
+  ok(r.rejected.length === 11, 'every impossible or malformed key is rejected',
+     'rejected ' + r.rejected.length + ' of 11: ' + r.rejected.join(', '));
+  ok(r.wronglyRejected.length === 0, 'real dates still parse, leap days included',
+     r.wronglyRejected.length ? 'wrongly rejected: ' + r.wronglyRejected.join(', ') : r.accepted.join('  '));
+
+  /* ---- 2. fmtDay no longer throws on a missing date ---- */
+  console.log('\n--- 2. Formatting a missing date');
+  const f = await p.evaluate(() => {
+    const A = window.Aura, out = {};
+    try { out.nullDate = JSON.stringify(A.fmtDay(null)); } catch (e) { out.nullDate = 'THREW: ' + e.message; }
+    try { out.badDate = JSON.stringify(A.fmtDay(new Date('nope'))); } catch (e) { out.badDate = 'THREW: ' + e.message; }
+    out.realDate = A.fmtDay(A.parseD('2026-03-04'), { month: 'short', day: 'numeric', year: 'numeric' });
+    return out;
+  });
+  info(JSON.stringify(f));
+  ok(f.nullDate === '""' && f.badDate === '""', 'returns empty rather than throwing');
+  ok(/2026/.test(f.realDate), 'and still formats a real date normally', f.realDate);
+
+  /* ---- 3. the migration now leaves an impossible key alone ---- */
+  console.log('\n--- 3. Migration no longer relocates an impossible key');
+  const mig = await p.evaluate(() => {
+    const A = window.Aura;
+    A.state.rituals.moon = { '2024-13-45': { intentions: 'impossible date', release: '' } };
+    A.repairMoonKeys();
+    const keys = Object.keys(A.state.rituals.moon);
+    return { keys: keys, text: keys.map(k => A.state.rituals.moon[k].intentions) };
+  });
+  info('keys: ' + JSON.stringify(mig.keys));
+  ok(mig.keys.length === 1 && mig.keys[0] === '2024-13-45',
+     'the key stays put instead of moving to 2025-02-28');
+  ok(mig.text[0] === 'impossible date', 'and the writing is untouched');
+
+  /* ---- 4. every page that formats a stored date survives bad data ---- */
+  console.log('\n--- 4. Pages that format stored dates');
+  const ROUTES = ['#/home', '#/planner', '#/manifest', '#/align', '#/notebook', '#/insights',
+                  '#/rituals/moon', '#/rituals/gratitude', '#/rituals/signs', '#/month/2026-12'];
+  const baseline = await p.evaluate(async rts => {
+    const out = {};
+    for (const rt of rts) {
+      location.hash = rt;
+      await new Promise(res => setTimeout(res, 450));
+      out[rt] = document.body.innerText.length;
+    }
+    return out;
+  }, ROUTES);
+
+  const pages = await p.evaluate(async ([rts, _]) => {
+    const A = window.Aura, BAD = '2024-13-45';
+    // plant an impossible date everywhere a page formats one without a guard
+    A.state.rituals.moon[BAD] = { intentions: 'moon entry', release: '' };
+    A.state.rituals.gratitude = A.state.rituals.gratitude || {};
+    A.state.rituals.gratitude[BAD] = ['a gratitude line'];
+    A.state.rituals.signs = (A.state.rituals.signs || []).concat([{ id: A.uid(), text: 'a sign', date: BAD }]);
+    const m = { id: A.uid(), title: 'Test', status: 'planted', created: BAD, target: BAD,
+                checkins: [{ date: BAD, score: 7, note: 'a check-in' }],
+                events: [{ id: A.uid(), kind: 'win', text: 'an event', date: BAD }] };
+    A.state.manifests = (A.state.manifests || []).concat([m]);
+    A.state.scripts = (A.state.scripts || []).concat([{ id: A.uid(), title: 'A script', body: '', updated: BAD }]);
+    A.state.visualise = A.state.visualise || {};
+    A.state.visualise.sessions = (A.state.visualise.sessions || []).concat([{ date: BAD, mins: 10, note: 'a session' }]);
+    A.save();
+
+    const out = [];
+    for (const rt of rts) {
+      location.hash = rt;
+      await new Promise(res => setTimeout(res, 450));
+      const t = document.body.innerText;
+      out.push({ route: rt, len: t.length, invalid: /Invalid Date/.test(t), nan: /NaN|undefined/.test(t) });
+    }
+    return out;
+  }, [ROUTES, 0]);
+  pages.forEach(x => info(x.route.padEnd(22) + String(baseline[x.route]).padStart(6) + ' ->' +
+    String(x.len).padStart(6) + ' chars  InvalidDate:' + x.invalid + '  NaN/undefined:' + x.nan));
+  const blank = pages.filter(x => x.len < baseline[x.route] * 0.9);
+  const nasty = pages.filter(x => x.invalid || x.nan);
+  ok(blank.length === 0, 'no page loses content because of the bad data',
+     blank.map(x => x.route + ' ' + baseline[x.route] + '->' + x.len).join(', ') || 'all at or above baseline');
+  ok(nasty.length === 0, 'and none shows "Invalid Date", NaN or undefined',
+     nasty.map(x => x.route).join(', ') || 'all clean');
+
+  // the planted writing must still be reachable, not silently swallowed
+  const visible = await p.evaluate(async () => {
+    location.hash = '#/rituals/moon';
+    await new Promise(r => setTimeout(r, 700));
+    return document.body.innerText.indexOf('moon entry') !== -1;
+  });
+  ok(visible, 'the journal entry under the impossible key is still shown to the customer');
+
+  ok(errs.length === 0, 'no JavaScript errors', errs.slice(0, 4).join(' | ') || 'none');
+  console.log(`\n${ENG}: ${pass} passed, ${fail} failed`);
+  await br.close();
+  process.exit(fail ? 1 : 0);
+})();

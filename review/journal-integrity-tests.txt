@@ -1,0 +1,80 @@
+ENGINE: chromium 153.0.8010.12
+
+=== ISSUE 1: substring de-duplication ===
+
+PASS  the old substring test have.indexOf(add) is gone from the shipped code
+    the live de-duplication line is: parts.indexOf(t) === -1) parts.push(t)
+    parts is an Array, so .indexOf is exact whole-entry matching, not a text search
+    legacy keys 2024-01-01, 2024-01-02, 2024-01-03 all belong to lunation 2024-01-11
+PASS  A then B: both distinct entries survive
+      ["I intend to improve my financial situation.","Improve my financial situation."]
+PASS  B then A: both distinct entries survive
+      ["Improve my financial situation.","I intend to improve my financial situation."]
+PASS  word-for-word identical entries collapse to a single copy
+      ["I intend to improve my financial situation."]
+PASS  entries differing only by surrounding whitespace also collapse to one
+PASS  entries differing by one character are both kept
+PASS  three legacy records collapse onto one lunation
+      ["2024-01-11"]
+PASS  all three distinct intentions survive
+      ["I intend to improve my financial situation.","Improve my financial situation.","Save consistently."]
+PASS  and the release text, identical on two of them, appears once
+      ["let go of fear"]
+
+=== ISSUE 2: malformed journal keys ===
+
+    keys after migration: ["not-a-date","2024-13-45","","2024-01-11"]
+PASS  (a) every malformed entry keeps its text through migration
+PASS  (b) the valid entry still migrates correctly alongside them
+      moved to 2024-01-11
+PASS  (c) malformed keys are left exactly as they are, not relabelled as dates
+    {"visible":["shape-invalid","impossible date","empty key","valid entry"],"invalidDate":false,"len":966}
+PASS  (d) all four entries are visible to the customer in the journal
+PASS      the page renders cleanly, no "Invalid Date"
+    {"todayKey":"2026-11-09","todayKeyIsMalformed":false,"malformedUnchanged":true,"wroteOk":true}
+PASS  (e) normal writing goes to a valid lunation key and cannot overwrite a malformed one
+    keys in the file : ["not-a-date","2024-13-45","","2024-01-11","2026-11-09"]
+    keys after import: ["not-a-date","2024-13-45","","2024-01-11","2026-11-09"]
+PASS  (f) a backup round-trip keeps every journal entry
+      nothing lost
+PASS  (g) extra fields on an entry survive a backup round-trip too
+      kept after import: ["intentions","release","mood","notes"]
+PASS  no JavaScript errors
+      none
+
+chromium: 18 passed, 0 failed
+
+############ IMPORT SAFETY ############
+
+ENGINE: chromium 153.0.8010.12
+
+    keys kept: ["<img src=x onerror=\"window.__p…","2026-01-01"]
+PASS  no prototype pollution from __proto__ or constructor keys
+PASS  keys longer than 64 characters are dropped
+PASS  entry text is capped at 6000 characters
+PASS  nested objects are not carried through
+PASS  a field holding code text stays an inert string
+PASS  arrays are capped at 50 items
+      true
+PASS  field names longer than 40 characters are dropped
+PASS  field count per entry is bounded
+      fields: 4
+    {"jsonGaveOwnProtoKey":true,"keys":["2026-01-01"],"objectPrototypeClean":true,"journalPrototypeClean":true,"shadowed":false,"entryKeys":["intentions","release"],"entryPrototypeClean":true}
+PASS  JSON.parse really does hand us a __proto__ key (the case is live)
+PASS  Object.prototype is untouched by a hostile backup
+PASS  the journal object keeps its own prototype
+PASS  and no lookup can be shadowed through it
+PASS  __proto__ is never used as an entry key
+      ["2026-01-01"]
+PASS  nor as a field name inside an entry
+      ["intentions","release"]
+PASS  and an entry keeps its own prototype
+    {"pwned":false,"injectedImg":false,"injectedScript":false,"textVisible":true,"len":855}
+PASS  no injected code ran
+PASS  the hostile key and text produced no live elements
+PASS  no dialog was triggered
+PASS  and the page still renders
+PASS  no JavaScript errors
+      none
+
+chromium: 20 passed, 0 failed

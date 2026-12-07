@@ -1,0 +1,241 @@
+commit 6cc9cd790dea12a55043874be1625341aba112e0
+author Claude
+date   2026-11-23T01:00:09+00:00
+
+Aura: protect journal text during migration, and offer every time zone
+
+Three defects found in review of a3581647, plus the time zone gap.
+
+Merging no longer discards writing
+  The merge skipped an entry if the text it was merging into already
+  contained it, so of two entries where one quoted the other, the shorter
+  was deleted - and only when the longer happened to be merged first.
+  "I want peace" vanished behind "I want peace and quiet in my home".
+  Entries now collapse only when word-for-word identical.
+
+Every field is carried, not just two
+  The merge rebuilt entries from intentions and release alone, so any
+  other field on a saved entry was dropped. It now carries every field it
+  finds, merges the text ones and leaves other types as they are.
+
+A key that is not a date no longer blanks the page
+  Such a key cannot be placed on the moon timeline, so the migration
+  leaves it alone rather than filing the writing under a date it does not
+  belong to. But the journal list formatted every key as a date, and an
+  unparseable one threw, taking the whole Rituals & Moon page down with
+  it. It now falls back to showing the raw key beside the writing.
+
+Time zones come from the browser
+  121 hand-picked zones still left 198 of the browser's 418 with an
+  offset history none of them reproduced - among them Indonesia's eastern
+  zones, Indiana, most of Mexico and Brazil, Central America, the
+  Caribbean and Central Asia. The picker now offers every zone the
+  browser knows, common ones grouped first, falling back to the curated
+  list on browsers without Intl.supportedValuesOf. A saved zone the
+  browser does not list is kept as an option rather than silently
+  changing; Safari lists only canonical names but resolves the older
+  aliases, and both engines produce identical charts from them.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2
+
+
+ aura-planner/js/astro.js    | 28 +++++++++++++++--
+ aura-planner/js/core.js     | 75 ++++++++++++++++++++++++++++++---------------
+ aura-planner/js/practice.js |  6 +++-
+ 3 files changed, 81 insertions(+), 28 deletions(-)
+commit 6cc9cd790dea12a55043874be1625341aba112e0
+Author: Claude <noreply@anthropic.com>
+Date:   Mon Nov 23 01:00:09 2026 +0000
+
+    Aura: protect journal text during migration, and offer every time zone
+    
+    Three defects found in review of a3581647, plus the time zone gap.
+    
+    Merging no longer discards writing
+      The merge skipped an entry if the text it was merging into already
+      contained it, so of two entries where one quoted the other, the shorter
+      was deleted - and only when the longer happened to be merged first.
+      "I want peace" vanished behind "I want peace and quiet in my home".
+      Entries now collapse only when word-for-word identical.
+    
+    Every field is carried, not just two
+      The merge rebuilt entries from intentions and release alone, so any
+      other field on a saved entry was dropped. It now carries every field it
+      finds, merges the text ones and leaves other types as they are.
+    
+    A key that is not a date no longer blanks the page
+      Such a key cannot be placed on the moon timeline, so the migration
+      leaves it alone rather than filing the writing under a date it does not
+      belong to. But the journal list formatted every key as a date, and an
+      unparseable one threw, taking the whole Rituals & Moon page down with
+      it. It now falls back to showing the raw key beside the writing.
+    
+    Time zones come from the browser
+      121 hand-picked zones still left 198 of the browser's 418 with an
+      offset history none of them reproduced - among them Indonesia's eastern
+      zones, Indiana, most of Mexico and Brazil, Central America, the
+      Caribbean and Central Asia. The picker now offers every zone the
+      browser knows, common ones grouped first, falling back to the curated
+      list on browsers without Intl.supportedValuesOf. A saved zone the
+      browser does not list is kept as an option rather than silently
+      changing; Safari lists only canonical names but resolves the older
+      aliases, and both engines produce identical charts from them.
+    
+    Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2
+
+diff --git a/aura-planner/js/astro.js b/aura-planner/js/astro.js
+index 579f185..6ee1853 100644
+--- a/aura-planner/js/astro.js
++++ b/aura-planner/js/astro.js
+@@ -288,15 +288,37 @@
+     ["Melbourne", "Australia", -37.8136, 144.9631, "Australia/Melbourne"], ["Brisbane", "Australia", -27.4698, 153.0251, "Australia/Brisbane"],
+     ["Perth", "Australia", -31.9505, 115.8605, "Australia/Perth"], ["Auckland", "New Zealand", -36.8485, 174.7633, "Pacific/Auckland"]
+   ];
+-  /* IANA zones offered for a hand-entered birth place. Wide enough that a customer can
+-     pick their own zone rather than a neighbour with a different DST history. */
++  /* Common zones, shown first. The full list comes from the browser's own time zone
++     database, so no customer has to settle for a neighbour whose daylight-saving
++     history differs from their birth place's. */
+   var ZONES = ["UTC", "America/St_Johns", "America/Halifax", "America/New_York", "America/Toronto", "America/Detroit", "America/Chicago", "America/Winnipeg", "America/Mexico_City", "America/Denver", "America/Edmonton", "America/Phoenix", "America/Los_Angeles", "America/Vancouver", "America/Anchorage", "Pacific/Honolulu", "America/Guatemala", "America/Panama", "America/Havana", "America/Jamaica", "America/Puerto_Rico", "America/Bogota", "America/Lima", "America/Caracas", "America/La_Paz", "America/Santiago", "America/Argentina/Buenos_Aires", "America/Montevideo", "America/Sao_Paulo", "Atlantic/Reykjavik", "Europe/Dublin", "Europe/Lisbon", "Europe/London", "Europe/Amsterdam", "Europe/Brussels", "Europe/Paris", "Europe/Madrid", "Europe/Berlin", "Europe/Zurich", "Europe/Rome", "Europe/Vienna", "Europe/Prague", "Europe/Copenhagen", "Europe/Oslo", "Europe/Stockholm", "Europe/Helsinki", "Europe/Warsaw", "Europe/Budapest", "Europe/Belgrade", "Europe/Athens", "Europe/Bucharest", "Europe/Sofia", "Europe/Kyiv", "Europe/Riga", "Europe/Vilnius", "Europe/Tallinn", "Europe/Istanbul", "Europe/Moscow", "Africa/Casablanca", "Africa/Algiers", "Africa/Tunis", "Africa/Lagos", "Africa/Accra", "Africa/Abidjan", "Africa/Cairo", "Africa/Khartoum", "Africa/Addis_Ababa", "Africa/Nairobi", "Africa/Kampala", "Africa/Dar_es_Salaam", "Africa/Kinshasa", "Africa/Luanda", "Africa/Harare", "Africa/Johannesburg", "Asia/Jerusalem", "Asia/Beirut", "Asia/Amman", "Asia/Damascus", "Asia/Baghdad", "Asia/Riyadh", "Asia/Kuwait", "Asia/Qatar", "Asia/Dubai", "Asia/Tehran", "Asia/Baku", "Asia/Tbilisi", "Asia/Yerevan", "Asia/Karachi", "Asia/Tashkent", "Asia/Kabul", "Asia/Kolkata", "Asia/Colombo", "Asia/Kathmandu", "Asia/Dhaka", "Asia/Yangon", "Asia/Bangkok", "Asia/Ho_Chi_Minh", "Asia/Jakarta", "Asia/Kuala_Lumpur", "Asia/Singapore", "Asia/Manila", "Asia/Hong_Kong", "Asia/Taipei", "Asia/Shanghai", "Asia/Seoul", "Asia/Tokyo", "Asia/Almaty", "Asia/Novosibirsk", "Asia/Vladivostok", "Australia/Perth", "Australia/Darwin", "Australia/Adelaide", "Australia/Brisbane", "Australia/Sydney", "Australia/Melbourne", "Australia/Hobart", "Pacific/Auckland", "Pacific/Fiji", "Pacific/Guam", "Pacific/Port_Moresby", "Pacific/Tongatapu"];
+ 
++  /* Every zone this browser's time zone database knows, with the common ones first.
++     Older browsers without Intl.supportedValuesOf fall back to the common list alone. */
++  function allZones() {
++    var all = [];
++    try {
++      if (typeof Intl.supportedValuesOf === "function") all = Intl.supportedValuesOf("timeZone") || [];
++    } catch (e) { all = []; }
++    return all.length ? all : ZONES;
++  }
++  function zoneOptions(selected) {
++    function opt(z) {
++      return '<option value="' + esc(z) + '"' + (selected === z ? " selected" : "") + ">" + esc(z) + "</option>";
++    }
++    var all = allZones(), rest = all.filter(function (z) { return ZONES.indexOf(z) === -1; });
++    /* a saved zone this browser does not list must still appear, or it would silently change */
++    if (selected && all.indexOf(selected) === -1 && ZONES.indexOf(selected) === -1) rest.unshift(selected);
++    var html = '<optgroup label="Common">' + ZONES.map(opt).join("") + "</optgroup>";
++    if (rest.length) html += '<optgroup label="All time zones">' + rest.sort().map(opt).join("") + "</optgroup>";
++    return html;
++  }
++
+   function birthForm(b) {
+     var pl = b && b.place, pick = "other";
+     CITIES.forEach(function (c, i) { if (pl && c[0] + ", " + c[1] === pl.name && c[2] === pl.lat) pick = String(i); });
+     var opts = CITIES.map(function (c, i) { return '<option value="' + i + '"' + (pick === String(i) ? " selected" : "") + ">" + esc(c[0] + ", " + c[1]) + "</option>"; }).join("");
+-    var zones = ZONES.map(function (z) { return '<option value="' + z + '"' + (pl && pl.tz === z && pick === "other" ? " selected" : "") + ">" + esc(z) + "</option>"; }).join("");
++    var zones = zoneOptions(pl && pick === "other" ? pl.tz : "");
+     var manual = pick === "other";
+     return '<div class="grid">' +
+       '<div class="c4"><label class="lbl" for="birth-date">Date of birth</label><input class="field" type="date" id="birth-date" value="' + esc(b ? b.date : "") + '"></div>' +
+diff --git a/aura-planner/js/core.js b/aura-planner/js/core.js
+index da3dd98..e29a72e 100644
+--- a/aura-planner/js/core.js
++++ b/aura-planner/js/core.js
+@@ -110,36 +110,63 @@
+      end up split across two entries. Re-file every entry under the real new-moon date and
+      merge anything that was split. Runs on load and after a backup is restored; once the
+      keys are right it finds nothing to do. Text is never dropped. */
++  /* The date a saved key was meant to name: the real new moon nearest it. A key that is
++     not a date at all cannot be placed on the moon timeline, so it is left exactly as it
++     is - the text is never moved under a date it does not belong to. */
++  function correctedMoonKey(k) {
++    var d = A.parseD(k);
++    if (!d || isNaN(d)) return k;
++    var prev = A.prevNewMoon(A.addDays(d, 2));
++    if (!prev) return k;
++    var nxt = window.Astronomy.SearchMoonPhase(0, new Date(prev.getTime() + 3600000), 32);
++    var noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
++    var best = prev, bd = Math.abs(noon - prev);
++    if (nxt && Math.abs(noon - nxt.date) < bd) best = nxt.date;
++    return A.ymd(best);
++  }
++
+   A.repairMoonKeys = function () {
+     var moon = A.state && A.state.rituals && A.state.rituals.moon;
+     if (!moon || !window.Astronomy) return 0;
+-    var keys = Object.keys(moon), moved = 0, out = {};
+-    keys.forEach(function (k) {
+-      var entry = moon[k] || {}, d = A.parseD(k), target = k;
+-      if (d && !isNaN(d)) {
+-        /* k is meant to BE a new moon, so take whichever real one is nearest it. */
+-        var prev = A.prevNewMoon(A.addDays(d, 2));
+-        if (prev) {
+-          var nxt = window.Astronomy.SearchMoonPhase(0, new Date(prev.getTime() + 3600000), 32);
+-          var noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
+-          var cand = [prev].concat(nxt ? [nxt.date] : []);
+-          var best = cand[0], bd = Math.abs(noon - cand[0]);
+-          cand.forEach(function (c) { var gap = Math.abs(noon - c); if (gap < bd) { bd = gap; best = c; } });
+-          target = A.ymd(best);
+-        }
+-      }
++    var moved = 0, groups = {}, order = [];
++    Object.keys(moon).forEach(function (k) {
++      var entry = moon[k];
++      if (!entry || typeof entry !== "object") return;
++      var target = correctedMoonKey(k);
+       if (target !== k) moved++;
+-      if (!out[target]) { out[target] = { intentions: "", release: "" }; }
+-      ["intentions", "release"].forEach(function (f) {
+-        var add = typeof entry[f] === "string" ? entry[f].trim() : "";
+-        if (!add) return;
+-        var have = out[target][f];
+-        if (!have) out[target][f] = add;
+-        else if (have.indexOf(add) === -1) out[target][f] = have + "\n\n" + add;
++      if (!groups[target]) { groups[target] = []; order.push(target); }
++      groups[target].push(entry);
++    });
++    var out = {};
++    order.forEach(function (target) {
++      var entries = groups[target], merged = {}, fields = [];
++      /* carry every field these entries hold, not only the two the page writes today,
++         so a field added later is never quietly dropped by this migration */
++      entries.forEach(function (e) {
++        Object.keys(e).forEach(function (f) { if (fields.indexOf(f) === -1) fields.push(f); });
++      });
++      fields.forEach(function (f) {
++        var parts = [], other;
++        entries.forEach(function (e) {
++          var v = e[f];
++          if (typeof v === "string") {
++            /* collapse only entries that are word-for-word identical. One piece of writing
++               containing another is still two pieces of writing, and both are kept. */
++            var t = v.trim();
++            if (t && parts.indexOf(t) === -1) parts.push(t);
++          } else if (v !== undefined && other === undefined) other = v;
++        });
++        if (parts.length) merged[f] = parts.join("\n\n");
++        else if (other !== undefined) merged[f] = other;
++        else merged[f] = "";
++      });
++      var hasContent = fields.some(function (f) {
++        var v = merged[f];
++        return typeof v === "string" ? v !== "" : v !== undefined && v !== null;
+       });
++      /* never invent a blank lunation out of an entry that was already empty */
++      if (hasContent) out[target] = merged;
+     });
+-    /* drop entries that were empty to begin with, so we do not invent blank lunations */
+-    Object.keys(out).forEach(function (k) { if (!out[k].intentions && !out[k].release) delete out[k]; });
+     A.state.rituals.moon = out;
+     return moved;
+   };
+diff --git a/aura-planner/js/practice.js b/aura-planner/js/practice.js
+index 7b01339..79d3177 100644
+--- a/aura-planner/js/practice.js
++++ b/aura-planner/js/practice.js
+@@ -323,7 +323,11 @@
+         '<label class="lbl">Full moon: what I’m releasing and celebrating</label>' + A.textarea("rituals.moon." + key + ".release", 'rows="4" placeholder="What I’m ready to let go of, and what has grown…"', "lined"), { icon: "pen", tone: "sky" }) +
+         (past.length ? A.card("Earlier moons", past.map(function (k) {
+           var m = A.state.rituals.moon[k];
+-          return '<div class="inner" style="margin-bottom:8px"><span class="badge grey">' + esc(A.fmtDay(A.parseD(k), { month: "short", day: "numeric", year: "numeric" })) + "</span>" + (m.intentions ? '<p class="small" style="margin:6px 0 0"><b>Calling in:</b> ' + esc(m.intentions) + "</p>" : "") + (m.release ? '<p class="small" style="margin:4px 0 0"><b>Releasing:</b> ' + esc(m.release) + "</p>" : "") + "</div>";
++          var kd = A.parseD(k);
++          /* a key that is not a date still shows its writing, labelled with the raw key,
++             rather than taking the whole page down with it */
++          var label = kd ? A.fmtDay(kd, { month: "short", day: "numeric", year: "numeric" }) : k;
++          return '<div class="inner" style="margin-bottom:8px"><span class="badge grey">' + esc(label) + "</span>" + (m.intentions ? '<p class="small" style="margin:6px 0 0"><b>Calling in:</b> ' + esc(m.intentions) + "</p>" : "") + (m.release ? '<p class="small" style="margin:4px 0 0"><b>Releasing:</b> ' + esc(m.release) + "</p>" : "") + "</div>";
+         }).join(""), { icon: "book", tone: "butter" }) : "") +
+       "</div></div>";
+   }

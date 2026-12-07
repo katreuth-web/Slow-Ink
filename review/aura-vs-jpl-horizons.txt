@@ -1,0 +1,18 @@
+AURA vs JPL HORIZONS — apparent geocentric ecliptic longitude of date
+Horizons CENTER=500@399 (geocentric), QUANTITIES=31, CAL_TYPE=GREGORIAN, ANG_FORMAT=DEG
+
+file                 body      n    mean″     max″   worst date
+sun.txt              Sun       50    2.733   14.335   2190-01-29
+moon.txt             Moon      50   34.527  206.073   2190-01-29
+jupiter.txt          Jupiter   50    2.598    6.367   1730-01-03
+jupiter_bary.txt     Jupiter   50    2.596    6.343   1730-01-03
+saturn_bary.txt      Saturn    50    2.947    9.451   1710-01-02
+pluto_bary.txt       Pluto     50   13.754   50.669   1740-01-04
+
+Jupiter, centre (599) vs barycentre (5):
+  centre     mean 2.598″  max 6.367″
+  barycentre mean 2.596″  max 6.343″
+  -> Aura matches the system BARYCENTRE convention
+
+worst disagreement anywhere: 206.07″ (0.057243°) — Moon on 2190-01-29
+a zodiac sign is 108000″ wide

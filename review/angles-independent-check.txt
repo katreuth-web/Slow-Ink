@@ -1,0 +1,37 @@
+Ascendant and Midheaven: Aura vs an independent PyMeeus-based computation
+place         ASC Aura  ASC check    diff″      MC Aura  MC check    diff″  fallback
+London        255.6659   255.6620    14.17     197.4957  197.4920    13.35  False
+London        101.7898   101.7923     8.88     339.1035  339.1023     4.35  False
+London         75.2137    75.2135     0.82     309.9050  309.9014    12.99  False
+London        329.3280   329.3250    10.99     257.6260  257.6230    10.85  False
+London        137.4656   137.4683     9.83      31.5130   31.5172    15.26  False
+London        288.2659   288.2632     9.60     233.0399  233.0422     8.17  False
+Sydney        299.2838   299.2812     9.37     198.4900  198.4863    13.38  False
+Sydney         72.2049    72.2029     7.17     356.3636  356.3626     3.48  False
+Sydney         36.2482    36.2452    10.81     310.8218  310.8182    13.05  False
+Sydney          2.1268     2.1242     9.27     272.3115  272.3088    10.01  False
+Sydney        118.7353   118.7402    17.80      47.7886   47.7927    14.49  False
+Sydney        315.3375   315.3396     7.29     218.9159  218.9182     8.40  False
+Quito         282.0244   282.0211    12.09     194.1190  194.1153    13.45  False
+Quito          83.1352    83.1346     2.22     351.9448  351.9438     3.62  False
+Quito          41.5999    41.5970    10.62     306.8206  306.8170    12.84  False
+Quito         358.3218   358.3185    11.94     268.5853  268.5825    10.22  False
+Quito         128.7776   128.7817    14.90      43.7218   43.7259    14.74  False
+Quito         315.0992   315.1005     4.82     229.9542  229.9565     8.31  False
+Reykjavik     227.4943   227.4914    10.32     173.8065  173.8026    14.08  False
+Reykjavik     114.9411   114.9452    14.65     331.9220  331.9207     4.60  False
+Reykjavik      83.7812    83.7883    25.61     288.9656  288.9623    11.87  False
+Reykjavik     276.6071   276.6158    31.35     251.3264  251.3233    11.25  False
+Reykjavik     141.7973   141.7993     7.42      24.3875   24.3918    15.56  False
+Reykjavik     246.6414   246.6377    13.05     210.9599  210.9622     8.45  False
+Anchorage     244.3572   244.3536    12.97     198.1808  198.1771    13.25  False
+Anchorage     123.7247   123.7270     8.39     356.0497  356.0487     3.33  False
+Anchorage      79.5627    79.5659    11.49     295.9533  295.9499    12.25  False
+Anchorage     280.5617   280.5660    15.41     244.1368  244.1335    11.68  False
+Anchorage     134.8426   134.8449     7.96      16.2326   16.2370    15.90  False
+Anchorage     257.3121   257.3082    14.13     218.6213  218.6236     8.55  False
+
+charts compared        : 30
+worst Ascendant gap    : 31.35 arcsec  (0.008708 deg)
+worst Midheaven gap    : 15.90 arcsec  (0.004416 deg)
+A zodiac sign is 108000 arcsec wide.
