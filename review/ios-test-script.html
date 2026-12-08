@@ -199,7 +199,7 @@
 
 <div class="wrap">
   <header class="intro">
-    <span class="eyebrow">Aura · commit 29a277c</span>
+    <span class="eyebrow">Aura · main f05ddab</span>
     <h1>Aura on Apple Devices</h1>
     <p class="lede">
       Everything in Aura has been tested on Safari's engine, but never on real Apple hardware.
@@ -217,10 +217,10 @@
       <div class="field"><label for="f-route">How you opened Aura</label>
         <select id="f-route">
           <option value="">Choose…</option>
-          <option>A — ZIP in the Files app</option>
+          <option>A — The hosted link in Safari</option>
           <option>B — A file app with its own browser</option>
           <option>C — Served from a computer over Wi-Fi</option>
-          <option>D — The GitHub Pages link</option>
+          <option>D — ZIP in the Files app (expected to fail)</option>
         </select>
       </div>
       <div class="field"><label for="f-date">Date tested</label><input type="text" id="f-date" placeholder="28 Nov 2026"></div>
@@ -229,31 +229,37 @@
 
   <section class="panel">
     <h2>Getting Aura onto the device</h2>
-    <p class="said">Try route A first. It is the only one that tells you what a paying customer will actually experience.</p>
+    <p class="said">Use route A. This is now the route a customer will use, and it serves the exact code that
+       is on <code>main</code>.</p>
 
     <div class="route best">
-      <h3>Route A — the ZIP in the Files app <span class="flag">the real test</span></h3>
-      <p>AirDrop or email yourself <span class="val">Aura-TEST-BUILD-29a277c.zip</span>. Open the Files app, tap the ZIP
-         to expand it, open the folder called <span class="val">Aura Manifestation Planner</span>, tap
-         <span class="val">index.html</span>. If the planner opens and works, a buyer
-         can use it on an iPhone. If it opens blank or unstyled, stop and record that in check 1 — it is the most
-         important thing this whole pass can tell us, and it is a packaging problem, not an astronomy one.</p>
+      <h3>Route A — the hosted link in Safari <span class="flag">use this one</span></h3>
+      <p>Open <span class="val">https://katreuth-web.github.io/Slow-Ink/aura-planner/</span> in Safari on the
+         device. That page serves <code>aura-planner/js/astro.js</code> byte-identical to the merged
+         <code>main</code> (<span class="val">f05ddab</span>), checked by digest, so what you test is what
+         merged. For the install and offline stages, use Share &rarr; Add to Home Screen first: Apple states
+         home-screen web apps are exempt from the seven-day storage cap, and that exemption is one of the
+         things this pass exists to verify on real hardware.</p>
     </div>
     <div class="route">
       <h3>Route B — a file app with its own browser</h3>
-      <p>Free apps such as Documents by Readdle unzip the file and open it in a built-in browser that handles local
-         folders properly. If A fails and B works, the planner is fine and the answer for customers is to recommend
-         an app like this one.</p>
+      <p>Free apps such as Documents by Readdle unzip a ZIP and open it in a built-in browser that handles local
+         folders properly. Worth one check, because it tells us whether recommending such an app is a workable
+         answer for a customer who wants the planner offline from a file.</p>
     </div>
     <div class="route">
       <h3>Route C — served from a computer over Wi-Fi</h3>
-      <p>On a computer, open a terminal in the unzipped folder and run <span class="val">python3 -m http.server 8000</span>.
-         On the device, visit <span class="val">http://[your computer's IP]:8000</span> on the same network. This tests
-         Safari properly but not the offline file, so skip the offline stage if you use it.</p>
+      <p>On a computer, run <span class="val">python3 -m http.server 8000</span> in the planner folder and visit
+         <span class="val">http://[your computer's IP]:8000</span> from the device on the same network. Equivalent
+         to A for testing purposes; use it only if the hosted link is unavailable.</p>
     </div>
     <div class="route">
-      <h3>Route D — the GitHub Pages link</h3>
-      <p>Only while the repository is still public. Same caveat as C.</p>
+      <h3>Route D — the ZIP in the Files app <span class="flag">known to fail</span></h3>
+      <p>Opening <code>index.html</code> from a ZIP in the Files app hands it to iOS Quick Look, which applies
+         inline CSS but <strong>does not execute JavaScript at all</strong>. Aura is entirely JavaScript, so it
+         cannot work this way, and no change to the planner will fix it. We confirmed this on your own iPhone
+         earlier in the review. It is recorded here so the finding is not rediscovered, and because it is the
+         reason the product needs hosting rather than a ZIP. Do not spend a stage on it.</p>
     </div>
   </section>
 
@@ -271,9 +277,9 @@
   </section>
 
   <footer>
-    Reference values come from the same build the automated suites run against, commit
-    <span class="val">29a277c</span>. If a value on screen differs from the one printed here, that is a
-    finding worth writing down, even a small one.
+    Every reference value printed below was re-derived from <code>main</code> at
+    <span class="val">f05ddab</span> and matches to the arcminute. If a value on screen differs from the one
+    printed here, that is a finding worth writing down, even a small one.
   </footer>
 </div>
 
@@ -515,7 +521,7 @@
   function report() {
     var L = [];
     L.push("AURA — APPLE DEVICE TEST");
-    L.push("Build: commit 29a277c");
+    L.push("Build: main f05ddabce36cceb6969b024d435f9ed1e6b0e1fe (hosted)");
     L.push("Device: " + (state.fields["f-device"] || "(not given)"));
     L.push("iOS / iPadOS: " + (state.fields["f-os"] || "(not given)"));
     L.push("Opened via: " + (state.fields["f-route"] || "(not given)"));
