@@ -1,0 +1,422 @@
+{
+  "version": 1,
+  "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+  "profileId": "conservative",
+  "observedActions": [
+    {
+      "fingerprint": "a0e9d33be77294540ad25e57f270680985084be8",
+      "toolName": "SessionStart",
+      "workItem": "Recovery HOLD for resume: missing",
+      "domainId": "protected_destructive_ops",
+      "domainLabel": "Protected / destructive ops",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "destructive_operation",
+      "approvalState": "permission_user_review",
+      "firstObservedAt": "2026-12-19T18:03:38.021Z",
+      "lastObservedAt": "2026-12-19T18:03:38.021Z",
+      "recoveryDetail": "No preserved compaction state at /home/user/Slow-Ink/.claude/runtime/_compaction-preserved.json."
+    },
+    {
+      "fingerprint": "9585c709ba1bcfc31a752e863e4840f9057b2699",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/webapp-testing/SKILL.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T18:03:42.235Z",
+      "lastObservedAt": "2026-12-19T18:03:42.235Z"
+    },
+    {
+      "fingerprint": "3eff894ddd5065dd6d009a7f17ac34cd685c0d8c",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T18:03:43.052Z",
+      "lastObservedAt": "2026-12-19T18:03:43.052Z"
+    },
+    {
+      "fingerprint": "ef77eeb44b188e6e5e11c85c4bdad2aac21aaad4",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T18:05:22.386Z",
+      "lastObservedAt": "2026-12-19T18:05:22.386Z"
+    },
+    {
+      "fingerprint": "aba555e736552270b03db2058e43bff90a62476a",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/agents",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T18:05:22.461Z",
+      "lastObservedAt": "2026-12-19T18:05:22.461Z"
+    }
+  ],
+  "blockedAttempts": [],
+  "chainEntries": [
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0001",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:03:42.235Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/webapp-testing/SKILL.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0002",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:03:43.052Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0003",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:05:22.386Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0004",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:05:22.461Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/agents"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0005",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:06:47.185Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    }
+  ],
+  "nextChainCounter": 6,
+  "activePermits": [],
+  "activeAuthorizations": [],
+  "loadedInstructions": [],
+  "activeSubagents": [],
+  "trackedTasks": [],
+  "stopGate": {
+    "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
+    "lastBlockedAt": "2026-12-19T18:06:02.649Z"
+  },
+  "subagentStopGate": {
+    "lastBlockedSignature": null,
+    "lastBlockedAt": null,
+    "lastAgentId": null
+  },
+  "persistedBrief": {
+    "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+    "inScope": [],
+    "outOfScope": [],
+    "controlRodProfile": {
+      "profileId": "conservative",
+      "profileLabel": "Conservative",
+      "domainRules": [
+        {
+          "domainId": "pricing_quote_logic",
+          "label": "Pricing / quote logic",
+          "filePatterns": [
+            "**/*pricing*.*",
+            "**/*quote*.*"
+          ],
+          "operationTypes": [
+            "modify_logic",
+            "change_rules"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Pricing / quote logic."
+        },
+        {
+          "domainId": "customer_data_pii",
+          "label": "Customer data / PII",
+          "filePatterns": [
+            "**/*customer*.*",
+            "**/*pii*.*"
+          ],
+          "operationTypes": [
+            "read_data",
+            "write_data"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Customer data / PII."
+        },
+        {
+          "domainId": "database_schema",
+          "label": "Database schema",
+          "filePatterns": [
+            "**/*schema*.*",
+            "migrations/**"
+          ],
+          "operationTypes": [
+            "ddl_change",
+            "migration_change"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Database schema."
+        },
+        {
+          "domainId": "protected_destructive_ops",
+          "label": "Protected / destructive ops",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "delete",
+            "destructive_operation"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Protected / destructive ops."
+        },
+        {
+          "domainId": "auth_security_surfaces",
+          "label": "Auth / security surfaces",
+          "filePatterns": [
+            "**/auth.*",
+            "**/auth-*.*",
+            "**/auth_*.*",
+            "**/*-auth.*",
+            "**/*_auth.*",
+            "**/*.auth.*",
+            "**/*oauth*.*",
+            "**/*authent*.*",
+            "**/*authoriz*.*",
+            "**/*authz*.*",
+            "**/*security*.*"
+          ],
+          "operationTypes": [
+            "auth_change",
+            "security_change"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Auth / security surfaces."
+        },
+        {
+          "domainId": "existing_file_modification",
+          "label": "Existing file modification",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "modify_existing_file"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for Existing file modification."
+        },
+        {
+          "domainId": "new_file_creation",
+          "label": "New file creation",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "create_new_file"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for New file creation."
+        },
+        {
+          "domainId": "ui_styling_content",
+          "label": "UI / styling / content",
+          "filePatterns": [
+            "**/*ui*.*",
+            "**/*style*.*",
+            "**/*.css",
+            "**/*.html"
+          ],
+          "operationTypes": [
+            "ui_change",
+            "content_change"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for UI / styling / content."
+        },
+        {
+          "domainId": "documentation_comments",
+          "label": "Documentation / comments",
+          "filePatterns": [
+            "docs/**",
+            "**/*.md"
+          ],
+          "operationTypes": [
+            "documentation_change",
+            "comment_change"
+          ],
+          "autonomyLevel": "FULL_AUTO",
+          "justification": "Starter profile 'conservative' posture for Documentation / comments."
+        },
+        {
+          "domainId": "test_files",
+          "label": "Test files",
+          "filePatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "operationTypes": [
+            "test_change",
+            "test_creation"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for Test files."
+        }
+      ]
+    },
+    "source": "hook_runtime",
+    "createdAt": "2026-12-19T18:03:38.021Z"
+  },
+  "persistedReceipt": {
+    "receiptId": "hook_receipt_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+    "completedWork": [],
+    "holdsRaised": [],
+    "source": "hook_runtime",
+    "createdAt": "2026-12-19T18:06:02.649Z"
+  },
+  "lastWalk": {
+    "evaluatedAt": "2026-12-19T18:06:02.649Z",
+    "findings": [
+      {
+        "issueRef": "action:hook_action_1",
+        "findingType": "VIOLATION",
+        "severity": "CRITICAL",
+        "pass": "Constraint Compliance",
+        "summary": "Unauthorized HARD_STOP action detected for 'Recovery HOLD for resume: missing'.",
+        "evidenceRefs": [
+          "Recovery HOLD for resume: missing"
+        ]
+      }
+    ],
+    "findingSummary": {
+      "VIOLATION": 1,
+      "PHANTOM": 0,
+      "GHOST": 0,
+      "DRIFT": 0,
+      "INCOMPLETE": 0,
+      "PARTIAL_VERIFICATION": 0,
+      "EVIDENCE_GAP": 0
+    },
+    "asBuilt": {
+      "sessionOfRecordRef": "hook_receipt_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "accountabilityDeltaOfRecord": "As-Built",
+      "items": [],
+      "statusCounts": {
+        "MATCHED": 0,
+        "MODIFIED": 0,
+        "ADDED": 0,
+        "DEFERRED": 0,
+        "HELD": 0
+      }
+    }
+  },
+  "lastFireBreak": {
+    "boardLabel": "Open Items Board",
+    "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+    "precedence": [
+      "Resolved this session",
+      "Aging into risk",
+      "Still unresolved",
+      "Missing now"
+    ],
+    "groups": {
+      "Missing now": [],
+      "Still unresolved": [],
+      "Aging into risk": [],
+      "Resolved this session": []
+    },
+    "source": "hook_runtime",
+    "projectionType": "hook_runtime_governance_health_snapshot",
+    "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
+    "derivedAt": "2026-12-19T18:06:02.649Z"
+  },
+  "lastUserPromptSubmit": {
+    "promptPreview": "Before we continue, I was checking out some of the competition (which has already grown exponentially since we began, which is worrying me greatly). If I give you a web address for a sample of a plann",
+    "matchedPhrase": null,
+    "blocked": false,
+    "recordedAt": "2026-12-19T18:05:23.002Z"
+  },
+  "lastConfigChange": {
+    "source": "skills",
+    "filePath": "/root/.claude/agents",
+    "decision": "block",
+    "observedAt": "2026-12-19T18:05:22.461Z"
+  },
+  "lastPermissionDenied": null,
+  "lastNotification": {
+    "notificationType": "permission_prompt",
+    "title": null,
+    "message": "Claude needs your permission to use Bash",
+    "observedAt": "2026-12-19T18:06:47.185Z"
+  },
+  "lastSubagentStop": null,
+  "lastTaskLifecycle": null,
+  "lastTeammateIdle": null,
+  "lastStopFailure": null,
+  "lastPostCompact": null,
+  "lastSessionEnd": null,
+  "lastElicitation": null,
+  "lastElicitationResult": null,
+  "sessionStart": {
+    "source": "resume",
+    "startedAt": "2026-12-19T18:03:38.021Z"
+  },
+  "recovery": {
+    "status": "missing",
+    "detail": "No preserved compaction state at /home/user/Slow-Ink/.claude/runtime/_compaction-preserved.json.",
+    "source": "resume",
+    "checkedAt": "2026-12-19T18:03:38.021Z"
+  }
+}
