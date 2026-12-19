@@ -1,0 +1,9 @@
+body { font: 17px/1.5 -apple-system, system-ui, sans-serif; margin: 0; padding: 24px 18px; background: #fbf7ff; color: #2b2340; }
+h1 { font-size: 1.25rem; margin: 0 0 4px; }
+.sub { color: #6b6080; font-size: 0.85rem; margin-bottom: 20px; }
+.card { border-radius: 14px; padding: 16px 18px; margin: 0 0 12px; border: 1px solid #e3d8f2; background: #fff; }
+.verdict { font-weight: 700; font-size: 1.05rem; }
+.bad { background: #fff1f1; border-color: #f0c2c2; }
+.good { background: #eefcf2; border-color: #b9e6c8; }
+.styled-check { color: #7a4fd1; font-weight: 700; }
+code { font-size: 0.85em; background: #f3eefb; padding: 1px 5px; border-radius: 4px; }

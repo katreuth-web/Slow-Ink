@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe 2 — several files</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Probe 2 — several files</h1>
+  <p class="sub">This page loads its styling from <code>style.css</code> and its script from <code>app.js</code>, the way Aura is built.</p>
+  <div class="card">
+    <p>1. Styling: if this line is <span class="styled-check">purple and bold</span>, the separate CSS file loaded.</p>
+  </div>
+  <div class="card bad" id="js-card">
+    <p class="verdict" id="js-verdict">The separate JavaScript file did NOT run.</p>
+    <p id="js-detail">This text was written into the file by hand.</p>
+  </div>
+  <div class="card">
+    <p>2. <a href="page2.html">Tap here to open a second page.</a> If it opens, links between files work.</p>
+  </div>
+<script src="app.js"></script>
+</body>
+</html>
