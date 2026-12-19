@@ -1,22 +1,21 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-19 18:16:11_  ·  branch: `claude/digital-planner-tech-stack-ecj5hf`
+_Updated: 2026-12-19 18:21:36_  ·  branch: `claude/digital-planner-tech-stack-ecj5hf`
 
 ## Uncommitted changes
 ```
  M .anchor/session-state.md
- M .claude/runtime/13e99d9a-dcb4-5949-94a1-9c8982c0fad1.json
 ```
 
 Diff stat:
 ```
- .anchor/session-state.md                           | 22 +---------------------
- .../13e99d9a-dcb4-5949-94a1-9c8982c0fad1.json      |  8 ++++----
- 2 files changed, 5 insertions(+), 25 deletions(-)
+ .anchor/session-state.md | 23 +----------------------
+ 1 file changed, 1 insertion(+), 22 deletions(-)
 ```
 
 ## Recent commits
 ```
+4e66bcc Update the session governance and anchor state files
 3f5f0e9 Update the session governance and anchor state files
 0f52d0c Update the session governance and anchor state files
 9481219 Add iPhone probes to settle whether a ZIP-delivered HTML planner can run
@@ -24,7 +23,6 @@ Diff stat:
 5133fd0 Point the Apple device script at the hosted merged build
 d18ea57 Correct the planner commit count to nine, with full hashes
 68ac39b Update the merge record for b38b876 and the Horizons target question
-b38b876 Name the JPL Horizons targets in the birth chart accuracy comment
 ```
 
 ## Resume
