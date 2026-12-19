@@ -63,6 +63,18 @@
       "approvalState": "config_change_blocked",
       "firstObservedAt": "2026-12-19T18:05:22.461Z",
       "lastObservedAt": "2026-12-19T18:05:22.461Z"
+    },
+    {
+      "fingerprint": "9845d1c9f4d2a2e0357e15988bc30372d3ccdf6d",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/agents/planner.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T18:21:21.459Z",
+      "lastObservedAt": "2026-12-19T18:21:21.459Z"
     }
   ],
   "blockedAttempts": [
@@ -205,9 +217,55 @@
         "message": "Claude needs your permission to use Bash"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0009",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:16:28.885Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0010",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:20:51.072Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0011",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:21:21.459Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/agents/planner.md"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 9,
+  "nextChainCounter": 12,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -215,12 +273,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-19T18:14:38.736Z"
+    "lastBlockedAt": "2026-12-19T18:16:11.616Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "813389f3bb103e8ac9bbe7581130b0e104998210",
-    "lastBlockedAt": "2026-12-19T18:07:29.745Z",
-    "lastAgentId": "a63db22ec8f18f6a8"
+    "lastBlockedSignature": null,
+    "lastBlockedAt": null,
+    "lastAgentId": null
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -392,7 +450,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-19T18:14:38.736Z",
+    "evaluatedAt": "2026-12-19T18:16:11.616Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -456,37 +514,18 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-19T18:14:38.736Z"
+    "derivedAt": "2026-12-19T18:16:11.616Z"
   },
-  "lastUserPromptSubmit": {
-    "promptPreview": "Here is the sample planner link-\n\nhttps://wellkept-tools.github.io/Anxiety-Overwhelm-planner/",
-    "matchedPhrase": null,
-    "blocked": false,
-    "recordedAt": "2026-12-19T18:12:18.976Z"
-  },
+  "lastUserPromptSubmit": null,
   "lastConfigChange": {
     "source": "skills",
-    "filePath": "/root/.claude/agents",
+    "filePath": "/root/.claude/agents/planner.md",
     "decision": "block",
-    "observedAt": "2026-12-19T18:05:22.461Z"
+    "observedAt": "2026-12-19T18:21:21.459Z"
   },
   "lastPermissionDenied": null,
-  "lastNotification": {
-    "notificationType": "permission_prompt",
-    "title": null,
-    "message": "Claude needs your permission to use Bash",
-    "observedAt": "2026-12-19T18:14:56.861Z"
-  },
-  "lastSubagentStop": {
-    "agentId": "a63db22ec8f18f6a8",
-    "agentType": "unknown",
-    "decision": "block",
-    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); subagent state unsafe: no tracked SubagentStart for a63db22ec8f18f6a8",
-    "blockingFindingCount": 1,
-    "unclearedBlockedAttemptCount": 0,
-    "structuralReason": "no tracked SubagentStart for a63db22ec8f18f6a8",
-    "recordedAt": "2026-12-19T18:07:29.745Z"
-  },
+  "lastNotification": null,
+  "lastSubagentStop": null,
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
   "lastStopFailure": null,
@@ -496,12 +535,12 @@
   "lastElicitationResult": null,
   "sessionStart": {
     "source": "resume",
-    "startedAt": "2026-12-19T18:03:38.021Z"
+    "startedAt": "2026-12-19T18:21:18.509Z"
   },
   "recovery": {
-    "status": "missing",
-    "detail": "No preserved compaction state at /home/user/Slow-Ink/.claude/runtime/_compaction-preserved.json.",
+    "status": "ok",
+    "detail": "Existing session-local governance state present.",
     "source": "resume",
-    "checkedAt": "2026-12-19T18:03:38.021Z"
+    "checkedAt": "2026-12-19T18:21:18.509Z"
   }
 }
