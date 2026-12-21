@@ -123,6 +123,30 @@
       "approvalState": "config_change_blocked",
       "firstObservedAt": "2026-12-19T22:00:47.736Z",
       "lastObservedAt": "2026-12-19T22:00:47.736Z"
+    },
+    {
+      "fingerprint": "782b4b955642410c5a92fc2821883473f15abfe0",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-clean.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T02:04:26.577Z",
+      "lastObservedAt": "2026-12-21T02:04:26.577Z"
+    },
+    {
+      "fingerprint": "1e1b1a4fe6ba2a2a6cee7579f672cf96ba1bff57",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T02:04:28.446Z",
+      "lastObservedAt": "2026-12-21T02:04:28.446Z"
     }
   ],
   "blockedAttempts": [
@@ -450,9 +474,55 @@
         "activeSubagentCount": 0
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0021",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:04:26.577Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-clean.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0022",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:04:28.446Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0023",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:04:48.764Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 21,
+  "nextChainCounter": 24,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -704,9 +774,19 @@
     "derivedAt": "2026-12-19T22:06:38.690Z"
   },
   "lastUserPromptSubmit": null,
-  "lastConfigChange": null,
+  "lastConfigChange": {
+    "source": "skills",
+    "filePath": "/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md",
+    "decision": "block",
+    "observedAt": "2026-12-21T02:04:28.446Z"
+  },
   "lastPermissionDenied": null,
-  "lastNotification": null,
+  "lastNotification": {
+    "notificationType": "permission_prompt",
+    "title": null,
+    "message": "Claude needs your permission to use Bash",
+    "observedAt": "2026-12-21T02:04:48.764Z"
+  },
   "lastSubagentStop": null,
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
