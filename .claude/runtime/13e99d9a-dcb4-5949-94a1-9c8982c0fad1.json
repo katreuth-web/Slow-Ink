@@ -700,9 +700,27 @@
         "reason": "Protected / destructive ops is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Protected / destructive ops."
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0032",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:14:07.461Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a289e4503f56e5a71",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a289e4503f56e5a71"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 32,
+  "nextChainCounter": 33,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -713,9 +731,9 @@
     "lastBlockedAt": "2026-12-21T02:13:17.122Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "e4ed31a616238bf3081b65400e2ba4be877a3936",
-    "lastBlockedAt": "2026-12-21T02:11:54.575Z",
-    "lastAgentId": "afb4245775ed4f8d1"
+    "lastBlockedSignature": "4974c0bf78974be550c38165d6a62581af692fb4",
+    "lastBlockedAt": "2026-12-21T02:14:07.461Z",
+    "lastAgentId": "a289e4503f56e5a71"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -891,7 +909,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-21T02:13:17.122Z",
+    "evaluatedAt": "2026-12-21T02:14:02.148Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -995,13 +1013,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-21T02:13:17.122Z"
+    "derivedAt": "2026-12-21T02:14:02.148Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "I clicked your artifacts on my phone. I haven't used a computer for anything yet, everything since the very beginning has been done from my iPhone and my iPhone only.",
+    "promptPreview": "I've opened it successfully from both the chat, and after saving it to my files app and opening it there.",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-21T02:13:22.334Z"
+    "recordedAt": "2026-12-21T02:14:40.369Z"
   },
   "lastConfigChange": {
     "source": "skills",
@@ -1017,14 +1035,14 @@
     "observedAt": "2026-12-21T02:11:23.663Z"
   },
   "lastSubagentStop": {
-    "agentId": "afb4245775ed4f8d1",
+    "agentId": "a289e4503f56e5a71",
     "agentType": "unknown",
     "decision": "block",
-    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 4 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for afb4245775ed4f8d1",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a289e4503f56e5a71",
     "blockingFindingCount": 1,
-    "unclearedBlockedAttemptCount": 4,
-    "structuralReason": "no tracked SubagentStart for afb4245775ed4f8d1",
-    "recordedAt": "2026-12-21T02:11:54.575Z"
+    "unclearedBlockedAttemptCount": 5,
+    "structuralReason": "no tracked SubagentStart for a289e4503f56e5a71",
+    "recordedAt": "2026-12-21T02:14:07.461Z"
   },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
