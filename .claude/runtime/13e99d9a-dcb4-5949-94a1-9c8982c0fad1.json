@@ -1042,9 +1042,43 @@
         "filePath": "/root/.claude/agents/evaluator-standard.md"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0048",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:14:16.375Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a00c6d4a3d22fb78e",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a00c6d4a3d22fb78e"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0049",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:23:42.963Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 48,
+  "nextChainCounter": 50,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -1052,12 +1086,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-21T14:13:40.366Z"
+    "lastBlockedAt": "2026-12-21T14:23:11.150Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": null,
-    "lastBlockedAt": null,
-    "lastAgentId": null
+    "lastBlockedSignature": "9341bcb7028f4052c4675bfc8d21bd3daa9a9009",
+    "lastBlockedAt": "2026-12-21T14:14:16.375Z",
+    "lastAgentId": "a00c6d4a3d22fb78e"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -1233,7 +1267,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-21T14:13:40.366Z",
+    "evaluatedAt": "2026-12-21T14:23:11.150Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -1337,13 +1371,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-21T14:13:40.366Z"
+    "derivedAt": "2026-12-21T14:23:11.150Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "I can't find a file named iOS-probe-planner-test.zip",
+    "promptPreview": "I don't understand...the card was red and the timestamp didn't show up. HOWEVER, I checked every other .html file you sent me, all of the Aura checks, etc, and every single one opened just fine in qui",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-21T14:13:19.131Z"
+    "recordedAt": "2026-12-21T14:22:17.874Z"
   },
   "lastConfigChange": {
     "source": "skills",
@@ -1352,8 +1386,22 @@
     "observedAt": "2026-12-21T14:12:13.207Z"
   },
   "lastPermissionDenied": null,
-  "lastNotification": null,
-  "lastSubagentStop": null,
+  "lastNotification": {
+    "notificationType": "permission_prompt",
+    "title": null,
+    "message": "Claude needs your permission to use Bash",
+    "observedAt": "2026-12-21T14:23:42.963Z"
+  },
+  "lastSubagentStop": {
+    "agentId": "a00c6d4a3d22fb78e",
+    "agentType": "unknown",
+    "decision": "block",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a00c6d4a3d22fb78e",
+    "blockingFindingCount": 1,
+    "unclearedBlockedAttemptCount": 5,
+    "structuralReason": "no tracked SubagentStart for a00c6d4a3d22fb78e",
+    "recordedAt": "2026-12-21T14:14:16.375Z"
+  },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
   "lastStopFailure": null,

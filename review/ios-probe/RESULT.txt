@@ -1,0 +1,39 @@
+RESULT — tested 21 December 2026 on the owner's own iPhone (iOS, Files app, Quick Look)
+
+probe-1-single-file.html   second card RED: "JavaScript did NOT run."
+                           "Tap me" button produced no timestamp.
+
+A single self-contained HTML file, with its CSS in an inline <style> block and its
+JavaScript in an inline <script> block and no external references at all, does NOT
+execute JavaScript when opened from the Files app on iOS. Taps do not register.
+
+This closes the question the probes were built to answer, and it restores the original
+finding. The intermediate claim - that the limit might be about separate files rather
+than about scripts - is withdrawn: file structure is not the variable. Collapsing a
+planner into one file changes nothing.
+
+WHY THE REVIEW DOCUMENTS LOOK FINE AND THE PLANNER DOES NOT
+
+    file                 <script> tags   words of visible text already in the file
+    merge-record.html          0                      3686
+    final-review.html          0                      5378
+    aura-planner/index.html   20                        40  (body only)
+
+The review documents are documents: every word is written into the HTML and styled by
+an inline <style> block, both of which Quick Look renders. merge-record.html holds no
+script at all, so there is nothing in it that could fail.
+
+Aura's index.html is a shell. Forty words in the whole body. Every page, the year view,
+the moon phases, the birth chart, is built by JavaScript at load time. With no
+JavaScript there is nothing to show.
+
+CONSEQUENCE
+
+No interactive HTML planner can be delivered to iPhone or iPad buyers as a ZIP,
+however it is packaged. Hosting is the delivery method. Both competitors examined
+(CalmBloom on GitHub Pages, My Little Life on Cloudflare Pages, the latter selling an
+installable version on Etsy) host, and neither ships a runnable ZIP.
+
+Still open: a local HTML file DOES run JavaScript on desktop browsers. Verified in
+WebKit from a file:// address, both for Aura and for CalmBloom's single file. A
+downloadable planner remains viable for computer buyers only.
