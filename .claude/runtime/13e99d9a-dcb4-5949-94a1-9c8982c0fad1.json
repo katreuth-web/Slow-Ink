@@ -255,6 +255,18 @@
       "approvalState": "config_change_blocked",
       "firstObservedAt": "2026-12-21T14:30:10.666Z",
       "lastObservedAt": "2026-12-21T14:30:10.666Z"
+    },
+    {
+      "fingerprint": "510dce830c9f42514ea2c02dbf3cd0b4aa303be6",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-update.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T14:45:16.211Z",
+      "lastObservedAt": "2026-12-21T14:45:16.211Z"
     }
   ],
   "blockedAttempts": [
@@ -1136,9 +1148,73 @@
         "filePath": "/root/.claude/commands/pge-clean.md"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0053",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:32:17.353Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "aeba38e011ecafbc6",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for aeba38e011ecafbc6"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0054",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:37:20.924Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0055",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:42:01.854Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0056",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:45:16.211Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-update.md"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 53,
+  "nextChainCounter": 57,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -1146,7 +1222,7 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-21T14:31:31.893Z"
+    "lastBlockedAt": "2026-12-21T14:37:06.801Z"
   },
   "subagentStopGate": {
     "lastBlockedSignature": null,
@@ -1327,7 +1403,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-21T14:31:31.893Z",
+    "evaluatedAt": "2026-12-21T14:37:06.801Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -1431,19 +1507,14 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-21T14:31:31.893Z"
+    "derivedAt": "2026-12-21T14:37:06.801Z"
   },
-  "lastUserPromptSubmit": {
-    "promptPreview": "I'm mainly stressing out because when I started building these planners there were only like four people selling them, and none of them had my features. Now there's a lot more, and some planners have ",
-    "matchedPhrase": null,
-    "blocked": false,
-    "recordedAt": "2026-12-21T14:30:47.858Z"
-  },
+  "lastUserPromptSubmit": null,
   "lastConfigChange": {
     "source": "skills",
-    "filePath": "/root/.claude/commands/pge-clean.md",
+    "filePath": "/root/.claude/commands/pge-update.md",
     "decision": "block",
-    "observedAt": "2026-12-21T14:30:10.666Z"
+    "observedAt": "2026-12-21T14:45:16.211Z"
   },
   "lastPermissionDenied": null,
   "lastNotification": null,
@@ -1457,12 +1528,12 @@
   "lastElicitationResult": null,
   "sessionStart": {
     "source": "resume",
-    "startedAt": "2026-12-21T14:30:05.672Z"
+    "startedAt": "2026-12-21T14:45:13.237Z"
   },
   "recovery": {
     "status": "ok",
     "detail": "Existing session-local governance state present.",
     "source": "resume",
-    "checkedAt": "2026-12-21T14:30:05.672Z"
+    "checkedAt": "2026-12-21T14:45:13.237Z"
   }
 }
