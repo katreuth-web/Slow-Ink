@@ -1,6 +1,6 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-19 22:06:38_  ·  branch: `claude/digital-planner-tech-stack-ecj5hf`
+_Updated: 2026-12-21 02:10:46_  ·  branch: `claude/digital-planner-tech-stack-ecj5hf`
 
 ## Uncommitted changes
 ```
@@ -11,20 +11,20 @@ _Updated: 2026-12-19 22:06:38_  ·  branch: `claude/digital-planner-tech-stack-e
 Diff stat:
 ```
  .anchor/session-state.md                           |  22 +--
- .../13e99d9a-dcb4-5949-94a1-9c8982c0fad1.json      | 177 ++++++++++++++++++++-
- 2 files changed, 171 insertions(+), 28 deletions(-)
+ .../13e99d9a-dcb4-5949-94a1-9c8982c0fad1.json      | 152 +++++++++++++++++++--
+ 2 files changed, 143 insertions(+), 31 deletions(-)
 ```
 
 ## Recent commits
 ```
+f48647f Ignore the session tooling state directories
+04c0e13 Update the session governance state file
+81e46b3 Update the session governance and anchor state files
 6efabc6 Update the session governance and anchor state files
 4e66bcc Update the session governance and anchor state files
 3f5f0e9 Update the session governance and anchor state files
 0f52d0c Update the session governance and anchor state files
 9481219 Add iPhone probes to settle whether a ZIP-delivered HTML planner can run
-270716f Track the session governance and anchor state files
-5133fd0 Point the Apple device script at the hosted merged build
-d18ea57 Correct the planner commit count to nine, with full hashes
 ```
 
 ## Resume
