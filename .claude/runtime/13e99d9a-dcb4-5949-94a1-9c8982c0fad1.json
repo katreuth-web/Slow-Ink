@@ -193,6 +193,17 @@
       "operationType": "delete",
       "command": "git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED && git status --short\nIgnore the session tooling state directories\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn and are not part of the product. Ignoring them\nkeeps any new files under those paths out of the planner history.\n\nThe two files already tracked there are not affected by this: .gitignore\ndoes not untrack files. Untracking them needs git rm --cached, which the\ngovernance plugin blocks as a destructive operation.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
       "blockedAt": "2026-12-21T02:09:19.030Z"
+    },
+    {
+      "fingerprint": "e26b023d5ec21c22e7d34ce3f7a4740d25a28381",
+      "toolName": "Bash",
+      "workItem": "Bash git rm -r --cached .anchor .claude/runtime 2>&1 | tail -4",
+      "domainId": "protected_destructive_ops",
+      "domainLabel": "Protected / destructive ops",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "delete",
+      "command": "git rm -r --cached .anchor .claude/runtime 2>&1 | tail -4",
+      "blockedAt": "2026-12-21T02:12:32.732Z"
     }
   ],
   "chainEntries": [
@@ -638,9 +649,60 @@
         "message": "Claude needs your permission to use Bash"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0029",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:11:23.663Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0030",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:11:54.575Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "afb4245775ed4f8d1",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 4,
+        "structuralReason": "no tracked SubagentStart for afb4245775ed4f8d1"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0031",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:12:32.732Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:protected_destructive_ops",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Bash",
+        "workItem": "Bash git rm -r --cached .anchor .claude/runtime 2>&1 | tail -4",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Protected / destructive ops is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Protected / destructive ops."
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 29,
+  "nextChainCounter": 32,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -648,12 +710,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-21T02:10:46.926Z"
+    "lastBlockedAt": "2026-12-21T02:13:17.122Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "8859b5a5efeaea0a6c3c3f04323ed5ccf175698a",
-    "lastBlockedAt": "2026-12-21T02:05:47.746Z",
-    "lastAgentId": "a400b07a3eba7b006"
+    "lastBlockedSignature": "e4ed31a616238bf3081b65400e2ba4be877a3936",
+    "lastBlockedAt": "2026-12-21T02:11:54.575Z",
+    "lastAgentId": "afb4245775ed4f8d1"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -822,13 +884,14 @@
       "Bash cd /home/user/Slow-Ink/review/ios-probe && rm -f ios-probe.zip && zip -qr ios-probe.zip probe-1-single-file.html probe-2-multi-file && unzip -l ios-probe.zip | tail -4 && cd /home/user/Slow-Ink && cat > review/ios-probe/README.txt <<'TXT'\nDoes an HTML planner run on an iPhone from a ZIP?\n\nProbe 1 is ONE self-contained file: inline CSS, inline JavaScript, nothing external.\nProbe 2 is several files, the way Aura is built: index.html + style.css + app.js + page2.html.\n\nBoth were confirmed working in desktop WebKit from a file:// address, so if either\nfails on an iPhone or iPad the cause is iOS, not a broken probe.\n\nOn the device: AirDrop or email ios-probe.zip to yourself, open the Files app, tap the\nZIP to expand it, then tap probe-1-single-file.html. Read what the page says about\nitself. Then open probe-2-multi-file and tap index.html.\n\nWhat each result means:\n  Probe 1 says \"JavaScript RAN\"      -> a single-file HTML planner CAN be sold as a ZIP.\n  Probe 1 says \"JavaScript did NOT\"  -> no HTML planner runs this way, however it is built.\n  Probe 2 differs from probe 1       -> the limit is about separate files, not about scripts.\nTXT\ngit add review/ios-probe && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED\nAdd iPhone probes to settle whether a ZIP-delivered HTML planner can run\n\nOur earlier finding was that Aura does not run from a ZIP in the iOS\nFiles app. Aura is multi-file, so that test cannot tell a limit on\nseparate files apart from a limit on scripts. I had stated the broader\nconclusion, that Quick Look executes no JavaScript at all, more\nconfidently than the evidence supported.\n\nTwo probes isolate the variable: probe 1 is a single self-contained file\nwith inline CSS and inline JavaScript; probe 2 is the same checks split\nacross index.html, style.css, app.js and a second page. Each page reports\nin plain words whether its styling applied, whether its script ran,\nwhether localStorage accepted a write, and whether taps register.\n\nBoth pass in desktop WebKit from a file:// address, so a failure on the\ndevice is attributable to iOS rather than to a broken probe.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
       "Bash printf '\\n# Session tooling state, rewritten on every turn — not part of the product\\n.anchor/\\n.claude/runtime/\\n' >> .gitignore && git rm -r -q --cached .anchor .claude/runtime && git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD\nStop tracking the session tooling state files\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn, so they were landing as a commit after each reply\nand cluttering the planner history. They hold session ids, tool\nfingerprints and skill paths - nothing the product needs. Ignored and\nuntracked; the files stay on disk.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
       "Bash git rm -r --cached .anchor .claude/runtime 2>&1 | tail -3",
-      "Bash git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED && git status --short\nIgnore the session tooling state directories\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn and are not part of the product. Ignoring them\nkeeps any new files under those paths out of the planner history.\n\nThe two files already tracked there are not affected by this: .gitignore\ndoes not untrack files. Untracking them needs git rm --cached, which the\ngovernance plugin blocks as a destructive operation.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG"
+      "Bash git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED && git status --short\nIgnore the session tooling state directories\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn and are not part of the product. Ignoring them\nkeeps any new files under those paths out of the planner history.\n\nThe two files already tracked there are not affected by this: .gitignore\ndoes not untrack files. Untracking them needs git rm --cached, which the\ngovernance plugin blocks as a destructive operation.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
+      "Bash git rm -r --cached .anchor .claude/runtime 2>&1 | tail -4"
     ],
     "source": "hook_runtime",
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-21T02:10:46.926Z",
+    "evaluatedAt": "2026-12-21T02:13:17.122Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -913,6 +976,16 @@
             "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0027"
           ],
           "evidenceRefs": []
+        },
+        {
+          "itemId": "hook_firebreak_missing_e26b023d5ec2",
+          "summary": "Bash git rm -r --cached .anchor .claude/runtime 2>&1 | tail -4 is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
+          "stateLabel": "Blocked HARD_STOP",
+          "sourceRefs": [
+            "hook_runtime:blockedAttempt:e26b023d5ec21c22e7d34ce3f7a4740d25a28381",
+            "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0031"
+          ],
+          "evidenceRefs": []
         }
       ],
       "Still unresolved": [],
@@ -922,13 +995,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-21T02:10:46.926Z"
+    "derivedAt": "2026-12-21T02:13:17.122Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "Yes, add those gitignore",
+    "promptPreview": "I clicked your artifacts on my phone. I haven't used a computer for anything yet, everything since the very beginning has been done from my iPhone and my iPhone only.",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-21T02:08:44.449Z"
+    "recordedAt": "2026-12-21T02:13:22.334Z"
   },
   "lastConfigChange": {
     "source": "skills",
@@ -941,17 +1014,17 @@
     "notificationType": "permission_prompt",
     "title": null,
     "message": "Claude needs your permission to use Bash",
-    "observedAt": "2026-12-21T02:09:36.312Z"
+    "observedAt": "2026-12-21T02:11:23.663Z"
   },
   "lastSubagentStop": {
-    "agentId": "a400b07a3eba7b006",
+    "agentId": "afb4245775ed4f8d1",
     "agentType": "unknown",
     "decision": "block",
-    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 1 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a400b07a3eba7b006",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 4 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for afb4245775ed4f8d1",
     "blockingFindingCount": 1,
-    "unclearedBlockedAttemptCount": 1,
-    "structuralReason": "no tracked SubagentStart for a400b07a3eba7b006",
-    "recordedAt": "2026-12-21T02:05:47.746Z"
+    "unclearedBlockedAttemptCount": 4,
+    "structuralReason": "no tracked SubagentStart for afb4245775ed4f8d1",
+    "recordedAt": "2026-12-21T02:11:54.575Z"
   },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
