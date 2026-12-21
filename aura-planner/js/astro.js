@@ -382,9 +382,11 @@
     var lumin = ['<li class="li" style="display:block"><b>Sun in ' + esc(sunP.sign) + "</b> <span class=\"small muted\">" + dms(sunP.deg) + " · house " + sunP.house + "</span></li>", '<li class="li" style="display:block"><b>Moon in ' + esc(moonP.sign) + "</b> <span class=\"small muted\">" + dms(moonP.deg) + " · house " + moonP.house + "</span></li>"].join("");
     var houseList = [];
     for (var h = 1; h <= 12; h++) houseList.push('<li class="li" style="display:block"><b>House ' + h + " · " + esc(SIGNS[Math.floor(ch.cusps[h] / 30)]) + " " + dms(ch.cusps[h] % 30) + '</b><p class="small" style="margin:4px 0 0">' + esc(A.astroHouse[h]) + "</p></li>");
-    var aspects = ch.aspects.length ? ch.aspects.map(function (x) {
+    /* Tightest orb first: a close aspect is a strong one, so it should lead.
+       slice() keeps the chart's own order untouched for anything else reading it. */
+    var aspects = ch.aspects.length ? ch.aspects.slice().sort(function (p, q) { return p.orb - q.orb; }).map(function (x) {
       return '<li class="li" style="display:block"><b>' + esc(x.a.name) + " " + esc(x.type.toLowerCase()) + " " + esc(x.b.name) + '</b> <span class="small muted">orb ' + x.orb.toFixed(1) + "°</span>" +
-        '<p class="small" style="margin:4px 0 0">' + esc(A.astroAspect[x.type]) + " Together: " + esc(A.astroKeyword[x.a.name]) + " and " + esc(A.astroKeyword[x.b.name]) + ".</p></li>";
+        '<p class="small" style="margin:4px 0 0">' + esc(A.aspectText(x.a.name, x.b.name, x.type)) + "</p></li>";
     }).join("") : '<li class="li">No major aspects were found within the orbs.</li>';
     return head +
       '<div class="grid">' +
