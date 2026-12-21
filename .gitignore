@@ -1,3 +1,7 @@
 dist/
 node_modules/
 .DS_Store
+
+# Per-session files written by Claude Code plugins
+.anchor/session-state.md
+.claude/runtime/
