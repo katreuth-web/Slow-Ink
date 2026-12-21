@@ -147,6 +147,102 @@
       "approvalState": "config_change_blocked",
       "firstObservedAt": "2026-12-21T02:04:28.446Z",
       "lastObservedAt": "2026-12-21T02:04:28.446Z"
+    },
+    {
+      "fingerprint": "2c7993729c640bac46f73238fcfbba8d8113f4ff",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T04:04:33.533Z",
+      "lastObservedAt": "2026-12-21T04:04:33.533Z"
+    },
+    {
+      "fingerprint": "f95cbca18c9045d16cd235ca57526585b21a5cff",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-autolaunch.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T04:22:43.693Z",
+      "lastObservedAt": "2026-12-21T04:22:43.693Z"
+    },
+    {
+      "fingerprint": "ae24f0570c5d3014dbdcfdefe6e870003e981b61",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/agents/generator.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T04:22:45.670Z",
+      "lastObservedAt": "2026-12-21T04:22:45.670Z"
+    },
+    {
+      "fingerprint": "2795710a44f033317b9392617edf0303608903ba",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-eval-backend.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T11:37:56.443Z",
+      "lastObservedAt": "2026-12-21T11:37:56.443Z"
+    },
+    {
+      "fingerprint": "7599d4448385342647d0f4d4fc89020525479d72",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-notify.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T11:37:57.124Z",
+      "lastObservedAt": "2026-12-21T11:37:57.124Z"
+    },
+    {
+      "fingerprint": "e43d7a3c1c169daf0665ffb7bc4cd56c2e732789",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-idontcaretokenanymore.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T13:58:52.085Z",
+      "lastObservedAt": "2026-12-21T13:58:52.085Z"
+    },
+    {
+      "fingerprint": "560a809e85f892da765acb726c0b12c8e8303594",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-strict.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T14:04:08.454Z",
+      "lastObservedAt": "2026-12-21T14:04:08.454Z"
+    },
+    {
+      "fingerprint": "72c64bb7497c9191c1617143afcd0a4fb860b2a1",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/agents/evaluator-standard.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T14:12:13.207Z",
+      "lastObservedAt": "2026-12-21T14:12:13.207Z"
     }
   ],
   "blockedAttempts": [
@@ -718,9 +814,237 @@
         "structuralReason": "no tracked SubagentStart for a289e4503f56e5a71"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0033",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:15:42.645Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a3014c01a3657ccdb",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a3014c01a3657ccdb"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0034",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:22:24.231Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0035",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T04:04:33.533Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0036",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T04:09:29.957Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0037",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T04:22:43.693Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-autolaunch.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0038",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T04:22:45.670Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/agents/generator.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0039",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T04:27:39.726Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0040",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T11:37:56.443Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-eval-backend.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0041",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T11:37:57.124Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-notify.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0042",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T11:44:34.687Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0043",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T13:58:52.085Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-idontcaretokenanymore.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0044",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:03:46.196Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0045",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:04:08.454Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-strict.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0046",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:09:04.446Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0047",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:12:13.207Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/agents/evaluator-standard.md"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 33,
+  "nextChainCounter": 48,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -728,12 +1052,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-21T02:15:14.676Z"
+    "lastBlockedAt": "2026-12-21T14:13:40.366Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "4974c0bf78974be550c38165d6a62581af692fb4",
-    "lastBlockedAt": "2026-12-21T02:14:07.461Z",
-    "lastAgentId": "a289e4503f56e5a71"
+    "lastBlockedSignature": null,
+    "lastBlockedAt": null,
+    "lastAgentId": null
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -909,7 +1233,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-21T02:15:14.676Z",
+    "evaluatedAt": "2026-12-21T14:13:40.366Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -1013,37 +1337,23 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-21T02:15:14.676Z"
+    "derivedAt": "2026-12-21T14:13:40.366Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "I've opened it successfully from both the chat, and after saving it to my files app and opening it there.",
+    "promptPreview": "I can't find a file named iOS-probe-planner-test.zip",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-21T02:14:40.369Z"
+    "recordedAt": "2026-12-21T14:13:19.131Z"
   },
   "lastConfigChange": {
     "source": "skills",
-    "filePath": "/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md",
+    "filePath": "/root/.claude/agents/evaluator-standard.md",
     "decision": "block",
-    "observedAt": "2026-12-21T02:04:28.446Z"
+    "observedAt": "2026-12-21T14:12:13.207Z"
   },
   "lastPermissionDenied": null,
-  "lastNotification": {
-    "notificationType": "permission_prompt",
-    "title": null,
-    "message": "Claude needs your permission to use Bash",
-    "observedAt": "2026-12-21T02:11:23.663Z"
-  },
-  "lastSubagentStop": {
-    "agentId": "a289e4503f56e5a71",
-    "agentType": "unknown",
-    "decision": "block",
-    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a289e4503f56e5a71",
-    "blockingFindingCount": 1,
-    "unclearedBlockedAttemptCount": 5,
-    "structuralReason": "no tracked SubagentStart for a289e4503f56e5a71",
-    "recordedAt": "2026-12-21T02:14:07.461Z"
-  },
+  "lastNotification": null,
+  "lastSubagentStop": null,
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
   "lastStopFailure": null,
@@ -1053,12 +1363,12 @@
   "lastElicitationResult": null,
   "sessionStart": {
     "source": "resume",
-    "startedAt": "2026-12-21T02:04:23.354Z"
+    "startedAt": "2026-12-21T14:12:10.196Z"
   },
   "recovery": {
     "status": "ok",
     "detail": "Existing session-local governance state present.",
     "source": "resume",
-    "checkedAt": "2026-12-21T02:04:23.354Z"
+    "checkedAt": "2026-12-21T14:12:10.196Z"
   }
 }
