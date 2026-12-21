@@ -1212,9 +1212,27 @@
         "filePath": "/root/.claude/commands/pge-update.md"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0057",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:46:01.679Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a3165f3428e2dae1e",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a3165f3428e2dae1e"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 57,
+  "nextChainCounter": 58,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -1222,12 +1240,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-21T14:37:06.801Z"
+    "lastBlockedAt": "2026-12-21T14:47:49.795Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": null,
-    "lastBlockedAt": null,
-    "lastAgentId": null
+    "lastBlockedSignature": "8e69b8259743f588a2375152c8935eb424b5f33b",
+    "lastBlockedAt": "2026-12-21T14:46:01.679Z",
+    "lastAgentId": "a3165f3428e2dae1e"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -1403,7 +1421,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-21T14:37:06.801Z",
+    "evaluatedAt": "2026-12-21T14:47:49.795Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -1507,9 +1525,14 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-21T14:37:06.801Z"
+    "derivedAt": "2026-12-21T14:47:49.795Z"
   },
-  "lastUserPromptSubmit": null,
+  "lastUserPromptSubmit": {
+    "promptPreview": "I have something to show you regarding Aura's birth chart. It seems to be working so much better. However, in the Aspects section, the same descriptions are repeated over and over again, and I don't k",
+    "matchedPhrase": null,
+    "blocked": false,
+    "recordedAt": "2026-12-21T14:46:47.921Z"
+  },
   "lastConfigChange": {
     "source": "skills",
     "filePath": "/root/.claude/commands/pge-update.md",
@@ -1518,7 +1541,16 @@
   },
   "lastPermissionDenied": null,
   "lastNotification": null,
-  "lastSubagentStop": null,
+  "lastSubagentStop": {
+    "agentId": "a3165f3428e2dae1e",
+    "agentType": "unknown",
+    "decision": "block",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a3165f3428e2dae1e",
+    "blockingFindingCount": 1,
+    "unclearedBlockedAttemptCount": 5,
+    "structuralReason": "no tracked SubagentStart for a3165f3428e2dae1e",
+    "recordedAt": "2026-12-21T14:46:01.679Z"
+  },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
   "lastStopFailure": null,
