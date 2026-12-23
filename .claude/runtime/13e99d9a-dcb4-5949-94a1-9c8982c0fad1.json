@@ -328,6 +328,18 @@
       "approvalState": "config_change_blocked",
       "firstObservedAt": "2026-12-23T00:58:36.626Z",
       "lastObservedAt": "2026-12-23T00:58:36.626Z"
+    },
+    {
+      "fingerprint": "8f5d7b0773a5230c2d69a2413aa24f4d940fecda",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-eval-backend.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-23T01:07:09.395Z",
+      "lastObservedAt": "2026-12-23T01:07:09.395Z"
     }
   ],
   "blockedAttempts": [
@@ -1528,9 +1540,24 @@
         "activeSubagentCount": 0
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0073",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T01:07:09.395Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-eval-backend.md"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 73,
+  "nextChainCounter": 74,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -1538,7 +1565,7 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-23T01:01:04.088Z"
+    "lastBlockedAt": "2026-12-23T01:07:28.964Z"
   },
   "subagentStopGate": {
     "lastBlockedSignature": null,
@@ -1721,7 +1748,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-23T01:01:04.088Z",
+    "evaluatedAt": "2026-12-23T01:07:28.964Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -1830,10 +1857,15 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-23T01:01:04.088Z"
+    "derivedAt": "2026-12-23T01:07:28.964Z"
   },
   "lastUserPromptSubmit": null,
-  "lastConfigChange": null,
+  "lastConfigChange": {
+    "source": "skills",
+    "filePath": "/root/.claude/commands/pge-eval-backend.md",
+    "decision": "block",
+    "observedAt": "2026-12-23T01:07:09.395Z"
+  },
   "lastPermissionDenied": null,
   "lastNotification": null,
   "lastSubagentStop": null,
