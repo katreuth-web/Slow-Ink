@@ -292,6 +292,42 @@
       "approvalState": "permission_user_review",
       "firstObservedAt": "2026-12-21T14:56:56.623Z",
       "lastObservedAt": "2026-12-21T14:56:56.676Z"
+    },
+    {
+      "fingerprint": "d57120a3fdd9fd4b82f983da4e44f4be5fe60401",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-strict.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T18:26:03.622Z",
+      "lastObservedAt": "2026-12-21T18:26:03.622Z"
+    },
+    {
+      "fingerprint": "8293d7dead5d091617f1df4b5605a3810d527fc9",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T18:26:05.629Z",
+      "lastObservedAt": "2026-12-21T18:26:05.629Z"
+    },
+    {
+      "fingerprint": "479d0776b34ab9a80b9a245a1f3e48ca137ed39e",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-clean.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-23T00:58:36.626Z",
+      "lastObservedAt": "2026-12-23T00:58:36.626Z"
     }
   ],
   "blockedAttempts": [
@@ -1368,9 +1404,133 @@
         "message": "Claude needs your permission to use Bash"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0065",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T15:05:44.875Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a27e582d6d42019eb",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a27e582d6d42019eb"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0066",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T15:10:26.077Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0067",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T18:26:03.622Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-strict.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0068",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T18:26:05.629Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0069",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T18:35:20.790Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0070",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T00:58:36.626Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-clean.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0071",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T01:01:19.078Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0072",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T01:05:36.827Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 65,
+  "nextChainCounter": 73,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -1378,7 +1538,7 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-21T15:03:04.202Z"
+    "lastBlockedAt": "2026-12-23T01:01:04.088Z"
   },
   "subagentStopGate": {
     "lastBlockedSignature": null,
@@ -1561,7 +1721,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-21T15:03:04.202Z",
+    "evaluatedAt": "2026-12-23T01:01:04.088Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -1670,27 +1830,12 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-21T15:03:04.202Z"
+    "derivedAt": "2026-12-23T01:01:04.088Z"
   },
-  "lastUserPromptSubmit": {
-    "promptPreview": "Let's go with one and two. I'm not going to run this by my advisor at this time. I don't have time anymore. I think you and I can do this together. \n\nI do want to make it private, but I have one or tw",
-    "matchedPhrase": null,
-    "blocked": false,
-    "recordedAt": "2026-12-21T14:54:13.912Z"
-  },
-  "lastConfigChange": {
-    "source": "skills",
-    "filePath": "/root/.claude/commands/pge-ultra.md",
-    "decision": "block",
-    "observedAt": "2026-12-21T14:53:28.409Z"
-  },
+  "lastUserPromptSubmit": null,
+  "lastConfigChange": null,
   "lastPermissionDenied": null,
-  "lastNotification": {
-    "notificationType": "permission_prompt",
-    "title": null,
-    "message": "Claude needs your permission to use Bash",
-    "observedAt": "2026-12-21T15:03:19.769Z"
-  },
+  "lastNotification": null,
   "lastSubagentStop": null,
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
@@ -1701,12 +1846,12 @@
   "lastElicitationResult": null,
   "sessionStart": {
     "source": "resume",
-    "startedAt": "2026-12-21T14:53:23.448Z"
+    "startedAt": "2026-12-23T01:07:06.394Z"
   },
   "recovery": {
     "status": "ok",
     "detail": "Existing session-local governance state present.",
     "source": "resume",
-    "checkedAt": "2026-12-21T14:53:23.448Z"
+    "checkedAt": "2026-12-23T01:07:06.394Z"
   }
 }

@@ -1,6 +1,6 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-21 15:03:04_  ·  branch: `claude/digital-planner-tech-stack-ecj5hf`
+_Updated: 2026-12-23 01:01:04_  ·  branch: `claude/digital-planner-tech-stack-ecj5hf`
 
 ## Uncommitted changes
 ```
@@ -10,13 +10,14 @@ _Updated: 2026-12-21 15:03:04_  ·  branch: `claude/digital-planner-tech-stack-e
 
 Diff stat:
 ```
- .anchor/session-state.md                           |   22 +-
- .../13e99d9a-dcb4-5949-94a1-9c8982c0fad1.json      | 1571 --------------------
- 2 files changed, 1 insertion(+), 1592 deletions(-)
+ .anchor/session-state.md                           |  22 +--
+ .../13e99d9a-dcb4-5949-94a1-9c8982c0fad1.json      | 156 ++++++++++++++++++---
+ 2 files changed, 141 insertions(+), 37 deletions(-)
 ```
 
 ## Recent commits
 ```
+e0fb559 Update the session governance and anchor state files
 fde6df4 Aura: give every planet pair its own aspect reading
 7cb56ab Update the session governance and anchor state files
 6c2d78c Update the session governance and anchor state files
@@ -24,7 +25,6 @@ feb1083 Update the session governance and anchor state files
 cd5e86e Record the iPhone probe result: Quick Look runs no JavaScript
 b072952 Update the session governance and anchor state files
 01e9b32 Update the session governance and anchor state files
-f66a38c Update the session governance and anchor state files
 ```
 
 ## Resume
