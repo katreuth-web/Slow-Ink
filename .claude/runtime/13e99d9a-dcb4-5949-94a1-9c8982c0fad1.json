@@ -400,6 +400,18 @@
       "approvalState": "config_change_blocked",
       "firstObservedAt": "2026-12-23T11:27:48.931Z",
       "lastObservedAt": "2026-12-23T11:27:48.931Z"
+    },
+    {
+      "fingerprint": "92759565d590c3a3c02af2ea56db0f1ca0153966",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-23T11:34:33.632Z",
+      "lastObservedAt": "2026-12-23T11:34:33.632Z"
     }
   ],
   "blockedAttempts": [
@@ -1803,9 +1815,57 @@
         "filePath": "/root/.claude/agents/evaluator-standard.md"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0086",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T11:28:49.553Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a6c2f585d789d7316",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a6c2f585d789d7316"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0087",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T11:33:48.697Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0088",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T11:34:33.632Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge.md"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 86,
+  "nextChainCounter": 89,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -1813,7 +1873,7 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-23T11:28:06.734Z"
+    "lastBlockedAt": "2026-12-23T11:39:31.579Z"
   },
   "subagentStopGate": {
     "lastBlockedSignature": null,
@@ -1996,7 +2056,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-23T11:28:06.734Z",
+    "evaluatedAt": "2026-12-23T11:39:31.579Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -2105,14 +2165,19 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-23T11:28:06.734Z"
+    "derivedAt": "2026-12-23T11:39:31.579Z"
   },
-  "lastUserPromptSubmit": null,
+  "lastUserPromptSubmit": {
+    "promptPreview": "Do you see how the text is overlapping in the screenshot you shared? Is it only going to look that way now, or will it look the same in the demo?",
+    "matchedPhrase": null,
+    "blocked": false,
+    "recordedAt": "2026-12-23T11:37:00.044Z"
+  },
   "lastConfigChange": {
     "source": "skills",
-    "filePath": "/root/.claude/agents/evaluator-standard.md",
+    "filePath": "/root/.claude/commands/pge.md",
     "decision": "block",
-    "observedAt": "2026-12-23T11:27:48.931Z"
+    "observedAt": "2026-12-23T11:34:33.632Z"
   },
   "lastPermissionDenied": null,
   "lastNotification": null,
@@ -2126,12 +2191,12 @@
   "lastElicitationResult": null,
   "sessionStart": {
     "source": "resume",
-    "startedAt": "2026-12-23T11:27:45.512Z"
+    "startedAt": "2026-12-23T11:34:30.543Z"
   },
   "recovery": {
     "status": "ok",
     "detail": "Existing session-local governance state present.",
     "source": "resume",
-    "checkedAt": "2026-12-23T11:27:45.512Z"
+    "checkedAt": "2026-12-23T11:34:30.543Z"
   }
 }
