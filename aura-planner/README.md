@@ -1,5 +1,7 @@
 # Aura — Manifestation Planner
 
+**A quiet place to set intentions — with a birth chart that’s genuinely yours.**
+
 A glassy, pastel-purple manifestation planner for intention-setting and reflection, with a notebook of its own. Plain HTML, CSS and JavaScript: no build step, no framework, no accounts, no internet needed.
 
 Aura is a reflection and intention-setting tool. Nothing in it promises a result, and the copy is written that way on purpose. Keep that wording in your listing.
