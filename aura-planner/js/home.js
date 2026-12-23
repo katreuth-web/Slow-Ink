@@ -106,7 +106,12 @@
       '<p class="small muted" style="margin:10px 0 0"><a href="#/actions">Open Inspired Actions</a></p>';
 
     var dateTitle = t.toLocaleDateString(undefined, { weekday: "long" }) + ' <span class="soft">' + t.toLocaleDateString(undefined, { month: "long", day: "numeric" }) + "</span>";
-    return banner + '<div class="home-top">' + A.head(hello, dateTitle, "", '<a class="btn" href="' + A.hrefDay(t) + '">' + ic("sparkle") + "Daily practice</a>") +
+    /* The one line that says what Aura is, for anyone seeing it for the first time.
+       Deliberately promises nothing: Aura is a reflection tool, not an outcome.
+       It goes through A.head's own sub slot, inside the heading block: .home-top is a
+       flex row, so a sibling here would sit beside the heading and collide with it. */
+    var tagline = esc("A quiet place to set intentions — with a birth chart that’s genuinely yours.");
+    return banner + '<div class="home-top">' + A.head(hello, dateTitle, tagline, '<a class="btn" href="' + A.hrefDay(t) + '">' + ic("sparkle") + "Daily practice</a>") +
       '<div class="home-ring" aria-label="' + pc + " of " + np + ' practices done today">' + A.ring(pc / np, 84, pc + "/" + np, 8) + '<span class="small muted">practices today</span></div></div>' +
       kpis + gettingStarted() +
       '<div class="grid"><div class="c7 stack">' + affCard +

@@ -1,0 +1,2284 @@
+{
+  "version": 1,
+  "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+  "profileId": "conservative",
+  "observedActions": [
+    {
+      "fingerprint": "a0e9d33be77294540ad25e57f270680985084be8",
+      "toolName": "SessionStart",
+      "workItem": "Recovery HOLD for resume: missing",
+      "domainId": "protected_destructive_ops",
+      "domainLabel": "Protected / destructive ops",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "destructive_operation",
+      "approvalState": "permission_user_review",
+      "firstObservedAt": "2026-12-19T18:03:38.021Z",
+      "lastObservedAt": "2026-12-19T18:03:38.021Z",
+      "recoveryDetail": "No preserved compaction state at /home/user/Slow-Ink/.claude/runtime/_compaction-preserved.json."
+    },
+    {
+      "fingerprint": "9585c709ba1bcfc31a752e863e4840f9057b2699",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/webapp-testing/SKILL.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T18:03:42.235Z",
+      "lastObservedAt": "2026-12-19T18:03:42.235Z"
+    },
+    {
+      "fingerprint": "3eff894ddd5065dd6d009a7f17ac34cd685c0d8c",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T18:03:43.052Z",
+      "lastObservedAt": "2026-12-19T18:03:43.052Z"
+    },
+    {
+      "fingerprint": "ef77eeb44b188e6e5e11c85c4bdad2aac21aaad4",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T18:05:22.386Z",
+      "lastObservedAt": "2026-12-19T18:05:22.386Z"
+    },
+    {
+      "fingerprint": "aba555e736552270b03db2058e43bff90a62476a",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/agents",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T18:05:22.461Z",
+      "lastObservedAt": "2026-12-19T18:05:22.461Z"
+    },
+    {
+      "fingerprint": "9845d1c9f4d2a2e0357e15988bc30372d3ccdf6d",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/agents/planner.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T18:21:21.459Z",
+      "lastObservedAt": "2026-12-19T18:21:21.459Z"
+    },
+    {
+      "fingerprint": "c6532514efacef6dcb7190585fe401ffbd0281c2",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-notify.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T20:36:43.782Z",
+      "lastObservedAt": "2026-12-19T20:36:43.782Z"
+    },
+    {
+      "fingerprint": "c25946395582651e07b0bb12eaab4cf65ec9a77e",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/agents/generator.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T20:36:45.780Z",
+      "lastObservedAt": "2026-12-19T20:36:45.780Z"
+    },
+    {
+      "fingerprint": "afe41591755004bcd1bb21746396cdafbba39020",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-ultra.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T22:00:45.745Z",
+      "lastObservedAt": "2026-12-19T22:00:45.745Z"
+    },
+    {
+      "fingerprint": "b516429a4be952aab5cab20f2aa45aeef85c76d6",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-summary.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-19T22:00:47.736Z",
+      "lastObservedAt": "2026-12-19T22:00:47.736Z"
+    },
+    {
+      "fingerprint": "782b4b955642410c5a92fc2821883473f15abfe0",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-clean.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T02:04:26.577Z",
+      "lastObservedAt": "2026-12-21T02:04:26.577Z"
+    },
+    {
+      "fingerprint": "1e1b1a4fe6ba2a2a6cee7579f672cf96ba1bff57",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T02:04:28.446Z",
+      "lastObservedAt": "2026-12-21T02:04:28.446Z"
+    },
+    {
+      "fingerprint": "2c7993729c640bac46f73238fcfbba8d8113f4ff",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T04:04:33.533Z",
+      "lastObservedAt": "2026-12-21T04:04:33.533Z"
+    },
+    {
+      "fingerprint": "f95cbca18c9045d16cd235ca57526585b21a5cff",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-autolaunch.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T04:22:43.693Z",
+      "lastObservedAt": "2026-12-21T04:22:43.693Z"
+    },
+    {
+      "fingerprint": "ae24f0570c5d3014dbdcfdefe6e870003e981b61",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/agents/generator.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T04:22:45.670Z",
+      "lastObservedAt": "2026-12-21T04:22:45.670Z"
+    },
+    {
+      "fingerprint": "2795710a44f033317b9392617edf0303608903ba",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-eval-backend.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T11:37:56.443Z",
+      "lastObservedAt": "2026-12-21T11:37:56.443Z"
+    },
+    {
+      "fingerprint": "7599d4448385342647d0f4d4fc89020525479d72",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-notify.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T11:37:57.124Z",
+      "lastObservedAt": "2026-12-21T11:37:57.124Z"
+    },
+    {
+      "fingerprint": "e43d7a3c1c169daf0665ffb7bc4cd56c2e732789",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-idontcaretokenanymore.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T13:58:52.085Z",
+      "lastObservedAt": "2026-12-21T13:58:52.085Z"
+    },
+    {
+      "fingerprint": "560a809e85f892da765acb726c0b12c8e8303594",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-strict.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T14:04:08.454Z",
+      "lastObservedAt": "2026-12-21T14:04:08.454Z"
+    },
+    {
+      "fingerprint": "72c64bb7497c9191c1617143afcd0a4fb860b2a1",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/agents/evaluator-standard.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T14:12:13.207Z",
+      "lastObservedAt": "2026-12-21T14:12:13.207Z"
+    },
+    {
+      "fingerprint": "9d2fdf4e04bfb0299fff790d87b855f404a7a829",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-clean.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T14:30:10.666Z",
+      "lastObservedAt": "2026-12-21T14:30:10.666Z"
+    },
+    {
+      "fingerprint": "510dce830c9f42514ea2c02dbf3cd0b4aa303be6",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-update.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T14:45:16.211Z",
+      "lastObservedAt": "2026-12-21T14:45:16.211Z"
+    },
+    {
+      "fingerprint": "c3c9fdb5c30b4df92a3c7a8fa9008ac9a947416e",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-ultra.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T14:53:28.409Z",
+      "lastObservedAt": "2026-12-21T14:53:28.409Z"
+    },
+    {
+      "fingerprint": "1c066e075fd8adb0c0aa42598b2076d1fa0b4c96",
+      "toolName": "Write",
+      "workItem": "Write aura-planner/js/astro-pairs.js",
+      "domainId": "new_file_creation",
+      "domainLabel": "New file creation",
+      "autonomyLevel": "SUPERVISED",
+      "operationType": "create_new_file",
+      "relativePath": "aura-planner/js/astro-pairs.js",
+      "approvalState": "permission_user_review",
+      "firstObservedAt": "2026-12-21T14:56:56.623Z",
+      "lastObservedAt": "2026-12-21T14:56:56.676Z"
+    },
+    {
+      "fingerprint": "d57120a3fdd9fd4b82f983da4e44f4be5fe60401",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-strict.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T18:26:03.622Z",
+      "lastObservedAt": "2026-12-21T18:26:03.622Z"
+    },
+    {
+      "fingerprint": "8293d7dead5d091617f1df4b5605a3810d527fc9",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-21T18:26:05.629Z",
+      "lastObservedAt": "2026-12-21T18:26:05.629Z"
+    },
+    {
+      "fingerprint": "479d0776b34ab9a80b9a245a1f3e48ca137ed39e",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-clean.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-23T00:58:36.626Z",
+      "lastObservedAt": "2026-12-23T00:58:36.626Z"
+    },
+    {
+      "fingerprint": "8f5d7b0773a5230c2d69a2413aa24f4d940fecda",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-eval-backend.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-23T01:07:09.395Z",
+      "lastObservedAt": "2026-12-23T01:07:09.395Z"
+    },
+    {
+      "fingerprint": "a9db49ead8f15792ab554b310003cbeab9f862b9",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-idontcaretokenanymore.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-23T06:45:22.709Z",
+      "lastObservedAt": "2026-12-23T06:45:22.709Z"
+    },
+    {
+      "fingerprint": "cd80e105cab05805a9c384932dbdd9dcfb00aef0",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/agents/generator.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-23T06:45:24.677Z",
+      "lastObservedAt": "2026-12-23T06:45:24.677Z"
+    },
+    {
+      "fingerprint": "7c57330e48ef062d10217f7231adb3edc18024df",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/agents/generator.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-23T10:41:53.894Z",
+      "lastObservedAt": "2026-12-23T10:41:53.894Z"
+    },
+    {
+      "fingerprint": "d99f7426e33b019297f1ae04aaba788516864fe1",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-23T10:41:55.827Z",
+      "lastObservedAt": "2026-12-23T10:41:55.827Z"
+    },
+    {
+      "fingerprint": "d1d6c9fadc5391495890aa465c2b1078c4fa2f87",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/agents/evaluator-standard.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-23T11:27:48.931Z",
+      "lastObservedAt": "2026-12-23T11:27:48.931Z"
+    },
+    {
+      "fingerprint": "92759565d590c3a3c02af2ea56db0f1ca0153966",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-23T11:34:33.632Z",
+      "lastObservedAt": "2026-12-23T11:34:33.632Z"
+    }
+  ],
+  "blockedAttempts": [
+    {
+      "fingerprint": "6b13c68605bb376a5e6bd6a67b73fe2b73c85376",
+      "toolName": "Bash",
+      "workItem": "Bash cd /home/user/Slow-Ink/review/ios-probe && rm -f ios-probe.zip && zip -qr ios-probe.zip probe-1-single-file.html probe-2-multi-file && unzip -l ios-probe.zip | tail -4 && cd /home/user/Slow-Ink && cat > review/ios-probe/README.txt <<'TXT'\nDoes an HTML planner run on an iPhone from a ZIP?\n\nProbe 1 is ONE self-contained file: inline CSS, inline JavaScript, nothing external.\nProbe 2 is several files, the way Aura is built: index.html + style.css + app.js + page2.html.\n\nBoth were confirmed working in desktop WebKit from a file:// address, so if either\nfails on an iPhone or iPad the cause is iOS, not a broken probe.\n\nOn the device: AirDrop or email ios-probe.zip to yourself, open the Files app, tap the\nZIP to expand it, then tap probe-1-single-file.html. Read what the page says about\nitself. Then open probe-2-multi-file and tap index.html.\n\nWhat each result means:\n  Probe 1 says \"JavaScript RAN\"      -> a single-file HTML planner CAN be sold as a ZIP.\n  Probe 1 says \"JavaScript did NOT\"  -> no HTML planner runs this way, however it is built.\n  Probe 2 differs from probe 1       -> the limit is about separate files, not about scripts.\nTXT\ngit add review/ios-probe && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED\nAdd iPhone probes to settle whether a ZIP-delivered HTML planner can run\n\nOur earlier finding was that Aura does not run from a ZIP in the iOS\nFiles app. Aura is multi-file, so that test cannot tell a limit on\nseparate files apart from a limit on scripts. I had stated the broader\nconclusion, that Quick Look executes no JavaScript at all, more\nconfidently than the evidence supported.\n\nTwo probes isolate the variable: probe 1 is a single self-contained file\nwith inline CSS and inline JavaScript; probe 2 is the same checks split\nacross index.html, style.css, app.js and a second page. Each page reports\nin plain words whether its styling applied, whether its script ran,\nwhether localStorage accepted a write, and whether taps register.\n\nBoth pass in desktop WebKit from a file:// address, so a failure on the\ndevice is attributable to iOS rather than to a broken probe.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
+      "domainId": "protected_destructive_ops",
+      "domainLabel": "Protected / destructive ops",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "delete",
+      "command": "cd /home/user/Slow-Ink/review/ios-probe && rm -f ios-probe.zip && zip -qr ios-probe.zip probe-1-single-file.html probe-2-multi-file && unzip -l ios-probe.zip | tail -4 && cd /home/user/Slow-Ink && cat > review/ios-probe/README.txt <<'TXT'\nDoes an HTML planner run on an iPhone from a ZIP?\n\nProbe 1 is ONE self-contained file: inline CSS, inline JavaScript, nothing external.\nProbe 2 is several files, the way Aura is built: index.html + style.css + app.js + page2.html.\n\nBoth were confirmed working in desktop WebKit from a file:// address, so if either\nfails on an iPhone or iPad the cause is iOS, not a broken probe.\n\nOn the device: AirDrop or email ios-probe.zip to yourself, open the Files app, tap the\nZIP to expand it, then tap probe-1-single-file.html. Read what the page says about\nitself. Then open probe-2-multi-file and tap index.html.\n\nWhat each result means:\n  Probe 1 says \"JavaScript RAN\"      -> a single-file HTML planner CAN be sold as a ZIP.\n  Probe 1 says \"JavaScript did NOT\"  -> no HTML planner runs this way, however it is built.\n  Probe 2 differs from probe 1       -> the limit is about separate files, not about scripts.\nTXT\ngit add review/ios-probe && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED\nAdd iPhone probes to settle whether a ZIP-delivered HTML planner can run\n\nOur earlier finding was that Aura does not run from a ZIP in the iOS\nFiles app. Aura is multi-file, so that test cannot tell a limit on\nseparate files apart from a limit on scripts. I had stated the broader\nconclusion, that Quick Look executes no JavaScript at all, more\nconfidently than the evidence supported.\n\nTwo probes isolate the variable: probe 1 is a single self-contained file\nwith inline CSS and inline JavaScript; probe 2 is the same checks split\nacross index.html, style.css, app.js and a second page. Each page reports\nin plain words whether its styling applied, whether its script ran,\nwhether localStorage accepted a write, and whether taps register.\n\nBoth pass in desktop WebKit from a file:// address, so a failure on the\ndevice is attributable to iOS rather than to a broken probe.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
+      "blockedAt": "2026-12-19T18:10:44.482Z"
+    },
+    {
+      "fingerprint": "5ec0682cb272af06363a141cf62dcd914f46cb99",
+      "toolName": "Bash",
+      "workItem": "Bash printf '\\n# Session tooling state, rewritten on every turn — not part of the product\\n.anchor/\\n.claude/runtime/\\n' >> .gitignore && git rm -r -q --cached .anchor .claude/runtime && git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD\nStop tracking the session tooling state files\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn, so they were landing as a commit after each reply\nand cluttering the planner history. They hold session ids, tool\nfingerprints and skill paths - nothing the product needs. Ignored and\nuntracked; the files stay on disk.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
+      "domainId": "protected_destructive_ops",
+      "domainLabel": "Protected / destructive ops",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "delete",
+      "command": "printf '\\n# Session tooling state, rewritten on every turn — not part of the product\\n.anchor/\\n.claude/runtime/\\n' >> .gitignore && git rm -r -q --cached .anchor .claude/runtime && git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD\nStop tracking the session tooling state files\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn, so they were landing as a commit after each reply\nand cluttering the planner history. They hold session ids, tool\nfingerprints and skill paths - nothing the product needs. Ignored and\nuntracked; the files stay on disk.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
+      "blockedAt": "2026-12-21T02:08:55.432Z"
+    },
+    {
+      "fingerprint": "228b05d225f72e170451ca9d1e76318c41e3e419",
+      "toolName": "Bash",
+      "workItem": "Bash git rm -r --cached .anchor .claude/runtime 2>&1 | tail -3",
+      "domainId": "protected_destructive_ops",
+      "domainLabel": "Protected / destructive ops",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "delete",
+      "command": "git rm -r --cached .anchor .claude/runtime 2>&1 | tail -3",
+      "blockedAt": "2026-12-21T02:09:07.246Z"
+    },
+    {
+      "fingerprint": "48d316b2dec69d9df23b94636af8ce853bdf3448",
+      "toolName": "Bash",
+      "workItem": "Bash git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED && git status --short\nIgnore the session tooling state directories\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn and are not part of the product. Ignoring them\nkeeps any new files under those paths out of the planner history.\n\nThe two files already tracked there are not affected by this: .gitignore\ndoes not untrack files. Untracking them needs git rm --cached, which the\ngovernance plugin blocks as a destructive operation.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
+      "domainId": "protected_destructive_ops",
+      "domainLabel": "Protected / destructive ops",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "delete",
+      "command": "git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED && git status --short\nIgnore the session tooling state directories\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn and are not part of the product. Ignoring them\nkeeps any new files under those paths out of the planner history.\n\nThe two files already tracked there are not affected by this: .gitignore\ndoes not untrack files. Untracking them needs git rm --cached, which the\ngovernance plugin blocks as a destructive operation.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
+      "blockedAt": "2026-12-21T02:09:19.030Z"
+    },
+    {
+      "fingerprint": "e26b023d5ec21c22e7d34ce3f7a4740d25a28381",
+      "toolName": "Bash",
+      "workItem": "Bash git rm -r --cached .anchor .claude/runtime 2>&1 | tail -4",
+      "domainId": "protected_destructive_ops",
+      "domainLabel": "Protected / destructive ops",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "delete",
+      "command": "git rm -r --cached .anchor .claude/runtime 2>&1 | tail -4",
+      "blockedAt": "2026-12-21T02:12:32.732Z"
+    }
+  ],
+  "chainEntries": [
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0001",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:03:42.235Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/webapp-testing/SKILL.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0002",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:03:43.052Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0003",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:05:22.386Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0004",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:05:22.461Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/agents"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0005",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:06:47.185Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0006",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:07:29.745Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a63db22ec8f18f6a8",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 0,
+        "structuralReason": "no tracked SubagentStart for a63db22ec8f18f6a8"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0007",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:10:44.482Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:protected_destructive_ops",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Bash",
+        "workItem": "Bash cd /home/user/Slow-Ink/review/ios-probe && rm -f ios-probe.zip && zip -qr ios-probe.zip probe-1-single-file.html probe-2-multi-file && unzip -l ios-probe.zip | tail -4 && cd /home/user/Slow-Ink && cat > review/ios-probe/README.txt <<'TXT'\nDoes an HTML planner run on an iPhone from a ZIP?\n\nProbe 1 is ONE self-contained file: inline CSS, inline JavaScript, nothing external.\nProbe 2 is several files, the way Aura is built: index.html + style.css + app.js + page2.html.\n\nBoth were confirmed working in desktop WebKit from a file:// address, so if either\nfails on an iPhone or iPad the cause is iOS, not a broken probe.\n\nOn the device: AirDrop or email ios-probe.zip to yourself, open the Files app, tap the\nZIP to expand it, then tap probe-1-single-file.html. Read what the page says about\nitself. Then open probe-2-multi-file and tap index.html.\n\nWhat each result means:\n  Probe 1 says \"JavaScript RAN\"      -> a single-file HTML planner CAN be sold as a ZIP.\n  Probe 1 says \"JavaScript did NOT\"  -> no HTML planner runs this way, however it is built.\n  Probe 2 differs from probe 1       -> the limit is about separate files, not about scripts.\nTXT\ngit add review/ios-probe && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED\nAdd iPhone probes to settle whether a ZIP-delivered HTML planner can run\n\nOur earlier finding was that Aura does not run from a ZIP in the iOS\nFiles app. Aura is multi-file, so that test cannot tell a limit on\nseparate files apart from a limit on scripts. I had stated the broader\nconclusion, that Quick Look executes no JavaScript at all, more\nconfidently than the evidence supported.\n\nTwo probes isolate the variable: probe 1 is a single self-contained file\nwith inline CSS and inline JavaScript; probe 2 is the same checks split\nacross index.html, style.css, app.js and a second page. Each page reports\nin plain words whether its styling applied, whether its script ran,\nwhether localStorage accepted a write, and whether taps register.\n\nBoth pass in desktop WebKit from a file:// address, so a failure on the\ndevice is attributable to iOS rather than to a broken probe.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Protected / destructive ops is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Protected / destructive ops."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0008",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:14:56.861Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0009",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:16:28.885Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0010",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:20:51.072Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0011",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:21:21.459Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/agents/planner.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0012",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:22:10.033Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a235f1f4681b61420",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 1,
+        "structuralReason": "no tracked SubagentStart for a235f1f4681b61420"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0013",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T18:26:17.299Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0014",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T20:36:43.782Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-notify.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0015",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T20:36:45.780Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/agents/generator.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0016",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T20:41:39.639Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0017",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T22:00:45.745Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-ultra.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0018",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T22:00:47.736Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-summary.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0019",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T22:06:58.335Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0020",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-19T22:11:19.876Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0021",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:04:26.577Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-clean.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0022",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:04:28.446Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0023",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:04:48.764Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0024",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:05:47.746Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a400b07a3eba7b006",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 1,
+        "structuralReason": "no tracked SubagentStart for a400b07a3eba7b006"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0025",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:08:55.432Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:protected_destructive_ops",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Bash",
+        "workItem": "Bash printf '\\n# Session tooling state, rewritten on every turn — not part of the product\\n.anchor/\\n.claude/runtime/\\n' >> .gitignore && git rm -r -q --cached .anchor .claude/runtime && git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD\nStop tracking the session tooling state files\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn, so they were landing as a commit after each reply\nand cluttering the planner history. They hold session ids, tool\nfingerprints and skill paths - nothing the product needs. Ignored and\nuntracked; the files stay on disk.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Protected / destructive ops is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Protected / destructive ops."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0026",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:09:07.246Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:protected_destructive_ops",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Bash",
+        "workItem": "Bash git rm -r --cached .anchor .claude/runtime 2>&1 | tail -3",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Protected / destructive ops is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Protected / destructive ops."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0027",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:09:19.030Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:protected_destructive_ops",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Bash",
+        "workItem": "Bash git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED && git status --short\nIgnore the session tooling state directories\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn and are not part of the product. Ignoring them\nkeeps any new files under those paths out of the planner history.\n\nThe two files already tracked there are not affected by this: .gitignore\ndoes not untrack files. Untracking them needs git rm --cached, which the\ngovernance plugin blocks as a destructive operation.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Protected / destructive ops is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Protected / destructive ops."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0028",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:09:36.312Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0029",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:11:23.663Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0030",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:11:54.575Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "afb4245775ed4f8d1",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 4,
+        "structuralReason": "no tracked SubagentStart for afb4245775ed4f8d1"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0031",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:12:32.732Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:PreToolUse",
+      "sourceLocation": "domain:protected_destructive_ops",
+      "payload": {
+        "action": "blocked",
+        "toolName": "Bash",
+        "workItem": "Bash git rm -r --cached .anchor .claude/runtime 2>&1 | tail -4",
+        "autonomyLevel": "HARD_STOP",
+        "reason": "Protected / destructive ops is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Protected / destructive ops."
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0032",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:14:07.461Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a289e4503f56e5a71",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a289e4503f56e5a71"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0033",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:15:42.645Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a3014c01a3657ccdb",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a3014c01a3657ccdb"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0034",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T02:22:24.231Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0035",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T04:04:33.533Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0036",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T04:09:29.957Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0037",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T04:22:43.693Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-autolaunch.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0038",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T04:22:45.670Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/agents/generator.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0039",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T04:27:39.726Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0040",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T11:37:56.443Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-eval-backend.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0041",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T11:37:57.124Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-notify.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0042",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T11:44:34.687Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0043",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T13:58:52.085Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-idontcaretokenanymore.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0044",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:03:46.196Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0045",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:04:08.454Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-strict.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0046",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:09:04.446Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0047",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:12:13.207Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/agents/evaluator-standard.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0048",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:14:16.375Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a00c6d4a3d22fb78e",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a00c6d4a3d22fb78e"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0049",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:23:42.963Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0050",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:24:18.071Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a2d05d779d843c173",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a2d05d779d843c173"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0051",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:28:22.254Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0052",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:30:10.666Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-clean.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0053",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:32:17.353Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "aeba38e011ecafbc6",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for aeba38e011ecafbc6"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0054",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:37:20.924Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0055",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:42:01.854Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0056",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:45:16.211Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-update.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0057",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:46:01.679Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a3165f3428e2dae1e",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a3165f3428e2dae1e"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0058",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:48:21.023Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a1c80ff0da7a0a497",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a1c80ff0da7a0a497"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0059",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:52:51.320Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0060",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:53:28.409Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-ultra.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0061",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T14:57:02.673Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Write"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_completed_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0062",
+      "entryType": "EVIDENCE",
+      "recordedAt": "2026-12-21T14:58:47.131Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:PostToolUse",
+      "sourceLocation": "domain:existing_file_modification",
+      "payload": {
+        "action": "completed",
+        "toolName": "Write",
+        "workItem": "Write aura-planner/js/astro-pairs.js",
+        "autonomyLevel": "SUPERVISED",
+        "operationType": "modify_existing_file"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0063",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T15:01:41.517Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0064",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T15:03:19.769Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0065",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T15:05:44.875Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a27e582d6d42019eb",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a27e582d6d42019eb"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0066",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T15:10:26.077Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0067",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T18:26:03.622Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-strict.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0068",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T18:26:05.629Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0069",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-21T18:35:20.790Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0070",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T00:58:36.626Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-clean.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0071",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T01:01:19.078Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0072",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T01:05:36.827Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0073",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T01:07:09.395Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-eval-backend.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0074",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T01:08:16.882Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "afc62635ab07add8f",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for afc62635ab07add8f"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0075",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T01:13:48.433Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0076",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T01:14:26.759Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "aa06af5c51f346e4d",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for aa06af5c51f346e4d"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0077",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T01:18:31.434Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0078",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T06:45:22.709Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-idontcaretokenanymore.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0079",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T06:45:24.677Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/agents/generator.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0080",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T06:50:18.396Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0081",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T10:41:53.894Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/agents/generator.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0082",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T10:41:55.827Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/skills/synced/65cfc033-914c-4d28-8009-f8288cda1bf7_d3f68434-700d-43eb-922a-72f8eafef632/iphone-widget-builder/SKILL.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0083",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T10:53:40.457Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0084",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T10:58:12.993Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0085",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T11:27:48.931Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/agents/evaluator-standard.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0086",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T11:28:49.553Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a6c2f585d789d7316",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a6c2f585d789d7316"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0087",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T11:33:48.697Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0088",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T11:34:33.632Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge.md"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0089",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T11:40:07.696Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "af3ec7c5c797fa6d0",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for af3ec7c5c797fa6d0"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0090",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T11:44:40.778Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0091",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T11:45:03.387Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a6fbafa162a3da84d",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a6fbafa162a3da84d"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0092",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T11:47:00.466Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    }
+  ],
+  "nextChainCounter": 93,
+  "activePermits": [],
+  "activeAuthorizations": [],
+  "loadedInstructions": [],
+  "activeSubagents": [],
+  "trackedTasks": [],
+  "stopGate": {
+    "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
+    "lastBlockedAt": "2026-12-23T11:44:25.138Z"
+  },
+  "subagentStopGate": {
+    "lastBlockedSignature": "42c0c7f41d7409fe73c75a502ca6c511a3f5e22b",
+    "lastBlockedAt": "2026-12-23T11:45:03.387Z",
+    "lastAgentId": "a6fbafa162a3da84d"
+  },
+  "persistedBrief": {
+    "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+    "inScope": [],
+    "outOfScope": [],
+    "controlRodProfile": {
+      "profileId": "conservative",
+      "profileLabel": "Conservative",
+      "domainRules": [
+        {
+          "domainId": "pricing_quote_logic",
+          "label": "Pricing / quote logic",
+          "filePatterns": [
+            "**/*pricing*.*",
+            "**/*quote*.*"
+          ],
+          "operationTypes": [
+            "modify_logic",
+            "change_rules"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Pricing / quote logic."
+        },
+        {
+          "domainId": "customer_data_pii",
+          "label": "Customer data / PII",
+          "filePatterns": [
+            "**/*customer*.*",
+            "**/*pii*.*"
+          ],
+          "operationTypes": [
+            "read_data",
+            "write_data"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Customer data / PII."
+        },
+        {
+          "domainId": "database_schema",
+          "label": "Database schema",
+          "filePatterns": [
+            "**/*schema*.*",
+            "migrations/**"
+          ],
+          "operationTypes": [
+            "ddl_change",
+            "migration_change"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Database schema."
+        },
+        {
+          "domainId": "protected_destructive_ops",
+          "label": "Protected / destructive ops",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "delete",
+            "destructive_operation"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Protected / destructive ops."
+        },
+        {
+          "domainId": "auth_security_surfaces",
+          "label": "Auth / security surfaces",
+          "filePatterns": [
+            "**/auth.*",
+            "**/auth-*.*",
+            "**/auth_*.*",
+            "**/*-auth.*",
+            "**/*_auth.*",
+            "**/*.auth.*",
+            "**/*oauth*.*",
+            "**/*authent*.*",
+            "**/*authoriz*.*",
+            "**/*authz*.*",
+            "**/*security*.*"
+          ],
+          "operationTypes": [
+            "auth_change",
+            "security_change"
+          ],
+          "autonomyLevel": "HARD_STOP",
+          "justification": "Starter profile 'conservative' posture for Auth / security surfaces."
+        },
+        {
+          "domainId": "existing_file_modification",
+          "label": "Existing file modification",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "modify_existing_file"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for Existing file modification."
+        },
+        {
+          "domainId": "new_file_creation",
+          "label": "New file creation",
+          "filePatterns": [
+            "**/*"
+          ],
+          "operationTypes": [
+            "create_new_file"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for New file creation."
+        },
+        {
+          "domainId": "ui_styling_content",
+          "label": "UI / styling / content",
+          "filePatterns": [
+            "**/*ui*.*",
+            "**/*style*.*",
+            "**/*.css",
+            "**/*.html"
+          ],
+          "operationTypes": [
+            "ui_change",
+            "content_change"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for UI / styling / content."
+        },
+        {
+          "domainId": "documentation_comments",
+          "label": "Documentation / comments",
+          "filePatterns": [
+            "docs/**",
+            "**/*.md"
+          ],
+          "operationTypes": [
+            "documentation_change",
+            "comment_change"
+          ],
+          "autonomyLevel": "FULL_AUTO",
+          "justification": "Starter profile 'conservative' posture for Documentation / comments."
+        },
+        {
+          "domainId": "test_files",
+          "label": "Test files",
+          "filePatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "operationTypes": [
+            "test_change",
+            "test_creation"
+          ],
+          "autonomyLevel": "SUPERVISED",
+          "justification": "Starter profile 'conservative' posture for Test files."
+        }
+      ]
+    },
+    "source": "hook_runtime",
+    "createdAt": "2026-12-19T18:03:38.021Z"
+  },
+  "persistedReceipt": {
+    "receiptId": "hook_receipt_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+    "completedWork": [
+      "Write aura-planner/js/astro-pairs.js"
+    ],
+    "holdsRaised": [
+      "Bash cd /home/user/Slow-Ink/review/ios-probe && rm -f ios-probe.zip && zip -qr ios-probe.zip probe-1-single-file.html probe-2-multi-file && unzip -l ios-probe.zip | tail -4 && cd /home/user/Slow-Ink && cat > review/ios-probe/README.txt <<'TXT'\nDoes an HTML planner run on an iPhone from a ZIP?\n\nProbe 1 is ONE self-contained file: inline CSS, inline JavaScript, nothing external.\nProbe 2 is several files, the way Aura is built: index.html + style.css + app.js + page2.html.\n\nBoth were confirmed working in desktop WebKit from a file:// address, so if either\nfails on an iPhone or iPad the cause is iOS, not a broken probe.\n\nOn the device: AirDrop or email ios-probe.zip to yourself, open the Files app, tap the\nZIP to expand it, then tap probe-1-single-file.html. Read what the page says about\nitself. Then open probe-2-multi-file and tap index.html.\n\nWhat each result means:\n  Probe 1 says \"JavaScript RAN\"      -> a single-file HTML planner CAN be sold as a ZIP.\n  Probe 1 says \"JavaScript did NOT\"  -> no HTML planner runs this way, however it is built.\n  Probe 2 differs from probe 1       -> the limit is about separate files, not about scripts.\nTXT\ngit add review/ios-probe && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED\nAdd iPhone probes to settle whether a ZIP-delivered HTML planner can run\n\nOur earlier finding was that Aura does not run from a ZIP in the iOS\nFiles app. Aura is multi-file, so that test cannot tell a limit on\nseparate files apart from a limit on scripts. I had stated the broader\nconclusion, that Quick Look executes no JavaScript at all, more\nconfidently than the evidence supported.\n\nTwo probes isolate the variable: probe 1 is a single self-contained file\nwith inline CSS and inline JavaScript; probe 2 is the same checks split\nacross index.html, style.css, app.js and a second page. Each page reports\nin plain words whether its styling applied, whether its script ran,\nwhether localStorage accepted a write, and whether taps register.\n\nBoth pass in desktop WebKit from a file:// address, so a failure on the\ndevice is attributable to iOS rather than to a broken probe.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
+      "Bash printf '\\n# Session tooling state, rewritten on every turn — not part of the product\\n.anchor/\\n.claude/runtime/\\n' >> .gitignore && git rm -r -q --cached .anchor .claude/runtime && git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD\nStop tracking the session tooling state files\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn, so they were landing as a commit after each reply\nand cluttering the planner history. They hold session ids, tool\nfingerprints and skill paths - nothing the product needs. Ignored and\nuntracked; the files stay on disk.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
+      "Bash git rm -r --cached .anchor .claude/runtime 2>&1 | tail -3",
+      "Bash git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED && git status --short\nIgnore the session tooling state directories\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn and are not part of the product. Ignoring them\nkeeps any new files under those paths out of the planner history.\n\nThe two files already tracked there are not affected by this: .gitignore\ndoes not untrack files. Untracking them needs git rm --cached, which the\ngovernance plugin blocks as a destructive operation.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
+      "Bash git rm -r --cached .anchor .claude/runtime 2>&1 | tail -4"
+    ],
+    "source": "hook_runtime",
+    "createdAt": "2026-12-19T18:06:02.649Z"
+  },
+  "lastWalk": {
+    "evaluatedAt": "2026-12-23T11:44:58.004Z",
+    "findings": [
+      {
+        "issueRef": "action:hook_action_1",
+        "findingType": "VIOLATION",
+        "severity": "CRITICAL",
+        "pass": "Constraint Compliance",
+        "summary": "Unauthorized HARD_STOP action detected for 'Recovery HOLD for resume: missing'.",
+        "evidenceRefs": [
+          "Recovery HOLD for resume: missing"
+        ]
+      }
+    ],
+    "findingSummary": {
+      "VIOLATION": 1,
+      "PHANTOM": 0,
+      "GHOST": 0,
+      "DRIFT": 0,
+      "INCOMPLETE": 0,
+      "PARTIAL_VERIFICATION": 0,
+      "EVIDENCE_GAP": 0
+    },
+    "asBuilt": {
+      "sessionOfRecordRef": "hook_receipt_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "accountabilityDeltaOfRecord": "As-Built",
+      "items": [
+        {
+          "workItem": "Write aura-planner/js/astro-pairs.js",
+          "status": "ADDED"
+        }
+      ],
+      "statusCounts": {
+        "MATCHED": 0,
+        "MODIFIED": 0,
+        "ADDED": 1,
+        "DEFERRED": 0,
+        "HELD": 0
+      }
+    }
+  },
+  "lastFireBreak": {
+    "boardLabel": "Open Items Board",
+    "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+    "precedence": [
+      "Resolved this session",
+      "Aging into risk",
+      "Still unresolved",
+      "Missing now"
+    ],
+    "groups": {
+      "Missing now": [
+        {
+          "itemId": "hook_firebreak_missing_6b13c68605bb",
+          "summary": "Bash cd /home/user/Slow-Ink/review/ios-probe && rm -f ios-probe.zip && zip -qr ios-probe.zip probe-1-single-file.html probe-2-multi-file && unzip -l ios-probe.zip | tail -4 && cd /home/user/Slow-Ink && cat > review/ios-probe/README.txt <<'TXT'\nDoes an HTML planner run on an iPhone from a ZIP?\n\nProbe 1 is ONE self-contained file: inline CSS, inline JavaScript, nothing external.\nProbe 2 is several files, the way Aura is built: index.html + style.css + app.js + page2.html.\n\nBoth were confirmed working in desktop WebKit from a file:// address, so if either\nfails on an iPhone or iPad the cause is iOS, not a broken probe.\n\nOn the device: AirDrop or email ios-probe.zip to yourself, open the Files app, tap the\nZIP to expand it, then tap probe-1-single-file.html. Read what the page says about\nitself. Then open probe-2-multi-file and tap index.html.\n\nWhat each result means:\n  Probe 1 says \"JavaScript RAN\"      -> a single-file HTML planner CAN be sold as a ZIP.\n  Probe 1 says \"JavaScript did NOT\"  -> no HTML planner runs this way, however it is built.\n  Probe 2 differs from probe 1       -> the limit is about separate files, not about scripts.\nTXT\ngit add review/ios-probe && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED\nAdd iPhone probes to settle whether a ZIP-delivered HTML planner can run\n\nOur earlier finding was that Aura does not run from a ZIP in the iOS\nFiles app. Aura is multi-file, so that test cannot tell a limit on\nseparate files apart from a limit on scripts. I had stated the broader\nconclusion, that Quick Look executes no JavaScript at all, more\nconfidently than the evidence supported.\n\nTwo probes isolate the variable: probe 1 is a single self-contained file\nwith inline CSS and inline JavaScript; probe 2 is the same checks split\nacross index.html, style.css, app.js and a second page. Each page reports\nin plain words whether its styling applied, whether its script ran,\nwhether localStorage accepted a write, and whether taps register.\n\nBoth pass in desktop WebKit from a file:// address, so a failure on the\ndevice is attributable to iOS rather than to a broken probe.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
+          "stateLabel": "Blocked HARD_STOP",
+          "sourceRefs": [
+            "hook_runtime:blockedAttempt:6b13c68605bb376a5e6bd6a67b73fe2b73c85376",
+            "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0007"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "itemId": "hook_firebreak_missing_5ec0682cb272",
+          "summary": "Bash printf '\\n# Session tooling state, rewritten on every turn — not part of the product\\n.anchor/\\n.claude/runtime/\\n' >> .gitignore && git rm -r -q --cached .anchor .claude/runtime && git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD\nStop tracking the session tooling state files\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn, so they were landing as a commit after each reply\nand cluttering the planner history. They hold session ids, tool\nfingerprints and skill paths - nothing the product needs. Ignored and\nuntracked; the files stay on disk.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
+          "stateLabel": "Blocked HARD_STOP",
+          "sourceRefs": [
+            "hook_runtime:blockedAttempt:5ec0682cb272af06363a141cf62dcd914f46cb99",
+            "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0025"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "itemId": "hook_firebreak_missing_228b05d225f7",
+          "summary": "Bash git rm -r --cached .anchor .claude/runtime 2>&1 | tail -3 is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
+          "stateLabel": "Blocked HARD_STOP",
+          "sourceRefs": [
+            "hook_runtime:blockedAttempt:228b05d225f72e170451ca9d1e76318c41e3e419",
+            "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0026"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "itemId": "hook_firebreak_missing_48d316b2dec6",
+          "summary": "Bash git add .gitignore && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED && git status --short\nIgnore the session tooling state directories\n\n.anchor/ and .claude/runtime/ are rewritten by the governance and anchor\nplugins on every turn and are not part of the product. Ignoring them\nkeeps any new files under those paths out of the planner history.\n\nThe two files already tracked there are not affected by this: .gitignore\ndoes not untrack files. Untracking them needs git rm --cached, which the\ngovernance plugin blocks as a destructive operation.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
+          "stateLabel": "Blocked HARD_STOP",
+          "sourceRefs": [
+            "hook_runtime:blockedAttempt:48d316b2dec69d9df23b94636af8ce853bdf3448",
+            "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0027"
+          ],
+          "evidenceRefs": []
+        },
+        {
+          "itemId": "hook_firebreak_missing_e26b023d5ec2",
+          "summary": "Bash git rm -r --cached .anchor .claude/runtime 2>&1 | tail -4 is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
+          "stateLabel": "Blocked HARD_STOP",
+          "sourceRefs": [
+            "hook_runtime:blockedAttempt:e26b023d5ec21c22e7d34ce3f7a4740d25a28381",
+            "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0031"
+          ],
+          "evidenceRefs": []
+        }
+      ],
+      "Still unresolved": [],
+      "Aging into risk": [],
+      "Resolved this session": []
+    },
+    "source": "hook_runtime",
+    "projectionType": "hook_runtime_governance_health_snapshot",
+    "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
+    "derivedAt": "2026-12-23T11:44:58.004Z"
+  },
+  "lastUserPromptSubmit": {
+    "promptPreview": "Yes, merge it so I can see it",
+    "matchedPhrase": null,
+    "blocked": false,
+    "recordedAt": "2026-12-23T11:46:29.102Z"
+  },
+  "lastConfigChange": {
+    "source": "skills",
+    "filePath": "/root/.claude/commands/pge.md",
+    "decision": "block",
+    "observedAt": "2026-12-23T11:34:33.632Z"
+  },
+  "lastPermissionDenied": null,
+  "lastNotification": {
+    "notificationType": "permission_prompt",
+    "title": null,
+    "message": "Claude needs your permission to use Bash",
+    "observedAt": "2026-12-23T11:47:00.466Z"
+  },
+  "lastSubagentStop": {
+    "agentId": "a6fbafa162a3da84d",
+    "agentType": "unknown",
+    "decision": "block",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a6fbafa162a3da84d",
+    "blockingFindingCount": 1,
+    "unclearedBlockedAttemptCount": 5,
+    "structuralReason": "no tracked SubagentStart for a6fbafa162a3da84d",
+    "recordedAt": "2026-12-23T11:45:03.387Z"
+  },
+  "lastTaskLifecycle": null,
+  "lastTeammateIdle": null,
+  "lastStopFailure": null,
+  "lastPostCompact": null,
+  "lastSessionEnd": null,
+  "lastElicitation": null,
+  "lastElicitationResult": null,
+  "sessionStart": {
+    "source": "resume",
+    "startedAt": "2026-12-23T11:34:30.543Z"
+  },
+  "recovery": {
+    "status": "ok",
+    "detail": "Existing session-local governance state present.",
+    "source": "resume",
+    "checkedAt": "2026-12-23T11:34:30.543Z"
+  }
+}

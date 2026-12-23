@@ -1,3 +1,7 @@
 dist/
 node_modules/
 .DS_Store
+
+# Session tooling state, rewritten on every turn - not part of the product
+.anchor/
+.claude/runtime/
