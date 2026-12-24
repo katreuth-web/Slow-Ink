@@ -412,6 +412,18 @@
       "approvalState": "config_change_blocked",
       "firstObservedAt": "2026-12-23T11:34:33.632Z",
       "lastObservedAt": "2026-12-23T11:34:33.632Z"
+    },
+    {
+      "fingerprint": "25a98890fb99858ffa48814adf667c29353ff7b8",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-strict.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-24T00:54:22.804Z",
+      "lastObservedAt": "2026-12-24T00:54:22.804Z"
     }
   ],
   "blockedAttempts": [
@@ -1931,9 +1943,55 @@
         "message": "Claude needs your permission to use Bash"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0093",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T11:47:18.017Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0094",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-23T11:51:30.559Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0095",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-24T00:54:22.804Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-strict.md"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 93,
+  "nextChainCounter": 96,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -1941,12 +1999,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-23T11:44:25.138Z"
+    "lastBlockedAt": "2026-12-24T00:55:39.785Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "42c0c7f41d7409fe73c75a502ca6c511a3f5e22b",
-    "lastBlockedAt": "2026-12-23T11:45:03.387Z",
-    "lastAgentId": "a6fbafa162a3da84d"
+    "lastBlockedSignature": null,
+    "lastBlockedAt": null,
+    "lastAgentId": null
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -2124,7 +2182,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-23T11:44:58.004Z",
+    "evaluatedAt": "2026-12-24T00:55:39.785Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -2233,37 +2291,18 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-23T11:44:58.004Z"
+    "derivedAt": "2026-12-24T00:55:39.785Z"
   },
-  "lastUserPromptSubmit": {
-    "promptPreview": "Yes, merge it so I can see it",
-    "matchedPhrase": null,
-    "blocked": false,
-    "recordedAt": "2026-12-23T11:46:29.102Z"
-  },
+  "lastUserPromptSubmit": null,
   "lastConfigChange": {
     "source": "skills",
-    "filePath": "/root/.claude/commands/pge.md",
+    "filePath": "/root/.claude/commands/pge-strict.md",
     "decision": "block",
-    "observedAt": "2026-12-23T11:34:33.632Z"
+    "observedAt": "2026-12-24T00:54:22.804Z"
   },
   "lastPermissionDenied": null,
-  "lastNotification": {
-    "notificationType": "permission_prompt",
-    "title": null,
-    "message": "Claude needs your permission to use Bash",
-    "observedAt": "2026-12-23T11:47:00.466Z"
-  },
-  "lastSubagentStop": {
-    "agentId": "a6fbafa162a3da84d",
-    "agentType": "unknown",
-    "decision": "block",
-    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a6fbafa162a3da84d",
-    "blockingFindingCount": 1,
-    "unclearedBlockedAttemptCount": 5,
-    "structuralReason": "no tracked SubagentStart for a6fbafa162a3da84d",
-    "recordedAt": "2026-12-23T11:45:03.387Z"
-  },
+  "lastNotification": null,
+  "lastSubagentStop": null,
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
   "lastStopFailure": null,
@@ -2273,12 +2312,12 @@
   "lastElicitationResult": null,
   "sessionStart": {
     "source": "resume",
-    "startedAt": "2026-12-23T11:34:30.543Z"
+    "startedAt": "2026-12-24T00:54:19.572Z"
   },
   "recovery": {
     "status": "ok",
     "detail": "Existing session-local governance state present.",
     "source": "resume",
-    "checkedAt": "2026-12-23T11:34:30.543Z"
+    "checkedAt": "2026-12-24T00:54:19.572Z"
   }
 }
