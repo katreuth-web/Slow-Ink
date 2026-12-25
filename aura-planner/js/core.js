@@ -89,6 +89,7 @@
       actions: [],
       scripts: [],
       viz: { sessions: [], sound: true, minutes: 5 },
+      audio: { layers: { rain: 0.55, ocean: 0.45, wind: 0.35, drone: 0.2, binaural: 0.15 }, baseHz: 200, beatHz: 6 },
       affirm: { favs: [], custom: [], counts: {}, cat: "all" },
       rituals: { tab: "369", r369: { text: "" }, r555: { text: "", start: "", days: {} }, signs: [], moon: {}, jar: [] },
       notebook: {
@@ -642,7 +643,7 @@
     { id: "home", label: "Home", icon: "home", items: [["home", "Home"]] },
     { id: "plan", label: "Planner", icon: "calendar", items: [["year", "Year"], ["month", "Month"], ["week", "Week"], ["day", "Daily Practice"]] },
     { id: "manifest", label: "Manifest", icon: "sparkle", items: [["manifest", "My Manifestations"], ["actions", "Inspired Actions"], ["script", "Scripting"], ["beliefs", "Reframe Beliefs"], ["visualize", "Visualize"], ["affirm", "Affirmations"], ["rituals", "Rituals & Moon"]] },
-    { id: "align", label: "Align", icon: "compass", items: [["wheel", "Level 10 Life"], ["ikigai", "Ikigai"], ["dream", "Dream Life Script"], ["birth", "Birth Chart"], ["selfcare", "Self-Care Wheel"], ["vision", "Vision Board"], ["mindmap", "Dream Map"], ["habits", "Habits"]] },
+    { id: "align", label: "Align", icon: "compass", items: [["wheel", "Level 10 Life"], ["ikigai", "Ikigai"], ["dream", "Dream Life Script"], ["birth", "Birth Chart"], ["selfcare", "Self-Care Wheel"], ["vision", "Vision Board"], ["mindmap", "Dream Map"], ["habits", "Habits"], ["sound", "Sound Studio"]] },
     { id: "notes", label: "Notebook", icon: "notebook", items: [["notebook", "Notebook"]] },
     { id: "ai", label: "Insights", icon: "eye", items: [["coach", "Pattern Insights"], ["synth", "Thought Sorter"]] }
   ];
