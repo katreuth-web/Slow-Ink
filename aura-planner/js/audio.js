@@ -131,6 +131,7 @@
     A.save();
   }
   A.views.sound = function () {
+    A.cleanup = stopAll;
     var st = settings();
     var cards = LAYERS.map(function (layer) {
       var val = Math.round((Number(st.layers[layer.id]) || 0) * 100);
