@@ -179,6 +179,11 @@
       out.dream.grateful = str(raw.dream.grateful, 4000); out.dream.paragraph = str(raw.dream.paragraph, 8000);
     }
     if (isObj(raw.viz)) out.viz = { sessions: arr(raw.viz.sessions, 400).filter(isObj).map(function (s) { return { date: dkey(s.date), mins: Math.round(num(s.mins, 1, 180, 5)), manifestId: ID.test(s.manifestId) ? s.manifestId : "", note: str(s.note, 400) }; }), sound: raw.viz.sound !== false, minutes: [3, 5, 10].indexOf(raw.viz.minutes) >= 0 ? raw.viz.minutes : 5, focus: ID.test(raw.viz.focus) ? raw.viz.focus : "" };
+    if (isObj(raw.audio)) {
+      var al = isObj(raw.audio.layers) ? raw.audio.layers : {}, ad = A.defaults().audio.layers;
+      out.audio = { layers: {}, baseHz: Math.round(num(raw.audio.baseHz, 100, 300, 200)), beatHz: Math.round(num(raw.audio.beatHz, 1, 12, 6)) };
+      Object.keys(ad).forEach(function (k) { out.audio.layers[k] = num(al[k], 0, 1, ad[k]); });
+    }
     if (isObj(raw.affirm)) {
       out.affirm = { favs: arr(raw.affirm.favs, 500).filter(function (x) { return ID.test(x); }), cat: str(raw.affirm.cat, 20) || "all", counts: {},
         custom: arr(raw.affirm.custom, 300).filter(isObj).map(function (c) { return { id: ID.test(c.id) ? c.id : A.uid(), text: str(c.text, 140) }; }) };
