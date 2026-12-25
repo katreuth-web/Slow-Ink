@@ -1278,3 +1278,43 @@ select.act-link {
 .hm-acts .li a { color: var(--ink); text-decoration: none; min-width: 0; font-size: 13.5px; }
 .hm-acts .li a:hover { text-decoration: underline; }
 .chip.late { background: var(--late-soft); color: var(--late); }
+
+
+/* ---------- Aura Sound Studio ---------- */
+.snd-shell { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.85fr); gap: 16px; align-items: start; }
+.snd-player, .snd-frequency { min-width: 0; }
+.snd-player-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.snd-player-head h2, .snd-frequency h2 { margin: 2px 0 5px; font-size: clamp(20px, 3vw, 26px); font-weight: 600; letter-spacing: -0.025em; }
+.snd-player-head p { margin-bottom: 0; }
+.snd-orb { width: 64px; height: 64px; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--accent-text); background: radial-gradient(circle at 35% 30%, var(--paper), var(--lav-soft) 58%, var(--pink-soft)); box-shadow: 0 0 34px rgba(var(--ac-l), .24); }
+.snd-orb svg { width: 28px; height: 28px; }
+.snd-status { margin: 18px 0 10px; padding: 9px 12px; border-radius: 12px; background: rgba(var(--w), .55); color: var(--muted); font-size: 12.5px; }
+.snd-layers { display: grid; gap: 9px; }
+.snd-layer { padding: 12px 13px 10px; border: 1px solid var(--line); border-radius: 15px; background: rgba(var(--w), .62); }
+.snd-layer-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.snd-icon { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 11px; background: var(--lav-soft); color: var(--accent-text); }
+.snd-icon svg { width: 17px; height: 17px; }
+.snd-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: 2px; }
+.snd-copy b { font-size: 13.5px; font-weight: 600; }
+.snd-copy span { color: var(--muted); font-size: 11.5px; line-height: 1.35; }
+.snd-toggle { min-width: 64px; }
+.snd-toggle.on { color: var(--accent-text); border-color: var(--lav-2); background: var(--lav-soft); }
+.snd-volume { display: grid; grid-template-columns: 48px minmax(0, 1fr) 38px; align-items: center; gap: 9px; margin: 10px 2px 0; color: var(--muted); font-size: 11.5px; }
+.snd-volume input, .snd-frequency-grid input { width: 100%; accent-color: var(--lav-2); min-width: 0; }
+.snd-volume output { text-align: right; font-variant-numeric: tabular-nums; }
+.snd-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.snd-frequency .eyebrow { margin-top: 0; }
+.snd-frequency > .small { line-height: 1.55; }
+.snd-frequency-grid { display: grid; gap: 16px; margin: 18px 0; }
+.snd-frequency-grid label { display: grid; gap: 8px; color: var(--muted); font-size: 12px; }
+.snd-frequency-grid label b { color: var(--ink); font-size: 14px; font-weight: 600; }
+@media (max-width: 760px) {
+  .snd-shell { grid-template-columns: 1fr; }
+  .snd-frequency-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+}
+@media (max-width: 420px) {
+  .snd-player-head { align-items: flex-start; }
+  .snd-orb { width: 48px; height: 48px; }
+  .snd-frequency-grid { grid-template-columns: 1fr; }
+  .snd-controls > .btn { flex: 1 1 100%; justify-content: center; }
+}
