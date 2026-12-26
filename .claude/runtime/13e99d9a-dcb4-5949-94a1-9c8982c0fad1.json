@@ -2453,7 +2453,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-26T00:29:37.673Z",
+    "evaluatedAt": "2026-12-26T00:30:14.069Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -2562,7 +2562,7 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-26T00:29:37.673Z"
+    "derivedAt": "2026-12-26T00:30:14.069Z"
   },
   "lastUserPromptSubmit": {
     "promptPreview": "I believe the aspect readings sounded good from what I saw with my own birth chart. I can investigate a bit deeper at a later date.\n\nWe are definitely going to have to focus on the final changes/addit",
