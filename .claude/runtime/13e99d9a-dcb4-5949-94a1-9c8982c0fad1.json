@@ -655,21 +655,6 @@
   "chainEntries": [
     {
       "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0052",
-      "entryType": "OPERATOR_ACTION",
-      "recordedAt": "2026-12-21T14:30:10.666Z",
-      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "sourceArtifact": "hook:ConfigChange",
-      "sourceLocation": "source:skills",
-      "payload": {
-        "action": "config_change_blocked",
-        "source": "skills",
-        "filePath": "/root/.claude/commands/pge-clean.md"
-      },
-      "linkedEntryRefs": []
-    },
-    {
-      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
       "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0053",
       "entryType": "OPERATOR_ACTION",
       "recordedAt": "2026-12-21T14:32:17.353Z",
@@ -2730,9 +2715,27 @@
         "structuralReason": "no tracked SubagentStart for a780afedaac02b3f8"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0180",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T23:00:34.762Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a7ca4382e093c54bd",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a7ca4382e093c54bd"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 180,
+  "nextChainCounter": 181,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [
@@ -2819,12 +2822,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-27T23:00:09.527Z"
+    "lastBlockedAt": "2026-12-27T23:02:24.078Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "18106c0a2cef74d91d3bacd0e59572f268cea594",
-    "lastBlockedAt": "2026-12-27T22:58:24.087Z",
-    "lastAgentId": "a780afedaac02b3f8"
+    "lastBlockedSignature": "7acbe88e5992d72f2aad884143be39e9761cfea8",
+    "lastBlockedAt": "2026-12-27T23:00:34.762Z",
+    "lastAgentId": "a7ca4382e093c54bd"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -3003,7 +3006,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-27T23:00:09.527Z",
+    "evaluatedAt": "2026-12-27T23:02:24.078Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -3111,13 +3114,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-27T23:00:09.527Z"
+    "derivedAt": "2026-12-27T23:02:24.078Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "How do I start a new session without you losing the memory from this one? Sorry, this is all new to me.",
+    "promptPreview": "When you said to open a new session on the same repo and branch, I'm not sure what you mean or how to do that.",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-27T22:59:25.112Z"
+    "recordedAt": "2026-12-27T23:01:59.506Z"
   },
   "lastConfigChange": {
     "source": "project_settings",
@@ -3133,14 +3136,14 @@
     "observedAt": "2026-12-27T22:55:17.149Z"
   },
   "lastSubagentStop": {
-    "agentId": "a780afedaac02b3f8",
+    "agentId": "a7ca4382e093c54bd",
     "agentType": "unknown",
     "decision": "block",
-    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a780afedaac02b3f8",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a7ca4382e093c54bd",
     "blockingFindingCount": 1,
     "unclearedBlockedAttemptCount": 5,
-    "structuralReason": "no tracked SubagentStart for a780afedaac02b3f8",
-    "recordedAt": "2026-12-27T22:58:24.087Z"
+    "structuralReason": "no tracked SubagentStart for a7ca4382e093c54bd",
+    "recordedAt": "2026-12-27T23:00:34.762Z"
   },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
