@@ -1,6 +1,6 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-27 22:52:04_  ·  branch: `claude/digital-planner-tech-stack-ecj5hf`
+_Updated: 2026-12-27 22:53:50_  ·  branch: `claude/digital-planner-tech-stack-ecj5hf`
 
 ## Uncommitted changes
 ```
@@ -10,13 +10,14 @@ _Updated: 2026-12-27 22:52:04_  ·  branch: `claude/digital-planner-tech-stack-e
 
 Diff stat:
 ```
- .anchor/session-state.md                           | 22 +-------
- .../13e99d9a-dcb4-5949-94a1-9c8982c0fad1.json      | 60 +++++++++++++---------
- 2 files changed, 38 insertions(+), 44 deletions(-)
+ .anchor/session-state.md                           | 22 +--------
+ .../13e99d9a-dcb4-5949-94a1-9c8982c0fad1.json      | 57 ++++++++++++----------
+ 2 files changed, 31 insertions(+), 48 deletions(-)
 ```
 
 ## Recent commits
 ```
+97661dc Update the session governance and anchor state files
 66a2ace Update the session governance and anchor state files
 9135467 Record the collapse-on-scroll tab bar behaviour
 d0bfa80 Update the session governance and anchor state files
@@ -24,7 +25,6 @@ d0bfa80 Update the session governance and anchor state files
 3fe7699 Update the session governance and anchor state files
 a5ca324 Update the session governance and anchor state files
 46a465b Update the session governance and anchor state files
-46b5c14 Update the session governance and anchor state files
 ```
 
 ## Resume
