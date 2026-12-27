@@ -1,19 +1,29 @@
 # Slow-Ink
-Language / platform: https://minapaperie-live-demo.beigecupcake128.chatgpt.site
-Market: https://demo.jpsdigitalpages.com
-Timeframe / style: https://wellkept-tools.github.io/Anxiety-Overwhelm-planner/
 
-I am actually going to be sending you about nine links in total lol
-Data source: https://demo-nv-aura-1student-planner.pages.dev
+Digital planners sold as products: **Aura** (manifestation / astrology), **Life**, **Pearl**, **Sage**.
+Owner works entirely from an iPhone — no computer at any point. Explain things in plain English.
 
-This is the one that is also named Aura. Although, I already have some replacement names picked out, so changing the name really isn't a big deal.
-Output format: https://getpapermetric.com/demo/life-planner-studio/
+## Stack
+Static HTML5. No build step, no framework, no package manager. IIFE modules on a `window.Aura`
+namespace (`A.views`, `A.card`, `A.head`, `A.esc`, `A.save`, `A.astroText`, `A.aspectText`, ...),
+plain CSS with `html[data-mode]` / `html[data-theme]` attributes (not `prefers-color-scheme`),
+localStorage for all user data. Scripts are listed in `aura-planner/index.html` and load in order.
 
-This is one of the planners that I personally feel is my biggest threat. This appears to be a good product.
+## Astronomy
+Astronomy Engine 2.1.19 (MIT, vendored at `aura-planner/vendor/astronomy.browser.min.js`) computes
+the real birth chart. Verified against JPL Horizons. Fonts are SIL OFL and served locally.
+Licences are shipped in `THIRD-PARTY-LICENSES.txt`.
 
-# AI strategy
-Use Haiku for simple tasks; Sonnet for main dev; Opus for complex arch or if Sonnet fails 2x.
-Keep context low: Grep before Read, targeted reads only.
+## Delivery
+GitHub Pages deploys from `main` via `.github/workflows/pages.yml`.
+**iOS Quick Look runs no JavaScript** — proven on-device. An interactive planner cannot be sold as a
+ZIP to iPhone buyers; it must be a hosted link. See `review/ios-probe/RESULT.txt`.
 
-# Rules
-Concise responses. No overengineering. No unrequested extras.
+## Rules
+- Develop on `claude/digital-planner-tech-stack-ecj5hf`. Merge to `main` only on explicit approval.
+- Copy promises no outcomes. Aura is a reflection and intention-setting tool (`aura-planner/README.md`).
+- All work must be 100% original. No copied code, no licensing commitments.
+- Repo is currently public — must go private before selling.
+
+## Responses
+Concise. No overengineering. No unrequested extras.
