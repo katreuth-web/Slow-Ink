@@ -496,6 +496,18 @@
       "approvalState": "config_change_blocked",
       "firstObservedAt": "2026-12-26T00:18:42.033Z",
       "lastObservedAt": "2026-12-26T00:18:42.033Z"
+    },
+    {
+      "fingerprint": "15a924c652c252d950f5e8e82002dac5d840bfc9",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=skills file=/root/.claude/commands/pge-ultra.md",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-27T19:53:33.210Z",
+      "lastObservedAt": "2026-12-27T19:53:33.210Z"
     }
   ],
   "blockedAttempts": [
@@ -2260,9 +2272,57 @@
         "message": "Claude needs your permission to use Bash"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0109",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-26T00:30:58.517Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a7ec856542b10fe3a",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a7ec856542b10fe3a"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0110",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-26T00:34:59.578Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SessionEnd",
+      "sourceLocation": "reason:other",
+      "payload": {
+        "action": "session_end",
+        "reason": "other",
+        "activeSubagentCount": 0
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0111",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T19:53:33.210Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:skills",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "skills",
+        "filePath": "/root/.claude/commands/pge-ultra.md"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 109,
+  "nextChainCounter": 112,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -2270,7 +2330,7 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-26T00:29:37.673Z"
+    "lastBlockedAt": "2026-12-27T19:57:16.218Z"
   },
   "subagentStopGate": {
     "lastBlockedSignature": null,
@@ -2453,7 +2513,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-26T00:30:14.069Z",
+    "evaluatedAt": "2026-12-27T19:57:16.218Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -2562,27 +2622,22 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-26T00:30:14.069Z"
+    "derivedAt": "2026-12-27T19:57:16.218Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "I believe the aspect readings sounded good from what I saw with my own birth chart. I can investigate a bit deeper at a later date.\n\nWe are definitely going to have to focus on the final changes/addit",
+    "promptPreview": "Actually, before I send you what I want, I'd like to send you several demo versions of competitor's planners. \n\nI need you to do one thing for me- please reserve sharing any thoughts or comments until",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-26T00:29:00.871Z"
+    "recordedAt": "2026-12-27T19:56:55.891Z"
   },
   "lastConfigChange": {
     "source": "skills",
-    "filePath": "/root/.claude/commands/pge-idontcaretokenanymore.md",
+    "filePath": "/root/.claude/commands/pge-ultra.md",
     "decision": "block",
-    "observedAt": "2026-12-26T00:18:42.033Z"
+    "observedAt": "2026-12-27T19:53:33.210Z"
   },
   "lastPermissionDenied": null,
-  "lastNotification": {
-    "notificationType": "permission_prompt",
-    "title": null,
-    "message": "Claude needs your permission to use Bash",
-    "observedAt": "2026-12-26T00:29:51.332Z"
-  },
+  "lastNotification": null,
   "lastSubagentStop": null,
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
@@ -2593,12 +2648,12 @@
   "lastElicitationResult": null,
   "sessionStart": {
     "source": "resume",
-    "startedAt": "2026-12-26T00:18:38.793Z"
+    "startedAt": "2026-12-27T19:53:28.275Z"
   },
   "recovery": {
     "status": "ok",
     "detail": "Existing session-local governance state present.",
     "source": "resume",
-    "checkedAt": "2026-12-26T00:18:38.793Z"
+    "checkedAt": "2026-12-27T19:53:28.275Z"
   }
 }
