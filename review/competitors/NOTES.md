@@ -17,6 +17,7 @@ Commentary is deliberately withheld until the owner says the set is complete.
 | 10 | Beatifly Budget Planner (Private Edition) | demo.beatifly.com | one self-contained HTML file, 2 inline style blocks | 1.97 MB | own subdomain | localStorage (8 refs) AND IndexedDB (2 refs) | not shown in demo |
 | 11 | NovaTrack Voyage travel planner | demo-travel-planner-by-novatrack.pages.dev | React + Vite build, hashed assets | 1 KB shell + 1.31 MB JS + 162 KB CSS | Cloudflare Pages | none in bundle (demo resets) | Etsy listing 4638717003 |
 | 12 | My Little Life sticker planner | try-sticker-planner.pages.dev | hand-written multi-file: index.html + app.css + demo.css + 8 separate JS files (core, p-today x3, p-misc, i18n x3, demo); redirects >=861px to desk.html | ~280 KB total | Cloudflare Pages | localStorage, A.save() called 41 times | Etsy listing 4638052867 |
+| 13 | Girly Life Planner (MANALIH) | girly-life-planner-demo.netlify.app | one self-contained HTML file, inline CSS and JS; registers a service worker only when a manifest is present, so the PAID build ships one | 200 KB | Netlify | localStorage (1 ref; demo does not save) | Etsy |
 
 ## Palette and type, as measured in the browser
 
@@ -66,11 +67,15 @@ Commentary is deliberately withheld until the owner says the set is complete.
   FR, DE, IT, PT). Separate desktop page. Demo strings: "Your changes are not saved in this demo. Install,
   backup and the other pages are in the full version." and "Liked it? Get the full version on Etsy".
   The paid version is pitched as "Install it like an app, works offline, backup included" - i.e. a PWA.
+- **13 Girly Life Planner** - analysed earlier in this session. 22 sections against Aura's 23, and the
+  closest direct overlap in the whole set: an all-in-one life planner aimed at the same buyer.
+  Positioned as "an ADHD-friendly all-in-one" by MANALIH. Demo bar: "FREE DEMO - Explore all 22 sections
+  with example data. Adding, editing and saving are unlocked in the full planner. Get it on Etsy."
 - **6 Gull** — "60 sections · 8 hubs". Bar: "browse all 60 sections. Adding & editing unlocks in the full version; nothing you tap here is saved." Mobile tabs: Dashboard, To-Do, Habit, Mood, Expense, All 60. Has a dark-mode toggle.
 
 ## Screenshots (iPhone 13 width, WebKit)
 
 d1/mina-iphone.png · d2/hub-iphone.png · d2/adhd-iphone.png · d4/aura-student-iphone.png
-· d5/papermetric-iphone.png · d6/gull-iphone.png · d7/novatrack-iphone.png · d8/holly-iphone.png · d9/landing-iphone.png · d9/template-iphone.png · d10/beatifly-iphone.png · d11/voyage-iphone.png · d12/mylittlelife-iphone.png
+· d5/papermetric-iphone.png · d6/gull-iphone.png · d7/novatrack-iphone.png · d8/holly-iphone.png · d9/landing-iphone.png · d9/template-iphone.png · d10/beatifly-iphone.png · d11/voyage-iphone.png · d12/mylittlelife-iphone.png · d13/girlylife-iphone.png
 
 Owner's own note: papermetric (5) is the one she rates as the strongest threat.
