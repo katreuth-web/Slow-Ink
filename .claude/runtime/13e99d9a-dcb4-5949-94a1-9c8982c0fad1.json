@@ -2404,9 +2404,27 @@
         "message": "Claude needs your permission to use Bash"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0117",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T20:05:28.515Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a618c915686c44015",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a618c915686c44015"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 117,
+  "nextChainCounter": 118,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -2414,12 +2432,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-27T20:04:57.756Z"
+    "lastBlockedAt": "2026-12-27T20:06:56.620Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "1a32addf3fc7a81ec776f1ea3632ddad2b41973d",
-    "lastBlockedAt": "2026-12-27T20:03:17.808Z",
-    "lastAgentId": "aae445b7933ab272a"
+    "lastBlockedSignature": "bab50b7705fe3fa215c5789293189bfc3710eee4",
+    "lastBlockedAt": "2026-12-27T20:05:28.515Z",
+    "lastAgentId": "a618c915686c44015"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -2597,7 +2615,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-27T20:04:57.756Z",
+    "evaluatedAt": "2026-12-27T20:06:56.620Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -2706,13 +2724,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-27T20:04:57.756Z"
+    "derivedAt": "2026-12-27T20:06:56.620Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "https://wellkept-tools.github.io/Anxiety-Overwhelm-planner/\n\nI am actually going to be sending you about nine links in total lol",
+    "promptPreview": "https://demo-nv-aura-1student-planner.pages.dev\n\nThis is the one that is also named Aura. Although, I already have some replacement names picked out, so changing the name really isn't a big deal.",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-27T20:04:46.005Z"
+    "recordedAt": "2026-12-27T20:06:14.255Z"
   },
   "lastConfigChange": {
     "source": "skills",
@@ -2728,14 +2746,14 @@
     "observedAt": "2026-12-27T20:05:11.404Z"
   },
   "lastSubagentStop": {
-    "agentId": "aae445b7933ab272a",
+    "agentId": "a618c915686c44015",
     "agentType": "unknown",
     "decision": "block",
-    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for aae445b7933ab272a",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a618c915686c44015",
     "blockingFindingCount": 1,
     "unclearedBlockedAttemptCount": 5,
-    "structuralReason": "no tracked SubagentStart for aae445b7933ab272a",
-    "recordedAt": "2026-12-27T20:03:17.808Z"
+    "structuralReason": "no tracked SubagentStart for a618c915686c44015",
+    "recordedAt": "2026-12-27T20:05:28.515Z"
   },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
