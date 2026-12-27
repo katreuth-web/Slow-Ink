@@ -20,16 +20,6 @@
       "Read(**/.env)",
       "Read(**/.env.*)",
       "Read(**/*.env)"
-    ],
-    "ask": [
-      "Read(**/*.png)",
-      "Read(**/*.jpg)",
-      "Read(**/*.jpeg)",
-      "Read(**/*.gif)",
-      "Read(**/*.svg)",
-      "Read(**/*.mp4)",
-      "Read(**/*.mp3)",
-      "Read(**/*.wav)"
     ]
   }
 }
