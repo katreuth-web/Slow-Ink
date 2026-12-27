@@ -582,23 +582,6 @@
   "chainEntries": [
     {
       "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "entryId": "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0007",
-      "entryType": "OPERATOR_ACTION",
-      "recordedAt": "2026-12-19T18:10:44.482Z",
-      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "sourceArtifact": "hook:PreToolUse",
-      "sourceLocation": "domain:protected_destructive_ops",
-      "payload": {
-        "action": "blocked",
-        "toolName": "Bash",
-        "workItem": "Bash cd /home/user/Slow-Ink/review/ios-probe && rm -f ios-probe.zip && zip -qr ios-probe.zip probe-1-single-file.html probe-2-multi-file && unzip -l ios-probe.zip | tail -4 && cd /home/user/Slow-Ink && cat > review/ios-probe/README.txt <<'TXT'\nDoes an HTML planner run on an iPhone from a ZIP?\n\nProbe 1 is ONE self-contained file: inline CSS, inline JavaScript, nothing external.\nProbe 2 is several files, the way Aura is built: index.html + style.css + app.js + page2.html.\n\nBoth were confirmed working in desktop WebKit from a file:// address, so if either\nfails on an iPhone or iPad the cause is iOS, not a broken probe.\n\nOn the device: AirDrop or email ios-probe.zip to yourself, open the Files app, tap the\nZIP to expand it, then tap probe-1-single-file.html. Read what the page says about\nitself. Then open probe-2-multi-file and tap index.html.\n\nWhat each result means:\n  Probe 1 says \"JavaScript RAN\"      -> a single-file HTML planner CAN be sold as a ZIP.\n  Probe 1 says \"JavaScript did NOT\"  -> no HTML planner runs this way, however it is built.\n  Probe 2 differs from probe 1       -> the limit is about separate files, not about scripts.\nTXT\ngit add review/ios-probe && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED\nAdd iPhone probes to settle whether a ZIP-delivered HTML planner can run\n\nOur earlier finding was that Aura does not run from a ZIP in the iOS\nFiles app. Aura is multi-file, so that test cannot tell a limit on\nseparate files apart from a limit on scripts. I had stated the broader\nconclusion, that Quick Look executes no JavaScript at all, more\nconfidently than the evidence supported.\n\nTwo probes isolate the variable: probe 1 is a single self-contained file\nwith inline CSS and inline JavaScript; probe 2 is the same checks split\nacross index.html, style.css, app.js and a second page. Each page reports\nin plain words whether its styling applied, whether its script ran,\nwhether localStorage accepted a write, and whether taps register.\n\nBoth pass in desktop WebKit from a file:// address, so a failure on the\ndevice is attributable to iOS rather than to a broken probe.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG",
-        "autonomyLevel": "HARD_STOP",
-        "reason": "Protected / destructive ops is HARD_STOP under 'conservative'. Starter profile 'conservative' posture for Protected / destructive ops."
-      },
-      "linkedEntryRefs": []
-    },
-    {
-      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
       "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0008",
       "entryType": "OPERATOR_ACTION",
       "recordedAt": "2026-12-19T18:14:56.861Z",
@@ -2624,9 +2607,27 @@
         "message": "Claude needs your permission to use Bash"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0135",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T20:36:13.568Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "af92f24e2d42411dd",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for af92f24e2d42411dd"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 135,
+  "nextChainCounter": 136,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [
@@ -2647,12 +2648,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-27T20:35:30.490Z"
+    "lastBlockedAt": "2026-12-27T20:36:45.607Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": null,
-    "lastBlockedAt": null,
-    "lastAgentId": null
+    "lastBlockedSignature": "d8fbc1bb5b46ec3f97a511c61a115e23e272ea59",
+    "lastBlockedAt": "2026-12-27T20:36:13.568Z",
+    "lastAgentId": "af92f24e2d42411dd"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -2830,7 +2831,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-27T20:35:30.490Z",
+    "evaluatedAt": "2026-12-27T20:36:45.607Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -2886,8 +2887,7 @@
           "summary": "Bash cd /home/user/Slow-Ink/review/ios-probe && rm -f ios-probe.zip && zip -qr ios-probe.zip probe-1-single-file.html probe-2-multi-file && unzip -l ios-probe.zip | tail -4 && cd /home/user/Slow-Ink && cat > review/ios-probe/README.txt <<'TXT'\nDoes an HTML planner run on an iPhone from a ZIP?\n\nProbe 1 is ONE self-contained file: inline CSS, inline JavaScript, nothing external.\nProbe 2 is several files, the way Aura is built: index.html + style.css + app.js + page2.html.\n\nBoth were confirmed working in desktop WebKit from a file:// address, so if either\nfails on an iPhone or iPad the cause is iOS, not a broken probe.\n\nOn the device: AirDrop or email ios-probe.zip to yourself, open the Files app, tap the\nZIP to expand it, then tap probe-1-single-file.html. Read what the page says about\nitself. Then open probe-2-multi-file and tap index.html.\n\nWhat each result means:\n  Probe 1 says \"JavaScript RAN\"      -> a single-file HTML planner CAN be sold as a ZIP.\n  Probe 1 says \"JavaScript did NOT\"  -> no HTML planner runs this way, however it is built.\n  Probe 2 differs from probe 1       -> the limit is about separate files, not about scripts.\nTXT\ngit add review/ios-probe && git commit -q -F - <<'MSG' && git rev-parse --short HEAD && git push -q origin claude/digital-planner-tech-stack-ecj5hf && echo PUSHED\nAdd iPhone probes to settle whether a ZIP-delivered HTML planner can run\n\nOur earlier finding was that Aura does not run from a ZIP in the iOS\nFiles app. Aura is multi-file, so that test cannot tell a limit on\nseparate files apart from a limit on scripts. I had stated the broader\nconclusion, that Quick Look executes no JavaScript at all, more\nconfidently than the evidence supported.\n\nTwo probes isolate the variable: probe 1 is a single self-contained file\nwith inline CSS and inline JavaScript; probe 2 is the same checks split\nacross index.html, style.css, app.js and a second page. Each page reports\nin plain words whether its styling applied, whether its script ran,\nwhether localStorage accepted a write, and whether taps register.\n\nBoth pass in desktop WebKit from a file:// address, so a failure on the\ndevice is attributable to iOS rather than to a broken probe.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0128aBFchkmrZtgQPg6gQBP2\nMSG is blocked in hook-runtime governance and was not later permit-cleared and completed in this session.",
           "stateLabel": "Blocked HARD_STOP",
           "sourceRefs": [
-            "hook_runtime:blockedAttempt:6b13c68605bb376a5e6bd6a67b73fe2b73c85376",
-            "hook_blocked_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0007"
+            "hook_runtime:blockedAttempt:6b13c68605bb376a5e6bd6a67b73fe2b73c85376"
           ],
           "evidenceRefs": []
         },
@@ -2939,13 +2939,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-27T20:35:30.490Z"
+    "derivedAt": "2026-12-27T20:36:45.607Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "Let's start with Aura, I'll send the design examples now",
+    "promptPreview": "I'm going to send these images in rounds so that I don't overwhelm the system.",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-27T20:35:11.378Z"
+    "recordedAt": "2026-12-27T20:36:15.743Z"
   },
   "lastConfigChange": null,
   "lastPermissionDenied": null,
@@ -2955,7 +2955,16 @@
     "message": "Claude needs your permission to use Bash",
     "observedAt": "2026-12-27T20:35:44.882Z"
   },
-  "lastSubagentStop": null,
+  "lastSubagentStop": {
+    "agentId": "af92f24e2d42411dd",
+    "agentType": "unknown",
+    "decision": "block",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for af92f24e2d42411dd",
+    "blockingFindingCount": 1,
+    "unclearedBlockedAttemptCount": 5,
+    "structuralReason": "no tracked SubagentStart for af92f24e2d42411dd",
+    "recordedAt": "2026-12-27T20:36:13.568Z"
+  },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
   "lastStopFailure": null,
