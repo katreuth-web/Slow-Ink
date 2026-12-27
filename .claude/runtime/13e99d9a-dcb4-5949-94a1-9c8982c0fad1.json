@@ -581,6 +581,18 @@
       "approvalState": "config_change_blocked",
       "firstObservedAt": "2026-12-27T22:46:31.287Z",
       "lastObservedAt": "2026-12-27T22:46:31.287Z"
+    },
+    {
+      "fingerprint": "fa2434f3b9097d10528cc623dc11667b544f81f4",
+      "toolName": "ConfigChange",
+      "workItem": "ConfigChange source=project_settings file=/home/user/Slow-Ink/.claude/settings.json",
+      "domainId": "auth_security_surfaces",
+      "domainLabel": "Auth / security surfaces",
+      "autonomyLevel": "HARD_STOP",
+      "operationType": "config_change",
+      "approvalState": "config_change_blocked",
+      "firstObservedAt": "2026-12-27T22:54:48.034Z",
+      "lastObservedAt": "2026-12-27T22:54:48.034Z"
     }
   ],
   "blockedAttempts": [
@@ -641,54 +653,6 @@
     }
   ],
   "chainEntries": [
-    {
-      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0046",
-      "entryType": "OPERATOR_ACTION",
-      "recordedAt": "2026-12-21T14:09:04.446Z",
-      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "sourceArtifact": "hook:SessionEnd",
-      "sourceLocation": "reason:other",
-      "payload": {
-        "action": "session_end",
-        "reason": "other",
-        "activeSubagentCount": 0
-      },
-      "linkedEntryRefs": []
-    },
-    {
-      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0047",
-      "entryType": "OPERATOR_ACTION",
-      "recordedAt": "2026-12-21T14:12:13.207Z",
-      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "sourceArtifact": "hook:ConfigChange",
-      "sourceLocation": "source:skills",
-      "payload": {
-        "action": "config_change_blocked",
-        "source": "skills",
-        "filePath": "/root/.claude/agents/evaluator-standard.md"
-      },
-      "linkedEntryRefs": []
-    },
-    {
-      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0048",
-      "entryType": "OPERATOR_ACTION",
-      "recordedAt": "2026-12-21T14:14:16.375Z",
-      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "sourceArtifact": "hook:SubagentStop",
-      "sourceLocation": "agent:unknown",
-      "payload": {
-        "action": "subagent_stop_blocked",
-        "agentId": "a00c6d4a3d22fb78e",
-        "agentType": "unknown",
-        "blockingFindingCount": 1,
-        "unclearedBlockedAttemptCount": 5,
-        "structuralReason": "no tracked SubagentStart for a00c6d4a3d22fb78e"
-      },
-      "linkedEntryRefs": []
-    },
     {
       "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
       "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0049",
@@ -2712,9 +2676,58 @@
         "structuralReason": "no tracked SubagentStart for a77dfcd81b515568d"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0174",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T22:54:15.975Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "abd5452f4f301490c",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for abd5452f4f301490c"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0175",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T22:54:48.034Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:ConfigChange",
+      "sourceLocation": "source:project_settings",
+      "payload": {
+        "action": "config_change_blocked",
+        "source": "project_settings",
+        "filePath": "/home/user/Slow-Ink/.claude/settings.json"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0176",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T22:55:17.149Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 174,
+  "nextChainCounter": 177,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [
@@ -2801,12 +2814,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-27T22:53:50.340Z"
+    "lastBlockedAt": "2026-12-27T22:55:03.465Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "8fe79156b812b6eedc0a680e33fc3284cdee3541",
-    "lastBlockedAt": "2026-12-27T22:52:29.925Z",
-    "lastAgentId": "a77dfcd81b515568d"
+    "lastBlockedSignature": "3506434d1b0f7380982cc9c1e81ec24488421aca",
+    "lastBlockedAt": "2026-12-27T22:54:15.975Z",
+    "lastAgentId": "abd5452f4f301490c"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -2985,7 +2998,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-27T22:53:50.340Z",
+    "evaluatedAt": "2026-12-27T22:55:03.465Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -3093,31 +3106,36 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-27T22:53:50.340Z"
+    "derivedAt": "2026-12-27T22:55:03.465Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "I found the blue-collar-governance-plugin, but I can't find the token-optimizer anywhere for some reason.",
+    "promptPreview": "Yes, remove them",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-27T22:53:10.317Z"
+    "recordedAt": "2026-12-27T22:54:38.156Z"
   },
   "lastConfigChange": {
-    "source": "skills",
-    "filePath": "/root/.claude/commands/pge-strict.md",
+    "source": "project_settings",
+    "filePath": "/home/user/Slow-Ink/.claude/settings.json",
     "decision": "block",
-    "observedAt": "2026-12-27T22:46:31.287Z"
+    "observedAt": "2026-12-27T22:54:48.034Z"
   },
   "lastPermissionDenied": null,
-  "lastNotification": null,
+  "lastNotification": {
+    "notificationType": "permission_prompt",
+    "title": null,
+    "message": "Claude needs your permission to use Bash",
+    "observedAt": "2026-12-27T22:55:17.149Z"
+  },
   "lastSubagentStop": {
-    "agentId": "a77dfcd81b515568d",
+    "agentId": "abd5452f4f301490c",
     "agentType": "unknown",
     "decision": "block",
-    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a77dfcd81b515568d",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for abd5452f4f301490c",
     "blockingFindingCount": 1,
     "unclearedBlockedAttemptCount": 5,
-    "structuralReason": "no tracked SubagentStart for a77dfcd81b515568d",
-    "recordedAt": "2026-12-27T22:52:29.925Z"
+    "structuralReason": "no tracked SubagentStart for abd5452f4f301490c",
+    "recordedAt": "2026-12-27T22:54:15.975Z"
   },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
