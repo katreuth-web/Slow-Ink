@@ -1,0 +1,40 @@
+# Competitor demos — raw capture notes
+
+Measured, not remembered. Each entry records what was actually fetched and read.
+Commentary is deliberately withheld until the owner says the set is complete.
+
+| # | Product | URL | Built as | Size | Hosting | Storage | Sells via |
+|---|---|---|---|---|---|---|---|
+| 1 | MinaPaperie 2027 | minapaperie-live-demo.beigecupcake128.chatgpt.site | one HTML file, 5 inline style blocks, embedded fonts (data: URIs) | 5.6 MB | chatgpt.site | localStorage (2 refs) | not shown in demo |
+| 2 | JPS Digital Pages | demo.jpsdigitalpages.com | demo HUB: 86 products, each a page embedding the real app in a sandboxed iframe with a device-frame switcher | hub 155 KB; one app 1.26 MB | own domain | IndexedDB (inner app) | Etsy (jpsdigitalpages.etsy.com) |
+| 3 | CalmBloom | wellkept-tools.github.io/Anxiety-Overwhelm-planner | one HTML file, inline CSS + minified inline JS | 102 KB | GitHub Pages | IndexedDB, localStorage fallback | purchaseUrl present but EMPTY |
+| 4 | Aura Student Planner | demo-nv-aura-1student-planner.pages.dev | React + Vite build, hashed assets, framer-motion | 3 KB shell + 1.19 MB JS + 147 KB CSS | Cloudflare Pages | localStorage (2 refs) | Etsy listing 4582091771 |
+| 5 | papermetric Life Planner Studio | getpapermetric.com/demo/life-planner-studio/ | Astro site, preloaded self-hosted fonts, GTM analytics, Pinterest tag | 49 KB page | own domain | none in page | Etsy listing 4633326143 |
+| 6 | 2027 Ultimate Life Planner (Gull) | plannersbygull-preview.pages.dev | one HTML file, base64 data-URI manifest, PWA-capable | 1.27 MB | Cloudflare Pages | localStorage (7 refs) | not shown in preview |
+
+## Palette and type, as measured in the browser
+
+| # | Background | Text | Typeface |
+|---|---|---|---|
+| 1 | rgb(251,246,239) warm cream | rgb(81,45,29) dark brown | Book/Georgia serif + Sans |
+| 4 | rgb(248,250,252) cool near-white | — | Plus Jakarta Sans + Dancing Script |
+| 5 | rgb(245,240,234) warm stone | rgb(28,25,23) near-black | DM Sans + Cormorant Garamond |
+| 6 | rgb(251,240,246) pale pink | rgb(46,33,64) deep purple | Plus Jakarta Sans + Newsreader |
+
+## Scale and demo gating, in their own words
+
+- **1 MinaPaperie** — 12 sections: Today, Vision, Planner, Money, Goals, Wellness, Mindset, Style, Travel, People, Library, Household.
+  Bar: "Live demo · Sample data only · Changes reset on reload · Sync and export off"
+- **2 JPS** — 86 separate products, grouped: home/family money, business, life/celebrations, school/study, plus Spanish and French editions.
+  "Try every app before you buy. Each demo is the real app with a full year of sample data."
+- **3 CalmBloom** — 20 sections. Per-type entry caps (mood 2, reframe 1, control 5, gratitude 2, affirmations 10, assistant 3); boundaries, coping and review locked.
+- **4 Aura Student** — 3 sections in demo: Today, Assignments, Schedule. Repeated "Get Full Version" / "Unlock the full Aura Student Planner on Etsy."
+- **5 papermetric** — 11 numbered sections, most marked "(full app)": Today, Calendar, Inbox, Tasks & Projects, Habits, Money, Goals, Home, Notes & Journal, Trips, People, plus Settings and Instructions. Has "Reset demo" and an onboarding checklist "0 of 4 done".
+- **6 Gull** — "60 sections · 8 hubs". Bar: "browse all 60 sections. Adding & editing unlocks in the full version; nothing you tap here is saved." Mobile tabs: Dashboard, To-Do, Habit, Mood, Expense, All 60. Has a dark-mode toggle.
+
+## Screenshots (iPhone 13 width, WebKit)
+
+d1/mina-iphone.png · d2/hub-iphone.png · d2/adhd-iphone.png · d4/aura-student-iphone.png
+· d5/papermetric-iphone.png · d6/gull-iphone.png
+
+Owner's own note: papermetric (5) is the one she rates as the strongest threat.
