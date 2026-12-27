@@ -619,24 +619,6 @@
   "chainEntries": [
     {
       "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0033",
-      "entryType": "OPERATOR_ACTION",
-      "recordedAt": "2026-12-21T02:15:42.645Z",
-      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "sourceArtifact": "hook:SubagentStop",
-      "sourceLocation": "agent:unknown",
-      "payload": {
-        "action": "subagent_stop_blocked",
-        "agentId": "a3014c01a3657ccdb",
-        "agentType": "unknown",
-        "blockingFindingCount": 1,
-        "unclearedBlockedAttemptCount": 5,
-        "structuralReason": "no tracked SubagentStart for a3014c01a3657ccdb"
-      },
-      "linkedEntryRefs": []
-    },
-    {
-      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
       "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0034",
       "entryType": "OPERATOR_ACTION",
       "recordedAt": "2026-12-21T02:22:24.231Z",
@@ -2674,9 +2656,27 @@
         "message": "Claude needs your permission to use Bash"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0161",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T22:02:23.587Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a8fdc2c3aedeaa4da",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a8fdc2c3aedeaa4da"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 161,
+  "nextChainCounter": 162,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [
@@ -2742,9 +2742,9 @@
     "lastBlockedAt": "2026-12-27T22:01:02.650Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "dade1a906fc5307f4bf4fe27060995e8689e5dba",
-    "lastBlockedAt": "2026-12-27T21:59:46.275Z",
-    "lastAgentId": "a734e755f6d29e52e"
+    "lastBlockedSignature": "8cbef4195465985edeaa5ae0b72913e62c113d60",
+    "lastBlockedAt": "2026-12-27T22:02:23.587Z",
+    "lastAgentId": "a8fdc2c3aedeaa4da"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -2923,7 +2923,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-27T22:01:02.650Z",
+    "evaluatedAt": "2026-12-27T22:02:11.936Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -3031,13 +3031,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-27T22:01:02.650Z"
+    "derivedAt": "2026-12-27T22:02:11.936Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "Maybe we should try a floating tab bar. I just wasn't sure if we had too many pages for that, but then again we could make one of them a menu icon.",
+    "promptPreview": "Promote Notebook to a tab, move Calendar into More",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-27T22:00:43.294Z"
+    "recordedAt": "2026-12-27T22:02:42.481Z"
   },
   "lastConfigChange": {
     "source": "skills",
@@ -3053,14 +3053,14 @@
     "observedAt": "2026-12-27T22:01:14.715Z"
   },
   "lastSubagentStop": {
-    "agentId": "a734e755f6d29e52e",
+    "agentId": "a8fdc2c3aedeaa4da",
     "agentType": "unknown",
     "decision": "block",
-    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a734e755f6d29e52e",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a8fdc2c3aedeaa4da",
     "blockingFindingCount": 1,
     "unclearedBlockedAttemptCount": 5,
-    "structuralReason": "no tracked SubagentStart for a734e755f6d29e52e",
-    "recordedAt": "2026-12-27T21:59:46.275Z"
+    "structuralReason": "no tracked SubagentStart for a8fdc2c3aedeaa4da",
+    "recordedAt": "2026-12-27T22:02:23.587Z"
   },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
