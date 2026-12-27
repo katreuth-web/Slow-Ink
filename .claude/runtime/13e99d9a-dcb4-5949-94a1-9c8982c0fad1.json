@@ -655,21 +655,6 @@
   "chainEntries": [
     {
       "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0051",
-      "entryType": "OPERATOR_ACTION",
-      "recordedAt": "2026-12-21T14:28:22.254Z",
-      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "sourceArtifact": "hook:SessionEnd",
-      "sourceLocation": "reason:other",
-      "payload": {
-        "action": "session_end",
-        "reason": "other",
-        "activeSubagentCount": 0
-      },
-      "linkedEntryRefs": []
-    },
-    {
-      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
       "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0052",
       "entryType": "OPERATOR_ACTION",
       "recordedAt": "2026-12-21T14:30:10.666Z",
@@ -2727,9 +2712,27 @@
         "structuralReason": "no tracked SubagentStart for a8317f03a2f5e84a8"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0179",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T22:58:24.087Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a780afedaac02b3f8",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a780afedaac02b3f8"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 179,
+  "nextChainCounter": 180,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [
@@ -2819,9 +2822,9 @@
     "lastBlockedAt": "2026-12-27T22:57:54.503Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "5913a63061b1df5193fa835c823b58a17aa3feb5",
-    "lastBlockedAt": "2026-12-27T22:57:09.267Z",
-    "lastAgentId": "a8317f03a2f5e84a8"
+    "lastBlockedSignature": "18106c0a2cef74d91d3bacd0e59572f268cea594",
+    "lastBlockedAt": "2026-12-27T22:58:24.087Z",
+    "lastAgentId": "a780afedaac02b3f8"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -3000,7 +3003,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-27T22:57:54.503Z",
+    "evaluatedAt": "2026-12-27T22:58:12.132Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -3108,13 +3111,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-27T22:57:54.503Z"
+    "derivedAt": "2026-12-27T22:58:12.132Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "I just removed it entirely",
+    "promptPreview": "How do I start a new session without you losing the memory from this one? Sorry, this is all new to me.",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-27T22:57:30.160Z"
+    "recordedAt": "2026-12-27T22:59:25.112Z"
   },
   "lastConfigChange": {
     "source": "project_settings",
@@ -3130,14 +3133,14 @@
     "observedAt": "2026-12-27T22:55:17.149Z"
   },
   "lastSubagentStop": {
-    "agentId": "a8317f03a2f5e84a8",
+    "agentId": "a780afedaac02b3f8",
     "agentType": "unknown",
     "decision": "block",
-    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a8317f03a2f5e84a8",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a780afedaac02b3f8",
     "blockingFindingCount": 1,
     "unclearedBlockedAttemptCount": 5,
-    "structuralReason": "no tracked SubagentStart for a8317f03a2f5e84a8",
-    "recordedAt": "2026-12-27T22:57:09.267Z"
+    "structuralReason": "no tracked SubagentStart for a780afedaac02b3f8",
+    "recordedAt": "2026-12-27T22:58:24.087Z"
   },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,

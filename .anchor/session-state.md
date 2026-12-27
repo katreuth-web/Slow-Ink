@@ -1,22 +1,21 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-27 22:57:54_  ·  branch: `claude/digital-planner-tech-stack-ecj5hf`
+_Updated: 2026-12-27 22:58:12_  ·  branch: `claude/digital-planner-tech-stack-ecj5hf`
 
 ## Uncommitted changes
 ```
  M .anchor/session-state.md
- M .claude/runtime/13e99d9a-dcb4-5949-94a1-9c8982c0fad1.json
 ```
 
 Diff stat:
 ```
- .anchor/session-state.md                           | 22 +-------
- .../13e99d9a-dcb4-5949-94a1-9c8982c0fad1.json      | 60 +++++++++++-----------
- 2 files changed, 31 insertions(+), 51 deletions(-)
+ .anchor/session-state.md | 23 +----------------------
+ 1 file changed, 1 insertion(+), 22 deletions(-)
 ```
 
 ## Recent commits
 ```
+ece07ce Update the session governance and anchor state files
 f25b6af Update the session governance and anchor state files
 f5da42d Update the session governance and anchor state files
 feafae3 Remove the image and media read restrictions from the project settings
@@ -24,7 +23,6 @@ feafae3 Remove the image and media read restrictions from the project settings
 97661dc Update the session governance and anchor state files
 66a2ace Update the session governance and anchor state files
 9135467 Record the collapse-on-scroll tab bar behaviour
-d0bfa80 Update the session governance and anchor state files
 ```
 
 ## Resume
