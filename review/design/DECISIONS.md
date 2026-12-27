@@ -30,3 +30,10 @@ Five slots is the ceiling: 5 x 64px = 320px, the narrowest phone, at the 44px mi
   tap targets; visible feedback on save, which Aura currently does silently.
 - Performance. Heavy backdrop-filter must be measured on the user's own iPhone before
   it goes everywhere.
+
+## Navigation behaviour (settled)
+
+The tab bar collapses on scroll — it shrinks or hides as the page scrolls down and returns on
+scroll up, giving a small phone screen back to the content. Taken from the "Smart Collapsing
+Navigation" idea in the Trending Navigation Bar Examples shot; the rest of that shot was
+agency marketing copy, not patterns.
