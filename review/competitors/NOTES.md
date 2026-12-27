@@ -11,6 +11,7 @@ Commentary is deliberately withheld until the owner says the set is complete.
 | 4 | Aura Student Planner | demo-nv-aura-1student-planner.pages.dev | React + Vite build, hashed assets, framer-motion | 3 KB shell + 1.19 MB JS + 147 KB CSS | Cloudflare Pages | localStorage (2 refs) | Etsy listing 4582091771 |
 | 5 | papermetric Life Planner Studio | getpapermetric.com/demo/life-planner-studio/ | Astro site, preloaded self-hosted fonts, GTM analytics, Pinterest tag | 49 KB page | own domain | none in page | Etsy listing 4633326143 |
 | 6 | 2027 Ultimate Life Planner (Gull) | plannersbygull-preview.pages.dev | one HTML file, base64 data-URI manifest, PWA-capable | 1.27 MB | Cloudflare Pages | localStorage (7 refs) | not shown in preview |
+| 7 | NovaTrack Soft Reset Life & Home Planner | demo-nv-adhd-life-planner-sr2299.pages.dev | React + Vite build, hashed assets, localised UI string table | 2 KB shell + 1.07 MB JS + 335 KB CSS | Cloudflare Pages | localStorage (1 ref) | "Get Full Version" button |
 
 ## Palette and type, as measured in the browser
 
@@ -20,6 +21,7 @@ Commentary is deliberately withheld until the owner says the set is complete.
 | 4 | rgb(248,250,252) cool near-white | — | Plus Jakarta Sans + Dancing Script |
 | 5 | rgb(245,240,234) warm stone | rgb(28,25,23) near-black | DM Sans + Cormorant Garamond |
 | 6 | rgb(251,240,246) pale pink | rgb(46,33,64) deep purple | Plus Jakarta Sans + Newsreader |
+| 7 | measured in browser | measured in browser | Plus Jakarta Sans + Playfair Display + Alex Brush |
 
 ## Scale and demo gating, in their own words
 
@@ -30,11 +32,15 @@ Commentary is deliberately withheld until the owner says the set is complete.
 - **3 CalmBloom** — 20 sections. Per-type entry caps (mood 2, reframe 1, control 5, gratitude 2, affirmations 10, assistant 3); boundaries, coping and review locked.
 - **4 Aura Student** — 3 sections in demo: Today, Assignments, Schedule. Repeated "Get Full Version" / "Unlock the full Aura Student Planner on Etsy."
 - **5 papermetric** — 11 numbered sections, most marked "(full app)": Today, Calendar, Inbox, Tasks & Projects, Habits, Money, Goals, Home, Notes & Journal, Trips, People, plus Settings and Instructions. Has "Reset demo" and an onboarding checklist "0 of 4 done".
+- **7 NovaTrack** - 14 sections: Today, Home Reset, Brain Dump, Calendar, Habit Tracker, Goals & Projects,
+  Self-Care, Menstrual Tracker (marked NEW), Budget & Money, Focus Space, Mood & Energy, Meals & Groceries,
+  Gentle Routines, Life Admin, Settings. Light/dark toggle. Demo strings: "Editing is available in the full
+  version", "Unlock the full version to create your own workspace". Ships a localised string table.
 - **6 Gull** — "60 sections · 8 hubs". Bar: "browse all 60 sections. Adding & editing unlocks in the full version; nothing you tap here is saved." Mobile tabs: Dashboard, To-Do, Habit, Mood, Expense, All 60. Has a dark-mode toggle.
 
 ## Screenshots (iPhone 13 width, WebKit)
 
 d1/mina-iphone.png · d2/hub-iphone.png · d2/adhd-iphone.png · d4/aura-student-iphone.png
-· d5/papermetric-iphone.png · d6/gull-iphone.png
+· d5/papermetric-iphone.png · d6/gull-iphone.png · d7/novatrack-iphone.png
 
 Owner's own note: papermetric (5) is the one she rates as the strongest threat.
