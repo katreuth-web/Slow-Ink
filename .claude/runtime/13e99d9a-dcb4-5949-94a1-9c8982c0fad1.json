@@ -655,24 +655,6 @@
   "chainEntries": [
     {
       "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0050",
-      "entryType": "OPERATOR_ACTION",
-      "recordedAt": "2026-12-21T14:24:18.071Z",
-      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "sourceArtifact": "hook:SubagentStop",
-      "sourceLocation": "agent:unknown",
-      "payload": {
-        "action": "subagent_stop_blocked",
-        "agentId": "a2d05d779d843c173",
-        "agentType": "unknown",
-        "blockingFindingCount": 1,
-        "unclearedBlockedAttemptCount": 5,
-        "structuralReason": "no tracked SubagentStart for a2d05d779d843c173"
-      },
-      "linkedEntryRefs": []
-    },
-    {
-      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
       "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0051",
       "entryType": "OPERATOR_ACTION",
       "recordedAt": "2026-12-21T14:28:22.254Z",
@@ -2727,9 +2709,27 @@
         "structuralReason": "no tracked SubagentStart for a8d9aca95e7ab299f"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0178",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T22:57:09.267Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a8317f03a2f5e84a8",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a8317f03a2f5e84a8"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 178,
+  "nextChainCounter": 179,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [
@@ -2816,12 +2816,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-27T22:56:45.361Z"
+    "lastBlockedAt": "2026-12-27T22:57:54.503Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "01561ac3353c9d1ed5acbfb9e6a375e4559892f6",
-    "lastBlockedAt": "2026-12-27T22:56:29.254Z",
-    "lastAgentId": "a8d9aca95e7ab299f"
+    "lastBlockedSignature": "5913a63061b1df5193fa835c823b58a17aa3feb5",
+    "lastBlockedAt": "2026-12-27T22:57:09.267Z",
+    "lastAgentId": "a8317f03a2f5e84a8"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -3000,7 +3000,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-27T22:56:45.361Z",
+    "evaluatedAt": "2026-12-27T22:57:54.503Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -3108,13 +3108,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-27T22:56:45.361Z"
+    "derivedAt": "2026-12-27T22:57:54.503Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "I disabled it, try reading the image again",
+    "promptPreview": "I just removed it entirely",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-27T22:56:33.383Z"
+    "recordedAt": "2026-12-27T22:57:30.160Z"
   },
   "lastConfigChange": {
     "source": "project_settings",
@@ -3130,14 +3130,14 @@
     "observedAt": "2026-12-27T22:55:17.149Z"
   },
   "lastSubagentStop": {
-    "agentId": "a8d9aca95e7ab299f",
+    "agentId": "a8317f03a2f5e84a8",
     "agentType": "unknown",
     "decision": "block",
-    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a8d9aca95e7ab299f",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a8317f03a2f5e84a8",
     "blockingFindingCount": 1,
     "unclearedBlockedAttemptCount": 5,
-    "structuralReason": "no tracked SubagentStart for a8d9aca95e7ab299f",
-    "recordedAt": "2026-12-27T22:56:29.254Z"
+    "structuralReason": "no tracked SubagentStart for a8317f03a2f5e84a8",
+    "recordedAt": "2026-12-27T22:57:09.267Z"
   },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
