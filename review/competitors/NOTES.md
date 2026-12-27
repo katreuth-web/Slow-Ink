@@ -16,6 +16,7 @@ Commentary is deliberately withheld until the owner says the set is complete.
 | 9 | My 2027 planner, built with Claude (Vibha Ramprakash) | vibha-ramprakash.github.io/claude-2027-planner | landing page + one self-contained HTML template, inline style block, no external JS or CSS | landing 14 KB, template 158 KB | GitHub Pages | localStorage (3 refs) | FREE - gives away the template and the prompts to build your own |
 | 10 | Beatifly Budget Planner (Private Edition) | demo.beatifly.com | one self-contained HTML file, 2 inline style blocks | 1.97 MB | own subdomain | localStorage (8 refs) AND IndexedDB (2 refs) | not shown in demo |
 | 11 | NovaTrack Voyage travel planner | demo-travel-planner-by-novatrack.pages.dev | React + Vite build, hashed assets | 1 KB shell + 1.31 MB JS + 162 KB CSS | Cloudflare Pages | none in bundle (demo resets) | Etsy listing 4638717003 |
+| 12 | My Little Life sticker planner | try-sticker-planner.pages.dev | hand-written multi-file: index.html + app.css + demo.css + 8 separate JS files (core, p-today x3, p-misc, i18n x3, demo); redirects >=861px to desk.html | ~280 KB total | Cloudflare Pages | localStorage, A.save() called 41 times | Etsy listing 4638052867 |
 
 ## Palette and type, as measured in the browser
 
@@ -60,11 +61,16 @@ Commentary is deliberately withheld until the owner says the set is complete.
   Budget, Packing, Documents, Journal, Settings. "FREE DEMO - One-time purchase. No subscription." and
   "Your changes will reset when you refresh." Sells content as a feature: "Unlock 107 destination covers
   across 62 countries". Etsy listing titled "...ADHD-friendly digital".
+- **12 My Little Life** - analysed earlier in this session. The only MULTI-FILE build in the set, and the
+  same architecture Aura uses. Localised into at least six languages (149 KB of translation data: EN, ES,
+  FR, DE, IT, PT). Separate desktop page. Demo strings: "Your changes are not saved in this demo. Install,
+  backup and the other pages are in the full version." and "Liked it? Get the full version on Etsy".
+  The paid version is pitched as "Install it like an app, works offline, backup included" - i.e. a PWA.
 - **6 Gull** — "60 sections · 8 hubs". Bar: "browse all 60 sections. Adding & editing unlocks in the full version; nothing you tap here is saved." Mobile tabs: Dashboard, To-Do, Habit, Mood, Expense, All 60. Has a dark-mode toggle.
 
 ## Screenshots (iPhone 13 width, WebKit)
 
 d1/mina-iphone.png · d2/hub-iphone.png · d2/adhd-iphone.png · d4/aura-student-iphone.png
-· d5/papermetric-iphone.png · d6/gull-iphone.png · d7/novatrack-iphone.png · d8/holly-iphone.png · d9/landing-iphone.png · d9/template-iphone.png · d10/beatifly-iphone.png · d11/voyage-iphone.png
+· d5/papermetric-iphone.png · d6/gull-iphone.png · d7/novatrack-iphone.png · d8/holly-iphone.png · d9/landing-iphone.png · d9/template-iphone.png · d10/beatifly-iphone.png · d11/voyage-iphone.png · d12/mylittlelife-iphone.png
 
 Owner's own note: papermetric (5) is the one she rates as the strongest threat.
