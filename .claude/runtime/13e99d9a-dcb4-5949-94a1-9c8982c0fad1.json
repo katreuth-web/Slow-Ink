@@ -2493,7 +2493,7 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-27T20:11:07.938Z"
+    "lastBlockedAt": "2026-12-27T20:13:37.982Z"
   },
   "subagentStopGate": {
     "lastBlockedSignature": "6c8ed7c6a2017a6d1c4c483bb63a34f202a2b8c8",
@@ -2676,7 +2676,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-27T20:11:07.938Z",
+    "evaluatedAt": "2026-12-27T20:13:37.982Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -2785,13 +2785,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-27T20:11:07.938Z"
+    "derivedAt": "2026-12-27T20:13:37.982Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "https://demo-nv-adhd-life-planner-sr2299.pages.dev",
+    "promptPreview": "https://studio.meganisathome.com/holly-demo",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-27T20:10:29.962Z"
+    "recordedAt": "2026-12-27T20:12:09.061Z"
   },
   "lastConfigChange": {
     "source": "project_settings",
