@@ -12,6 +12,7 @@ Commentary is deliberately withheld until the owner says the set is complete.
 | 5 | papermetric Life Planner Studio | getpapermetric.com/demo/life-planner-studio/ | Astro site, preloaded self-hosted fonts, GTM analytics, Pinterest tag | 49 KB page | own domain | none in page | Etsy listing 4633326143 |
 | 6 | 2027 Ultimate Life Planner (Gull) | plannersbygull-preview.pages.dev | one HTML file, base64 data-URI manifest, PWA-capable | 1.27 MB | Cloudflare Pages | localStorage (7 refs) | not shown in preview |
 | 7 | NovaTrack Soft Reset Life & Home Planner | demo-nv-adhd-life-planner-sr2299.pages.dev | React + Vite build, hashed assets, localised UI string table | 2 KB shell + 1.07 MB JS + 335 KB CSS | Cloudflare Pages | localStorage (1 ref) | "Get Full Version" button |
+| 8 | Holly / Hannah's Family Planner | studio.meganisathome.com/holly-demo | app served inside a cross-origin iframe from canvacode.com (Canva-built); wrapper is a site builder's page | wrapper 32 KB | own subdomain + canvacode.com | none visible in wrapper | not shown in demo |
 
 ## Palette and type, as measured in the browser
 
@@ -22,6 +23,7 @@ Commentary is deliberately withheld until the owner says the set is complete.
 | 5 | rgb(245,240,234) warm stone | rgb(28,25,23) near-black | DM Sans + Cormorant Garamond |
 | 6 | rgb(251,240,246) pale pink | rgb(46,33,64) deep purple | Plus Jakarta Sans + Newsreader |
 | 7 | measured in browser | measured in browser | Plus Jakarta Sans + Playfair Display + Alex Brush |
+| 8 | rgb(244,241,232) warm oat | - | DM Sans |
 
 ## Scale and demo gating, in their own words
 
@@ -36,11 +38,15 @@ Commentary is deliberately withheld until the owner says the set is complete.
   Self-Care, Menstrual Tracker (marked NEW), Budget & Money, Focus Space, Mood & Energy, Meals & Groceries,
   Gentle Routines, Life Admin, Settings. Light/dark toggle. Demo strings: "Editing is available in the full
   version", "Unlock the full version to create your own workspace". Ships a localised string table.
+- **8 Holly** - 10 collapsible hubs plus Today and Quick notes: Planning, Goals & growth, Money,
+  Meals & kitchen, Family & home, Home management, Health & wellness, Lifestyle, Keep safe, plus a
+  "Start here: guide" and Settings. Has a "Reset demo" control.
+  Bar: "Sample planner. Changes reset on reload. Backups, uploads, printing and exports are off."
 - **6 Gull** — "60 sections · 8 hubs". Bar: "browse all 60 sections. Adding & editing unlocks in the full version; nothing you tap here is saved." Mobile tabs: Dashboard, To-Do, Habit, Mood, Expense, All 60. Has a dark-mode toggle.
 
 ## Screenshots (iPhone 13 width, WebKit)
 
 d1/mina-iphone.png · d2/hub-iphone.png · d2/adhd-iphone.png · d4/aura-student-iphone.png
-· d5/papermetric-iphone.png · d6/gull-iphone.png · d7/novatrack-iphone.png
+· d5/papermetric-iphone.png · d6/gull-iphone.png · d7/novatrack-iphone.png · d8/holly-iphone.png
 
 Owner's own note: papermetric (5) is the one she rates as the strongest threat.
