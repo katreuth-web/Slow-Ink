@@ -643,21 +643,6 @@
   "chainEntries": [
     {
       "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "entryId": "hook_session_end_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0044",
-      "entryType": "OPERATOR_ACTION",
-      "recordedAt": "2026-12-21T14:03:46.196Z",
-      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
-      "sourceArtifact": "hook:SessionEnd",
-      "sourceLocation": "reason:other",
-      "payload": {
-        "action": "session_end",
-        "reason": "other",
-        "activeSubagentCount": 0
-      },
-      "linkedEntryRefs": []
-    },
-    {
-      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
       "entryId": "hook_config_change_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0045",
       "entryType": "OPERATOR_ACTION",
       "recordedAt": "2026-12-21T14:04:08.454Z",
@@ -2706,9 +2691,27 @@
         "filePath": "/root/.claude/commands/pge-strict.md"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0172",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T22:48:02.549Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "aa960dc383d985084",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for aa960dc383d985084"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 172,
+  "nextChainCounter": 173,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [
@@ -2795,12 +2798,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-27T22:47:33.538Z"
+    "lastBlockedAt": "2026-12-27T22:52:04.726Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": null,
-    "lastBlockedAt": null,
-    "lastAgentId": null
+    "lastBlockedSignature": "68b0b3f65f6a63baedd84e598a94973da6c79037",
+    "lastBlockedAt": "2026-12-27T22:48:02.549Z",
+    "lastAgentId": "aa960dc383d985084"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -2979,7 +2982,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-27T22:47:33.538Z",
+    "evaluatedAt": "2026-12-27T22:52:04.726Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -3087,13 +3090,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-27T22:47:33.538Z"
+    "derivedAt": "2026-12-27T22:52:04.726Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "How do I disable it?",
+    "promptPreview": "Disable both of them",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-27T22:46:52.484Z"
+    "recordedAt": "2026-12-27T22:51:36.324Z"
   },
   "lastConfigChange": {
     "source": "skills",
@@ -3103,7 +3106,16 @@
   },
   "lastPermissionDenied": null,
   "lastNotification": null,
-  "lastSubagentStop": null,
+  "lastSubagentStop": {
+    "agentId": "aa960dc383d985084",
+    "agentType": "unknown",
+    "decision": "block",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for aa960dc383d985084",
+    "blockingFindingCount": 1,
+    "unclearedBlockedAttemptCount": 5,
+    "structuralReason": "no tracked SubagentStart for aa960dc383d985084",
+    "recordedAt": "2026-12-27T22:48:02.549Z"
+  },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
   "lastStopFailure": null,
