@@ -2320,9 +2320,43 @@
         "filePath": "/root/.claude/commands/pge-ultra.md"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0112",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T19:57:49.749Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "a9cabb515ef92e51c",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for a9cabb515ef92e51c"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0113",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T20:01:19.337Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 112,
+  "nextChainCounter": 114,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -2330,12 +2364,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-27T19:57:16.218Z"
+    "lastBlockedAt": "2026-12-27T20:01:00.178Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": null,
-    "lastBlockedAt": null,
-    "lastAgentId": null
+    "lastBlockedSignature": "f08185681a98a493e958fc7e157052490d33a65b",
+    "lastBlockedAt": "2026-12-27T19:57:49.749Z",
+    "lastAgentId": "a9cabb515ef92e51c"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -2513,7 +2547,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-27T19:57:16.218Z",
+    "evaluatedAt": "2026-12-27T20:01:00.178Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -2622,13 +2656,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-27T19:57:16.218Z"
+    "derivedAt": "2026-12-27T20:01:00.178Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "Actually, before I send you what I want, I'd like to send you several demo versions of competitor's planners. \n\nI need you to do one thing for me- please reserve sharing any thoughts or comments until",
+    "promptPreview": "https://minapaperie-live-demo.beigecupcake128.chatgpt.site",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-27T19:56:55.891Z"
+    "recordedAt": "2026-12-27T19:59:56.274Z"
   },
   "lastConfigChange": {
     "source": "skills",
@@ -2637,8 +2671,22 @@
     "observedAt": "2026-12-27T19:53:33.210Z"
   },
   "lastPermissionDenied": null,
-  "lastNotification": null,
-  "lastSubagentStop": null,
+  "lastNotification": {
+    "notificationType": "permission_prompt",
+    "title": null,
+    "message": "Claude needs your permission to use Bash",
+    "observedAt": "2026-12-27T20:01:19.337Z"
+  },
+  "lastSubagentStop": {
+    "agentId": "a9cabb515ef92e51c",
+    "agentType": "unknown",
+    "decision": "block",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a9cabb515ef92e51c",
+    "blockingFindingCount": 1,
+    "unclearedBlockedAttemptCount": 5,
+    "structuralReason": "no tracked SubagentStart for a9cabb515ef92e51c",
+    "recordedAt": "2026-12-27T19:57:49.749Z"
+  },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
   "lastStopFailure": null,
