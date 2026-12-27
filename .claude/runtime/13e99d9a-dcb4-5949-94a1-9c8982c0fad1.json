@@ -2370,9 +2370,43 @@
         "message": "Claude needs your permission to use Bash"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0115",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T20:03:17.808Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "aae445b7933ab272a",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for aae445b7933ab272a"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0116",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T20:05:11.404Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 115,
+  "nextChainCounter": 117,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -2380,12 +2414,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-27T20:02:39.836Z"
+    "lastBlockedAt": "2026-12-27T20:04:57.756Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "f08185681a98a493e958fc7e157052490d33a65b",
-    "lastBlockedAt": "2026-12-27T19:57:49.749Z",
-    "lastAgentId": "a9cabb515ef92e51c"
+    "lastBlockedSignature": "1a32addf3fc7a81ec776f1ea3632ddad2b41973d",
+    "lastBlockedAt": "2026-12-27T20:03:17.808Z",
+    "lastAgentId": "aae445b7933ab272a"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -2563,7 +2597,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-27T20:02:39.836Z",
+    "evaluatedAt": "2026-12-27T20:04:57.756Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -2672,13 +2706,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-27T20:02:39.836Z"
+    "derivedAt": "2026-12-27T20:04:57.756Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "https://demo.jpsdigitalpages.com",
+    "promptPreview": "https://wellkept-tools.github.io/Anxiety-Overwhelm-planner/\n\nI am actually going to be sending you about nine links in total lol",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-27T20:01:47.350Z"
+    "recordedAt": "2026-12-27T20:04:46.005Z"
   },
   "lastConfigChange": {
     "source": "skills",
@@ -2691,17 +2725,17 @@
     "notificationType": "permission_prompt",
     "title": null,
     "message": "Claude needs your permission to use Bash",
-    "observedAt": "2026-12-27T20:02:54.409Z"
+    "observedAt": "2026-12-27T20:05:11.404Z"
   },
   "lastSubagentStop": {
-    "agentId": "a9cabb515ef92e51c",
+    "agentId": "aae445b7933ab272a",
     "agentType": "unknown",
     "decision": "block",
-    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a9cabb515ef92e51c",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for aae445b7933ab272a",
     "blockingFindingCount": 1,
     "unclearedBlockedAttemptCount": 5,
-    "structuralReason": "no tracked SubagentStart for a9cabb515ef92e51c",
-    "recordedAt": "2026-12-27T19:57:49.749Z"
+    "structuralReason": "no tracked SubagentStart for aae445b7933ab272a",
+    "recordedAt": "2026-12-27T20:03:17.808Z"
   },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
