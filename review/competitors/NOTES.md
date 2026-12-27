@@ -14,6 +14,8 @@ Commentary is deliberately withheld until the owner says the set is complete.
 | 7 | NovaTrack Soft Reset Life & Home Planner | demo-nv-adhd-life-planner-sr2299.pages.dev | React + Vite build, hashed assets, localised UI string table | 2 KB shell + 1.07 MB JS + 335 KB CSS | Cloudflare Pages | localStorage (1 ref) | "Get Full Version" button |
 | 8 | Holly / Hannah's Family Planner | studio.meganisathome.com/holly-demo | app served inside a cross-origin iframe from canvacode.com (Canva-built); wrapper is a site builder's page | wrapper 32 KB | own subdomain + canvacode.com | none visible in wrapper | not shown in demo |
 | 9 | My 2027 planner, built with Claude (Vibha Ramprakash) | vibha-ramprakash.github.io/claude-2027-planner | landing page + one self-contained HTML template, inline style block, no external JS or CSS | landing 14 KB, template 158 KB | GitHub Pages | localStorage (3 refs) | FREE - gives away the template and the prompts to build your own |
+| 10 | Beatifly Budget Planner (Private Edition) | demo.beatifly.com | one self-contained HTML file, 2 inline style blocks | 1.97 MB | own subdomain | localStorage (8 refs) AND IndexedDB (2 refs) | not shown in demo |
+| 11 | NovaTrack Voyage travel planner | demo-travel-planner-by-novatrack.pages.dev | React + Vite build, hashed assets | 1 KB shell + 1.31 MB JS + 162 KB CSS | Cloudflare Pages | none in bundle (demo resets) | Etsy listing 4638717003 |
 
 ## Palette and type, as measured in the browser
 
@@ -26,6 +28,8 @@ Commentary is deliberately withheld until the owner says the set is complete.
 | 7 | measured in browser | measured in browser | Plus Jakarta Sans + Playfair Display + Alex Brush |
 | 8 | rgb(244,241,232) warm oat | - | DM Sans |
 | 9 | rgb(14,10,51) deep indigo (DARK by default) | white | Outfit |
+| 10 | rgb(241,238,230) warm bone | rgb(31,28,26) near-black | Figtree |
+| 11 | measured in browser | - | Plus Jakarta Sans Variable |
 
 ## Scale and demo gating, in their own words
 
@@ -48,11 +52,19 @@ Commentary is deliberately withheld until the owner says the set is complete.
   shared by an AI-education account. 9 sections: Today, My week, Food, Workouts, Goals, Chapters,
   Life wheel, My story. Has sound effects ("Tap sounds on") and a "Show sample data" toggle.
   Landing copy: "One file. Works in any browser, best on a laptop." The only DARK-first design in the set.
+- **10 Beatifly** - a BUDGET planner, not a life planner. Opens on a personalisation wizard rather than a
+  dashboard: "Welcome to Your Budget Planner. Let's personalize your planner and get you started", with
+  "Moving from another device? Restore a backup file". Header reads "PRIVATE EDITION - STORED ON THIS DEVICE".
+  Only one in the set to lead with privacy as the headline claim.
+- **11 NovaTrack Voyage** - a TRAVEL planner, same maker as #7. 9 sections: Today, Trips, Itinerary, Bookings,
+  Budget, Packing, Documents, Journal, Settings. "FREE DEMO - One-time purchase. No subscription." and
+  "Your changes will reset when you refresh." Sells content as a feature: "Unlock 107 destination covers
+  across 62 countries". Etsy listing titled "...ADHD-friendly digital".
 - **6 Gull** — "60 sections · 8 hubs". Bar: "browse all 60 sections. Adding & editing unlocks in the full version; nothing you tap here is saved." Mobile tabs: Dashboard, To-Do, Habit, Mood, Expense, All 60. Has a dark-mode toggle.
 
 ## Screenshots (iPhone 13 width, WebKit)
 
 d1/mina-iphone.png · d2/hub-iphone.png · d2/adhd-iphone.png · d4/aura-student-iphone.png
-· d5/papermetric-iphone.png · d6/gull-iphone.png · d7/novatrack-iphone.png · d8/holly-iphone.png · d9/landing-iphone.png · d9/template-iphone.png
+· d5/papermetric-iphone.png · d6/gull-iphone.png · d7/novatrack-iphone.png · d8/holly-iphone.png · d9/landing-iphone.png · d9/template-iphone.png · d10/beatifly-iphone.png · d11/voyage-iphone.png
 
 Owner's own note: papermetric (5) is the one she rates as the strongest threat.
