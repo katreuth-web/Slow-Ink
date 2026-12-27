@@ -13,6 +13,7 @@ Commentary is deliberately withheld until the owner says the set is complete.
 | 6 | 2027 Ultimate Life Planner (Gull) | plannersbygull-preview.pages.dev | one HTML file, base64 data-URI manifest, PWA-capable | 1.27 MB | Cloudflare Pages | localStorage (7 refs) | not shown in preview |
 | 7 | NovaTrack Soft Reset Life & Home Planner | demo-nv-adhd-life-planner-sr2299.pages.dev | React + Vite build, hashed assets, localised UI string table | 2 KB shell + 1.07 MB JS + 335 KB CSS | Cloudflare Pages | localStorage (1 ref) | "Get Full Version" button |
 | 8 | Holly / Hannah's Family Planner | studio.meganisathome.com/holly-demo | app served inside a cross-origin iframe from canvacode.com (Canva-built); wrapper is a site builder's page | wrapper 32 KB | own subdomain + canvacode.com | none visible in wrapper | not shown in demo |
+| 9 | My 2027 planner, built with Claude (Vibha Ramprakash) | vibha-ramprakash.github.io/claude-2027-planner | landing page + one self-contained HTML template, inline style block, no external JS or CSS | landing 14 KB, template 158 KB | GitHub Pages | localStorage (3 refs) | FREE - gives away the template and the prompts to build your own |
 
 ## Palette and type, as measured in the browser
 
@@ -24,6 +25,7 @@ Commentary is deliberately withheld until the owner says the set is complete.
 | 6 | rgb(251,240,246) pale pink | rgb(46,33,64) deep purple | Plus Jakarta Sans + Newsreader |
 | 7 | measured in browser | measured in browser | Plus Jakarta Sans + Playfair Display + Alex Brush |
 | 8 | rgb(244,241,232) warm oat | - | DM Sans |
+| 9 | rgb(14,10,51) deep indigo (DARK by default) | white | Outfit |
 
 ## Scale and demo gating, in their own words
 
@@ -42,11 +44,15 @@ Commentary is deliberately withheld until the owner says the set is complete.
   Meals & kitchen, Family & home, Home management, Health & wellness, Lifestyle, Keep safe, plus a
   "Start here: guide" and Settings. Has a "Reset demo" control.
   Bar: "Sample planner. Changes reset on reload. Backups, uploads, printing and exports are off."
+- **9 Vibha Ramprakash** - NOT a competitor: a free template plus the prompts to build your own,
+  shared by an AI-education account. 9 sections: Today, My week, Food, Workouts, Goals, Chapters,
+  Life wheel, My story. Has sound effects ("Tap sounds on") and a "Show sample data" toggle.
+  Landing copy: "One file. Works in any browser, best on a laptop." The only DARK-first design in the set.
 - **6 Gull** — "60 sections · 8 hubs". Bar: "browse all 60 sections. Adding & editing unlocks in the full version; nothing you tap here is saved." Mobile tabs: Dashboard, To-Do, Habit, Mood, Expense, All 60. Has a dark-mode toggle.
 
 ## Screenshots (iPhone 13 width, WebKit)
 
 d1/mina-iphone.png · d2/hub-iphone.png · d2/adhd-iphone.png · d4/aura-student-iphone.png
-· d5/papermetric-iphone.png · d6/gull-iphone.png · d7/novatrack-iphone.png · d8/holly-iphone.png
+· d5/papermetric-iphone.png · d6/gull-iphone.png · d7/novatrack-iphone.png · d8/holly-iphone.png · d9/landing-iphone.png · d9/template-iphone.png
 
 Owner's own note: papermetric (5) is the one she rates as the strongest threat.
