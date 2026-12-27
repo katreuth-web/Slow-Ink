@@ -2569,9 +2569,43 @@
         "message": "Claude needs your permission to use Bash"
       },
       "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_subagent_stop_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0126",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T20:23:48.634Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:SubagentStop",
+      "sourceLocation": "agent:unknown",
+      "payload": {
+        "action": "subagent_stop_blocked",
+        "agentId": "ad6da98d7fb028a78",
+        "agentType": "unknown",
+        "blockingFindingCount": 1,
+        "unclearedBlockedAttemptCount": 5,
+        "structuralReason": "no tracked SubagentStart for ad6da98d7fb028a78"
+      },
+      "linkedEntryRefs": []
+    },
+    {
+      "chainId": "hook_chain_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "entryId": "hook_notification_13e99d9a-dcb4-5949-94a1-9c8982c0fad1_0127",
+      "entryType": "OPERATOR_ACTION",
+      "recordedAt": "2026-12-27T20:25:07.147Z",
+      "sessionId": "13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
+      "sourceArtifact": "hook:Notification",
+      "sourceLocation": "type:permission_prompt",
+      "payload": {
+        "action": "notification_observed",
+        "notificationType": "permission_prompt",
+        "title": null,
+        "message": "Claude needs your permission to use Bash"
+      },
+      "linkedEntryRefs": []
     }
   ],
-  "nextChainCounter": 126,
+  "nextChainCounter": 128,
   "activePermits": [],
   "activeAuthorizations": [],
   "loadedInstructions": [],
@@ -2579,12 +2613,12 @@
   "trackedTasks": [],
   "stopGate": {
     "lastBlockedSignature": "3462c1fad10fe77602b5459f0d211d6468378781",
-    "lastBlockedAt": "2026-12-27T20:23:18.394Z"
+    "lastBlockedAt": "2026-12-27T20:24:47.830Z"
   },
   "subagentStopGate": {
-    "lastBlockedSignature": "8f09e02aff8145f490c520fe236239d53a2aec35",
-    "lastBlockedAt": "2026-12-27T20:17:36.112Z",
-    "lastAgentId": "a3f0621eea071185b"
+    "lastBlockedSignature": "8af2ab796906b561964fec38f25a903b8a993bf8",
+    "lastBlockedAt": "2026-12-27T20:23:48.634Z",
+    "lastAgentId": "ad6da98d7fb028a78"
   },
   "persistedBrief": {
     "briefId": "hook_brief_13e99d9a-dcb4-5949-94a1-9c8982c0fad1",
@@ -2762,7 +2796,7 @@
     "createdAt": "2026-12-19T18:06:02.649Z"
   },
   "lastWalk": {
-    "evaluatedAt": "2026-12-27T20:23:18.394Z",
+    "evaluatedAt": "2026-12-27T20:24:47.830Z",
     "findings": [
       {
         "issueRef": "action:hook_action_1",
@@ -2871,13 +2905,13 @@
     "source": "hook_runtime",
     "projectionType": "hook_runtime_governance_health_snapshot",
     "projectionNote": "Hook-derived governance-health snapshot for /fire-break; not canonical OpenItemsBoard.projectBoard output.",
-    "derivedAt": "2026-12-27T20:23:18.394Z"
+    "derivedAt": "2026-12-27T20:24:47.830Z"
   },
   "lastUserPromptSubmit": {
-    "promptPreview": "https://demo-travel-planner-by-novatrack.pages.dev",
+    "promptPreview": "https://try-sticker-planner.pages.dev/#today",
     "matchedPhrase": null,
     "blocked": false,
-    "recordedAt": "2026-12-27T20:21:25.603Z"
+    "recordedAt": "2026-12-27T20:24:23.879Z"
   },
   "lastConfigChange": {
     "source": "project_settings",
@@ -2890,17 +2924,17 @@
     "notificationType": "permission_prompt",
     "title": null,
     "message": "Claude needs your permission to use Bash",
-    "observedAt": "2026-12-27T20:22:19.233Z"
+    "observedAt": "2026-12-27T20:25:07.147Z"
   },
   "lastSubagentStop": {
-    "agentId": "a3f0621eea071185b",
+    "agentId": "ad6da98d7fb028a78",
     "agentType": "unknown",
     "decision": "block",
-    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for a3f0621eea071185b",
+    "reason": "1 blocking Walk finding(s) already present (VIOLATION/CRITICAL); 5 blocked attempt(s) remain permit-uncleared; subagent state unsafe: no tracked SubagentStart for ad6da98d7fb028a78",
     "blockingFindingCount": 1,
     "unclearedBlockedAttemptCount": 5,
-    "structuralReason": "no tracked SubagentStart for a3f0621eea071185b",
-    "recordedAt": "2026-12-27T20:17:36.112Z"
+    "structuralReason": "no tracked SubagentStart for ad6da98d7fb028a78",
+    "recordedAt": "2026-12-27T20:23:48.634Z"
   },
   "lastTaskLifecycle": null,
   "lastTeammateIdle": null,
