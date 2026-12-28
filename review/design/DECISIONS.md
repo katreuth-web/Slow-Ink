@@ -120,3 +120,8 @@ shows against the start / middle / end (the "Add Some Steam" tan is 2.02; near 1
 
 Suggested shortlist, awaiting the user: lavender to plum, orange to pink, navy to aqua, Ocean Sunset
 (night), and a "dawn" sky mixed from their picks: AECDFE, CAB9F1, FEC9C9, FD9869.
+
+The user approved trying that shortlist. All five are in `review/gradient-samples/` as Plum, Dawn,
+Sunset, Ocean and Night, with the stronger partial-edge glow (white-hot line, tight glow, wide faint
+glow) colour-matched to each. Awaiting their pick. Lowest text contrast measured: 4.75 to 1.
+Build note: a glow that extends past the screen edge widens the page on phones; clip it.
