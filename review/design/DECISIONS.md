@@ -93,3 +93,30 @@ colours. They will send favourite gradients next; hold the choice until then. Th
 **box glow** on a retro-futurism style page (neon: crisp bright edge line, tight glow, wider faint
 glow). Only the glow, not the rest of that style. Proposed, awaiting a yes: that three-layer glow in
 Aura's own colours on light backgrounds, at full strength in dark mode, where neon reads best.
+
+## Gradient candidates (2026-12-28) — the user is narrowing these down
+
+Sixteen sent. Codes are as printed on the images. The number is how strongly a white edge line
+shows against the start / middle / end (the "Add Some Steam" tan is 2.02; near 1 is invisible).
+
+| Gradient | Codes | White line |
+|---|---|---|
+| Light Blue White to Soft Red | F0F9FF, FCA5A5 | 1.07 / 1.42 / 1.90 |
+| Coral Seas (printed codes garbled; sampled) | F8955F, FBAA70, FECF8B | not measured |
+| Orange to peach | FF9C60, FFD6B8 | 2.06 / 1.67 / 1.35 |
+| Cream to aqua | EAE5C9, 6CC6CB | 1.27 / 1.60 / 1.99 |
+| Mint to peach | A0EACF, FED7B8 | 1.38 / 1.39 / 1.34 |
+| Lavender to plum | CAB9F1, 71254E | 1.79 / 4.02 / 10.11 |
+| Orange to pink | FD9869, FEC9C9 | 2.13 / 1.76 / 1.46 |
+| Olive to mint | 849B5C, BFFFC7 | 3.08 / 1.80 / 1.14 |
+| Lilac to aqua | EAD6EE, A0F1EA | 1.37 / 1.34 / 1.29 |
+| Ocean Sunset | 0F2027, 2C5364 | 16.72 / 12.10 / 8.31 |
+| Navy to aqua | 0D4671, 92E1E2 | 9.85 / 3.43 / 1.49 |
+| Pink to magenta | E4729F, 78104D | 2.91 / 5.50 / 10.61 |
+| Teal to ice | 1B6572, B9EFFF | 6.66 / 2.61 / 1.25 |
+| Crystal Blue | AECDFE, D8ECFF | 1.62 / 1.40 / 1.21 |
+| Sea Foam | 4AC1FF, 79FFB2 | 2.03 / 1.59 / 1.25 |
+| Teal to pale green | 07A3B2, D9ECC7 | 3.05 / 1.97 / 1.25 |
+
+Suggested shortlist, awaiting the user: lavender to plum, orange to pink, navy to aqua, Ocean Sunset
+(night), and a "dawn" sky mixed from their picks: AECDFE, CAB9F1, FEC9C9, FD9869.
