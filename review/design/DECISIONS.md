@@ -84,3 +84,6 @@ and keep the Blend sky. Proposed, awaiting a yes:
 - Fine rose-gold curved line as an accent, sparingly.
 - Main button with a soft halo.
 Skip: rocks, snowflakes, 3D props, tilted glass tiles.
+
+The user approved trying all four. They are the "Blend+" look in `review/home-samples/`, beside
+the unchanged Blend. Which of the two to build is still open.

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-look="blend">
+<html lang="en" data-look="blendplus">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aura Home samples</title>
-<meta name="claude:search" content="Three sample Home screens for a daily intention and astrology planner, with a switch to compare them. Sunrise uses pastel dawn hills; Studio uses bold orange, teal and violet blocks; Blend puts the glowing Studio glass over the Sunrise sky. Frosted glass cards hold soft pressable buttons for practices, small steps, a week strip and a quick note. Also known as a planner app mock-up or design comparison.">
+<meta name="claude:search" content="Four sample Home screens for a daily intention and astrology planner, with a switch to compare them. Sunrise uses pastel dawn hills; Studio uses bold orange, teal and violet blocks; Blend puts the glowing Studio glass over the Sunrise sky; Blend+ adds a glowing moon, partly lit edges and rose-gold lines. Frosted glass cards hold soft pressable buttons for practices, small steps, a week strip and a quick note. Also known as a planner app mock-up or design comparison.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root{
@@ -16,7 +16,7 @@
 }
 [data-look=sunrise]{--page:#dfe3f6;--ink:#1f2648;--soft:#454d72;--link:#3a4aa8;--fill:rgba(255,255,255,.5);--rim:rgba(255,255,255,.85);--sh:58,68,130;--btn1:#fff;--btn2:#e6e9f8;--well:rgba(226,230,246,.75);--done:#4c62c9}
 [data-look=studio]{--page:#ece7e2;--ink:#241c2e;--soft:#51475b;--link:#5a2a8c;--fill:rgba(255,255,255,.64);--rim:#fff3df;--sh:70,48,40;--btn1:#fff;--btn2:#eee8e2;--well:rgba(233,227,221,.8);--done:#65319b}
-[data-look=blend]{--page:#dfe3f6;--ink:#1f2648;--soft:#434a6c;--link:#3a4aa8;--fill:rgba(255,255,255,.6);--rim:#fff3df;--sh:66,56,110;--btn1:#fff;--btn2:#f1ebea;--well:rgba(238,234,240,.8);--done:#4c62c9}
+[data-look^=blend]{--page:#dfe3f6;--ink:#1f2648;--soft:#434a6c;--link:#3a4aa8;--fill:rgba(255,255,255,.6);--rim:#fff3df;--sh:66,56,110;--btn1:#fff;--btn2:#f1ebea;--well:rgba(238,234,240,.8);--done:#4c62c9}
 
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -31,7 +31,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 /* Scenery: stays still while the glass moves over it */
 .scene{position:fixed;inset:0;overflow:hidden;z-index:-1}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
-[data-look=sunrise] .studio,[data-look=blend] .studio,[data-look=studio] .sunrise{display:none}
+[data-look=sunrise] .studio,[data-look^=blend] .studio,[data-look=studio] .sunrise{display:none}
 .sunrise{background:linear-gradient(178deg,#8dacf5 0%,#bebae2 30%,#e6bdd5 52%,#f6d3c4 72%)}
 .studio{background:linear-gradient(170deg,#f4f0ec,#e2dad3)}
 .studio i{position:absolute;border-radius:44px}
@@ -44,14 +44,14 @@ main{max-width:480px;margin:auto;padding:0 16px 130px;display:grid;gap:16px}
 
 /* Sample switch, not part of the planner */
 .switch{position:sticky;top:0;z-index:4;background:var(--ink);color:#fff;padding:8px 16px}
-.switch div{max-width:448px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.switch button{min-height:44px;border:0;border-radius:12px;background:transparent;color:#fff;font-weight:600}
+.switch div{max-width:448px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.switch button{padding:0;min-height:44px;border:0;border-radius:12px;background:transparent;color:#fff;font-weight:600}
 .switch button[aria-pressed=true]{background:#fff;color:#1c1c28}
 .switch button:focus-visible{outline-color:var(--accent);outline-offset:-3px}
 
 .glass{background:var(--fill);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1.5px solid var(--rim);border-radius:var(--r);padding:var(--pad);
   box-shadow:inset 0 0 0 5px rgba(255,255,255,.2),inset 0 2px 3px #fff,0 16px 34px rgba(var(--sh),.2)}
-[data-look=blend] .glass{box-shadow:inset 0 0 0 5px rgba(255,255,255,.28),0 0 5px rgba(255,236,200,.95),0 0 20px rgba(255,200,120,.75),0 16px 34px rgba(var(--sh),.2)}
+[data-look^=blend] .glass{box-shadow:inset 0 0 0 5px rgba(255,255,255,.28),0 0 5px rgba(255,236,200,.95),0 0 20px rgba(255,200,120,.75),0 16px 34px rgba(var(--sh),.2)}
 [data-look=studio] .glass{box-shadow:inset 0 0 0 5px rgba(255,255,255,.25),0 0 14px rgba(255,205,130,.55),0 16px 34px rgba(var(--sh),.2)}
 .card{display:grid;gap:14px}
 h2{font-size:20px;line-height:1.2;letter-spacing:-.01em;font-weight:700}
@@ -62,8 +62,8 @@ h2{font-size:20px;line-height:1.2;letter-spacing:-.01em;font-weight:700}
 .hero h1{font-size:44px;line-height:1;letter-spacing:-.035em;font-weight:700;margin:4px 0 10px}
 .hero .hi{font-weight:600;font-size:17px}
 .hero .main{grid-column:1/-1}
-:is([data-look=studio],[data-look=blend]) .hero{margin-top:20px;padding:22px 18px 18px;background:var(--fill);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1.5px solid var(--rim);border-radius:var(--r);box-shadow:inset 0 0 0 5px rgba(255,255,255,.25),0 0 14px rgba(255,205,130,.55),0 16px 34px rgba(var(--sh),.2)}
-[data-look=blend] .hero{box-shadow:inset 0 0 0 5px rgba(255,255,255,.28),0 0 5px rgba(255,236,200,.95),0 0 20px rgba(255,200,120,.75),0 16px 34px rgba(var(--sh),.2)}
+:is([data-look=studio],[data-look^=blend]) .hero{margin-top:20px;padding:22px 18px 18px;background:var(--fill);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1.5px solid var(--rim);border-radius:var(--r);box-shadow:inset 0 0 0 5px rgba(255,255,255,.25),0 0 14px rgba(255,205,130,.55),0 16px 34px rgba(var(--sh),.2)}
+[data-look^=blend] .hero{box-shadow:inset 0 0 0 5px rgba(255,255,255,.28),0 0 5px rgba(255,236,200,.95),0 0 20px rgba(255,200,120,.75),0 16px 34px rgba(var(--sh),.2)}
 .disc{width:124px;height:124px;border-radius:50%;padding:12px;background:linear-gradient(145deg,var(--btn1),var(--btn2));box-shadow:-6px -6px 14px rgba(255,255,255,.65),8px 10px 22px rgba(var(--sh),.32),inset 0 0 0 1px rgba(255,255,255,.9)}
 .disc svg{display:block;width:100%;height:100%}
 
@@ -106,6 +106,23 @@ textarea{display:block;width:100%;min-height:112px;padding:12px 14px;resize:vert
 .foot{font-size:14px;color:var(--ink);text-align:center;padding:4px 12px}
 .foot span{background:rgba(255,255,255,.75);border-radius:10px;padding:3px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
+/* Blend+ : light catches parts of the rim, glowing moon, rose-gold lines, button halo */
+.plus{display:none}
+[data-look=blendplus] .plus{display:block}
+[data-look=blendplus] :is(.card,.hero){position:relative}
+[data-look=blendplus] :is(.glass,.hero){--a:22%;--b:78%;border-color:rgba(255,255,255,.75);
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.26),14px -12px 24px -12px rgba(255,176,82,.95),-14px 12px 24px -12px rgba(255,190,110,.9),0 16px 34px rgba(var(--sh),.2)}
+[data-look=blendplus] :is(.glass,.hero)::before{content:"";position:absolute;inset:-2px;border-radius:calc(var(--r) + 1px);padding:3px;pointer-events:none;
+  background:radial-gradient(58% 90px at var(--b) 0,#fffdf2 25%,#ffc774 60%,transparent),radial-gradient(90px 46% at 100% 18%,#fffdf2 20%,#ffc774 60%,transparent),radial-gradient(46% 70px at var(--a) 100%,#fffdf2 20%,#ffc774 60%,transparent),radial-gradient(70px 34% at 0 82%,#fffdf2 15%,#ffc774 55%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+[data-look=blendplus] .card:nth-of-type(even)::before{transform:scaleX(-1)}
+[data-look=blendplus] .card:nth-of-type(even){box-shadow:inset 0 0 0 5px rgba(255,255,255,.26),-14px -12px 24px -12px rgba(255,176,82,.95),14px 12px 24px -12px rgba(255,190,110,.9),0 16px 34px rgba(var(--sh),.2)}
+[data-look=blendplus] .disc{padding:0;background:none;box-shadow:0 0 16px rgba(255,214,150,.95),0 0 44px rgba(255,160,90,.6)}
+[data-look=blendplus] .up.main{border-color:#fff0d6;box-shadow:inset 0 2px 2px rgba(255,255,255,.7),0 0 0 3px rgba(255,240,214,.65),0 0 24px 4px rgba(255,170,80,.7)}
+[data-look=blendplus] .up.main:active{box-shadow:inset 3px 4px 9px rgba(140,75,5,.5),0 0 12px 2px rgba(255,170,80,.6)}
+.swoop{position:absolute;right:0;bottom:0;width:62%;height:96px;border-radius:0 0 var(--r) 0;pointer-events:none}
+.say,.acts{position:relative}
+
 /* Tab bar: shrinks going down the page, returns going up */
 .tabs{position:fixed;z-index:3;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));margin:auto;width:min(calc(100% - 24px),448px);padding:6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));--fill:rgba(255,255,255,.72)}
 .tabs button{border:0;background:none;border-radius:24px;min-height:54px;padding:4px 0;font-size:13px;font-weight:600;display:grid;justify-items:center;align-content:center;gap:2px;color:var(--soft)}
@@ -126,6 +143,7 @@ textarea{display:block;width:100%;min-height:112px;padding:12px 14px;resize:vert
       <linearGradient id="w1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe3d2"/><stop offset="1" stop-color="#e9a9c6"/></linearGradient>
       <linearGradient id="w2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3b7a6"/><stop offset="1" stop-color="#a9a3e6"/></linearGradient>
       <linearGradient id="w3" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdfe6"/><stop offset="1" stop-color="#7f97ea"/></linearGradient>
+      <linearGradient id="rose" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9745a"/><stop offset=".35" stop-color="#f3cdb4"/><stop offset=".6" stop-color="#bd7a60"/><stop offset="1" stop-color="#f0c3a6"/></linearGradient>
       <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd08c"/><stop offset="1" stop-color="#f7a94a"/></linearGradient>
     </defs>
     <circle cx="336" cy="372" r="74" fill="url(#sun)"/>
@@ -135,11 +153,13 @@ textarea{display:block;width:100%;min-height:112px;padding:12px 14px;resize:vert
     <path d="M0 590C70 610 150 510 250 540S380 610 440 560" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
     <path d="M0 760C100 690 170 800 270 760S400 680 440 720V956H0Z" fill="url(#w3)"/>
     <path d="M0 760C100 690 170 800 270 760S400 680 440 720" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+    <g class="plus" fill="none" stroke="url(#rose)" stroke-width="3"><path d="M0 392C90 322 150 342 220 390S360 432 440 364"/><path d="M0 752C100 682 170 792 270 752S400 672 440 712"/></g>
   </svg>
 </div>
 <div class="scene studio" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <div class="switch" role="group" aria-label="Choose a sample"><div>
+  <button id="look-blendplus" data-look-btn="blendplus">Blend+</button>
   <button id="look-blend" data-look-btn="blend">Blend</button>
   <button id="look-sunrise" data-look-btn="sunrise">Sunrise</button>
   <button id="look-studio" data-look-btn="studio">Studio</button>
@@ -157,6 +177,7 @@ textarea{display:block;width:100%;min-height:112px;padding:12px 14px;resize:vert
   </header>
 
   <section class="glass card">
+    <svg class="swoop plus" viewBox="0 0 250 96" preserveAspectRatio="none" fill="none" aria-hidden="true"><defs><linearGradient id="rose2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9745a"/><stop offset=".35" stop-color="#f3cdb4"/><stop offset=".6" stop-color="#bd7a60"/><stop offset="1" stop-color="#f0c3a6"/></linearGradient></defs><path d="M0 97C70 92 96 40 150 44S214 66 250 14" stroke="url(#rose2)" stroke-width="2.500"/><path d="M22 97C92 92 112 52 160 55S220 74 250 32" stroke="#fff" stroke-opacity=".75"/><path d="M44 97C112 92 128 64 170 66S226 82 250 50" stroke="#fff" stroke-opacity=".5"/></svg>
     <p class="sub">Today’s affirmation</p>
     <p class="say">I am getting stronger, one gentle day at a time.</p>
     <div class="acts"><button class="up" id="said" aria-pressed="false"></button></div>
@@ -213,9 +234,9 @@ const I={
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const PRAC=[['Gratitude','heart'],['Affirmations','talk'],['Visualization','eye'],['Scripting','pen'],['369 method','loop'],['Act as if','spark'],['Journaling','book']];
 const GROW=[['A calm morning routine I love',8],['A creative project I’m proud of',6],['A cosy home that feels like mine',5]];
-let S={look:'blend',said:false,prac:[0,3],steps:[['Take a long walk',true],['Write for 20 minutes',false],['',false]],note:''};
+let S={look:'blendplus',said:false,prac:[0,3],steps:[['Take a long walk',true],['Write for 20 minutes',false],['',false]],note:''};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-if(S.v!==2){S.v=2;S.look='blend'}   // open on the new look the first time
+if(S.v!==3){S.v=3;S.look='blendplus'}   // open on the new look the first time
 
 let tt;
 function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1600)}
@@ -237,6 +258,7 @@ function moon(){
   const k=Math.cos(age*2*Math.PI),wax=age<.5,rx=Math.abs(k)*46;
   const outer=wax?1:0,inner=wax?(k>0?0:1):(k>0?1:0);
   $('moon').innerHTML=`<circle cx="50" cy="50" r="46" fill="${S.look==='studio'?'#3b2352':'#3a4478'}"/><path d="M50 4A46 46 0 0 ${outer} 50 96A${rx} 46 0 0 ${inner} 50 4Z" fill="#fff1d6"/><g fill="#d9b98c" opacity=".45"><circle cx="36" cy="38" r="7"/><circle cx="50" cy="66" r="9"/><circle cx="30" cy="60" r="4"/></g>`;
+  if(S.look==='blendplus')$('moon').innerHTML=`<defs><linearGradient id="orb" x1=".15" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#f4c3d3"/><stop offset=".5" stop-color="#f3a064"/><stop offset="1" stop-color="#ffe2ae"/></linearGradient><radialGradient id="shade" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#7a3450" stop-opacity=".22"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="#5b5f9e"/><path d="M50 0A50 50 0 0 ${outer} 50 100A${Math.abs(k)*50} 50 0 0 ${inner} 50 0Z" fill="url(#orb)"/><circle cx="50" cy="50" r="50" fill="url(#shade)"/>`;
 }
 const mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()+6)%7);
 $('week').innerHTML=Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const t=d.toDateString()===now.toDateString();return `<li class="${t?'now':''}"${t?' aria-current="date"':''}>${d.toLocaleDateString('en-US',{weekday:'short'})}<b>${d.getDate()}</b></li>`}).join('');
@@ -250,7 +272,7 @@ $('tabs').innerHTML=[['Home','home'],['Today','sun'],['Chart','chart'],['Noteboo
 
 function draw(){
   root.dataset.look=S.look;
-  for(const l of['blend','sunrise','studio'])$('look-'+l).setAttribute('aria-pressed',S.look===l);
+  for(const l of['blendplus','blend','sunrise','studio'])$('look-'+l).setAttribute('aria-pressed',S.look===l);
   PRAC.forEach((p,i)=>{const on=S.prac.includes(i),b=$('p'+i);b.setAttribute('aria-pressed',on);b.firstElementChild.innerHTML=ic(on?'check':p[1])});
   $('count').textContent=S.prac.length+' of '+PRAC.length;
   $('bar').style.width=S.prac.length/PRAC.length*100+'%';
