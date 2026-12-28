@@ -60,3 +60,12 @@ people's work). Colours were sampled from the pictures, so they are approximate.
 
 Proposed, awaiting a yes: glass cards, with soft pressed or raised treatment only on small
 things people touch (buttons, checkboxes, sliders, progress tracks, writing areas).
+
+## Home samples (2026-12-28)
+
+`review/home-samples/index.html`. The user compared Sunrise and Studio and prefers **Studio's glass
+and glow with Sunrise's background colours**. That mix is the "Blend" look, awaiting their OK on
+their phone. If approved it settles the palette and the glass treatment.
+
+Blend: sky #8DACF5 > #BEBAE2 > #E6BDD5 > #F6D3C4, ink #1F2648, accent #F7A94A (dark text on it),
+done #4C62C9, glass white 60%, blur 40px, rim #FFF3DF, warm glow rgba(255,200,120,.75) 20px.
