@@ -143,3 +143,7 @@ private preview page only, not in Aura. Still stored as `violet`.
 as `rose`. It has its own ember dark side (`#1f0d09` to `#5c2a1c`), designed by Claude and awaiting
 their verdict. Themes are now Blush, Sunset, Ocean, Meadow. The private page no longer needs its
 Blush / Sunset switch.
+
+**Sunset's dark side changed (user approved).** Ember rejected: "I'm not sure the ember fits with
+Aura's theme." It now uses Night's teal sky with peach buttons, progress ring and headings.
+Awaiting their verdict on a phone.

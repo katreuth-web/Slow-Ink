@@ -8,7 +8,7 @@
   var MODES = [["light", "Light"], ["auto", "Auto"], ["dark", "Dark"]];
   var FONTS = [["classic", "Classic", "Poppins", '"Poppins", sans-serif'], ["cozy", "Cozy", "Nunito", '"Nunito", sans-serif'], ["modern", "Modern", "Inter", '"Inter", sans-serif']];
   var DEFAULT = { theme: "violet", mode: "light", font: "classic" };
-  var META = { light: "#F7F2FF", dark: "#15121f" }, SKY_META = { violet: { light: "#ffe7da", dark: "#0f2027" }, rose: { light: "#fd9869", dark: "#1f0d09" } };
+  var META = { light: "#F7F2FF", dark: "#15121f" }, SKY_META = { violet: { light: "#ffe7da", dark: "#0f2027" }, rose: { light: "#fd9869", dark: "#0f2027" } };
 
   function allowed(list, v, d) { return list.some(function (x) { return x[0] === v; }) ? v : d; }
   /* Always a valid choice, even from an odd backup file. */
