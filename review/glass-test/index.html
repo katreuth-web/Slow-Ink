@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass speed test</title>
+<meta name="claude:search" content="A phone test page that measures how smoothly frosted-glass cards scroll. The person taps start, watches four automatic scrolls from no blur to heavy blur, then scrolls each one by hand and rates how it felt. Bright coral, teal and yellow shapes sit behind translucent planner cards. Also known as a backdrop blur benchmark or liquid glass performance test.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17282e;--soft:#48595f;--teal:#0b6b6e;--coral:#ff6f59;--sun:#ffd34d;--sky:#8fd0f0;--peach:#ffd0ad;--line:#d5dcdd}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Figtree,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+h1{font-size:clamp(36px,10vw,52px);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.15}
+button{font:600 17px/1.2 Figtree,-apple-system,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;min-height:48px;padding:10px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button.main{background:var(--teal);border-color:var(--teal);color:#fff}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* Shared scenery behind the glass */
+.scene{position:absolute;inset:0;overflow:hidden;background:linear-gradient(165deg,#ffe2c9,var(--peach))}
+.scene i{position:absolute;border-radius:50%}
+.scene i:nth-child(1){width:290px;height:290px;background:var(--coral);left:-90px;top:6%}
+.scene i:nth-child(2){width:230px;height:230px;background:var(--sun);right:-50px;top:24%}
+.scene i:nth-child(3){width:330px;height:330px;background:#23a3a0;right:-110px;top:52%}
+.scene i:nth-child(4){width:250px;height:250px;background:var(--sky);left:-50px;top:66%}
+.scene i:nth-child(5){width:90px;height:90px;background:#fff;left:46%;top:44%}
+
+.glass{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);border-radius:24px;box-shadow:0 12px 30px rgba(23,40,46,.14)}
+.b1 .glass,.glass.b1{-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%)}
+.b2 .glass,.glass.b2{-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+.b3 .glass,.glass.b3{-webkit-backdrop-filter:blur(40px) saturate(170%);backdrop-filter:blur(40px) saturate(170%)}
+
+.hero{position:relative;padding:36px 20px 28px}
+.hero>.in{position:relative;max-width:640px;margin:auto;display:grid;gap:18px}
+.hero p{max-width:34em}
+.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0}
+.samples div{height:170px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.25}
+.samples b{font-size:18px}
+.samples span{font-size:14px}
+.body{max-width:680px;margin:auto;padding:32px 20px 56px;display:grid;gap:36px}
+.body section{display:grid;gap:14px}
+.note{color:var(--soft);font-size:15px}
+.row{display:grid;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
+.row .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.row b{font-size:18px}
+.row .n{font-size:26px;font-weight:700;white-space:nowrap}
+.bar{height:12px;border-radius:6px;background:#e7ecec;overflow:hidden}
+.bar u{display:block;height:100%;background:var(--teal);border-radius:6px}
+.bar u.bad{background:var(--coral)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+#out{width:100%;height:190px;font:16px/1.45 Figtree,-apple-system,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:14px;color:var(--ink);background:#fff}
+
+/* Full-screen test */
+#test{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;background:var(--peach)}
+.stage{position:relative;flex:1;overflow:hidden}
+#roll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:92px 16px 24px}
+#roll.auto{overflow-y:hidden;pointer-events:none}
+#cards{max-width:520px;margin:auto;display:grid;gap:14px}
+#cards article{padding:18px}
+#cards h3{margin:0 0 4px;font-size:19px;line-height:1.2}
+#cards p{font-size:16px}
+.head{position:absolute;top:12px;left:16px;right:16px;max-width:520px;margin:auto;height:60px;padding:0 18px;display:flex;align-items:center;font-weight:700;font-size:18px}
+.dock{background:#fff;padding:12px 16px max(12px,env(safe-area-inset-bottom));display:grid;gap:10px}
+.dock>*{width:100%;max-width:520px;margin:auto}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.four button,.three button{padding:6px 4px;font-size:15px}
+.split{display:flex;justify-content:space-between;align-items:center;gap:12px}
+</style>
+</head>
+<body>
+<main id="page">
+  <header class="hero">
+    <div class="scene" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="in">
+      <h1>Glass speed test</h1>
+      <p>Find out how much frosted glass this phone can scroll smoothly. It takes about two minutes.</p>
+      <div class="samples">
+        <div class="glass b1"><b>Light</b><span>Blur 10</span></div>
+        <div class="glass b2"><b>Medium</b><span>Blur 20, Aura today</span></div>
+        <div class="glass b3"><b>Heavy</b><span>Blur 40, new look</span></div>
+      </div>
+      <button class="main" id="go">Start the automatic test</button>
+      <p class="note" style="color:var(--ink)">Turn off Low Power Mode first. It slows the screen and spoils the scores.</p>
+    </div>
+  </header>
+  <div class="body">
+    <section id="results" aria-live="polite">
+      <h2 id="verdict">Your results will show here</h2>
+      <p id="why">The page scrolls by itself four times, about six seconds each. Hands off until it finishes.</p>
+      <div id="rows"></div>
+    </section>
+    <section>
+      <h2>Then scroll it yourself</h2>
+      <p>The score can miss some stutter on an iPhone, so your eyes count too. Flick through each strength and say how it felt.</p>
+      <div class="acts"><button id="hand">Scroll it by hand</button></div>
+    </section>
+    <section id="share" hidden>
+      <h2>Share the results</h2>
+      <p>Copy this and paste it into our chat, or send a screenshot.</p>
+      <textarea id="out" readonly aria-label="Your results"></textarea>
+      <div class="acts"><button class="main" id="copy">Copy results</button><button id="clear">Clear and start over</button></div>
+    </section>
+    <p class="note">The colors here are only for testing. They are not a palette suggestion. Results stay on this phone unless you copy them.</p>
+  </div>
+</main>
+
+<div id="test" hidden role="dialog" aria-modal="true" aria-label="Scrolling test">
+  <div class="stage" id="stage">
+    <div class="scene" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="roll" tabindex="0" aria-label="Sample planner cards"><div id="cards"></div></div>
+    <div class="glass head" id="label"></div>
+  </div>
+  <div class="dock" id="autoDock">
+    <div class="split"><span id="status" role="status"></span><button id="stop">Stop</button></div>
+  </div>
+  <div class="dock" id="handDock" hidden>
+    <div class="four" id="picks" role="group" aria-label="Glass strength"></div>
+    <div class="split"><strong>How does scrolling feel?</strong><button id="done">Done</button></div>
+    <div class="three" id="feels" role="group" aria-label="How scrolling feels"></div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const LEVELS=[['None','no blur'],['Light','blur 10'],['Medium','blur 20'],['Heavy','blur 40']];
+const FEELS=['Smooth','A little choppy','Choppy'];
+const RUN=6000, WARM=700, SPEED=900;   // ms per level, ms ignored at the start, px per second
+const KEY='glass-test-1';
+let data={auto:null,feel:{}}, level=0, run=0;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.feel)data=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+
+const CARDS=[['Moon in Pisces','A gentle day for reflection. Write down one thing you noticed.'],['Today’s intention','I make room for what matters to me.'],['Evening ritual','Light a candle, put the phone away, take ten slow breaths.'],['Gratitude','Three small good things from today.'],['This week','Two plans, one free evening and a walk on Sunday.'],['Notebook','Last entry: ideas for the reading corner.']];
+$('cards').innerHTML=Array.from({length:30},(_,i)=>{const c=CARDS[i%6];return `<article class="glass"><h3>${c[0]}</h3><p>${c[1]}</p></article>`}).join('');
+$('picks').innerHTML=LEVELS.map((l,i)=>`<button id="pick${i}" data-i="${i}">${l[0]}</button>`).join('');
+$('feels').innerHTML=FEELS.map((f,i)=>`<button id="feel${i}" data-i="${i}">${f}</button>`).join('');
+
+function setLevel(i){
+  level=i;
+  $('stage').className='stage b'+i;
+  $('label').textContent=i?LEVELS[i][0]+' glass, '+LEVELS[i][1]:'No blur';
+  LEVELS.forEach((_,n)=>$('pick'+n).setAttribute('aria-pressed',n===i));
+  FEELS.forEach((_,n)=>$('feel'+n).setAttribute('aria-pressed',data.feel[i]===n));
+}
+function open(auto){
+  $('test').hidden=false;$('page').inert=true;
+  $('autoDock').hidden=!auto;$('handDock').hidden=auto;
+  $('roll').classList.toggle('auto',auto);$('roll').scrollTop=0;
+}
+function close(){
+  run++;$('test').hidden=true;$('page').inert=false;draw();
+}
+
+// Scroll one level for RUN ms and record the gap between screen updates.
+function measure(id){
+  return new Promise(res=>{
+    const box=$('roll'),max=box.scrollHeight-box.clientHeight,gaps=[];
+    let t0=0,last=0;
+    const tick=t=>{
+      if(id!==run)return res(null);
+      if(!t0)t0=last=t;
+      const el=t-t0;
+      if(el>WARM)gaps.push(t-last);
+      last=t;
+      const d=(el/1000*SPEED)%(max*2);
+      box.scrollTop=d<max?d:max*2-d;
+      if(el<RUN)requestAnimationFrame(tick);
+      else{const sum=gaps.reduce((a,b)=>a+b,0);res({fps:gaps.length*1000/sum,worst:Math.max(...gaps)})}
+    };
+    requestAnimationFrame(tick);
+  });
+}
+async function auto(){
+  const id=++run,got=[];
+  open(true);$('stop').focus();
+  for(let i=0;i<4;i++){
+    setLevel(i);
+    $('status').textContent='Test '+(i+1)+' of 4. Hands off for now.';
+    const r=await measure(id);
+    if(!r)return;
+    got.push(r);
+  }
+  data.auto=got;save();close();
+  $('results').scrollIntoView();
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&!$('test').hidden&&!$('autoDock').hidden){close();$('verdict').textContent='The test was interrupted';$('why').textContent='The page has to stay on screen the whole time. Start it again when you’re ready.'}
+});
+
+// Score each level against the same scroll with no blur.
+const score=i=>Math.min(100,Math.round(data.auto[i].fps/data.auto[0].fps*100));
+const word=s=>s>=95?'Smooth':s>=85?'Some stutter':'Choppy';
+function verdict(){
+  const base=data.auto[0].fps;
+  if(base<50)return ['These scores may not be reliable','Even with no blur, the screen updated only '+Math.round(base)+' times a second. Turn off Low Power Mode, close other apps and run it again.'];
+  let top=0;
+  for(let i=1;i<4&&score(i)>=95;i++)top=i;
+  if(top===3)return ['Heavy glass scored smooth','All three strengths kept up with the no-blur scroll. Check by hand before trusting it.'];
+  if(top)return [LEVELS[top][0]+' glass is the most that scored smooth',LEVELS[top+1][0]+' glass fell behind the no-blur scroll.'];
+  return ['Even light glass slowed this phone','Every strength fell behind the no-blur scroll, so glass should be used sparingly.'];
+}
+function draw(){
+  const any=data.auto||Object.keys(data.feel).length;
+  if(data.auto){
+    const v=verdict();$('verdict').textContent=v[0];$('why').textContent=v[1];
+    $('go').textContent='Run the automatic test again';
+  }else{
+    $('verdict').textContent='Your results will show here';
+    $('why').textContent='The page scrolls by itself four times, about six seconds each. Hands off until it finishes.';
+    $('go').textContent='Start the automatic test';
+  }
+  $('rows').innerHTML=any?LEVELS.map((l,i)=>{
+    const s=data.auto?score(i):null,f=data.feel[i];
+    return `<div class="row"><div class="top"><b>${l[0]}, ${l[1]}</b>${s===null?'':`<span class="n">${s}%</span>`}</div>`+
+      (s===null?'':`<div class="bar"><u class="${s<85?'bad':''}" style="width:${s}%"></u></div>`)+
+      `<span class="note">${s===null?'':(i?word(s):'The yardstick')+'. '+Math.round(data.auto[i].fps)+' updates a second, longest pause '+Math.round(data.auto[i].worst)+' ms. '}${f==null?'Not rated by hand yet.':'You said: '+FEELS[f].toLowerCase()+'.'}</span></div>`;
+  }).join(''):'';
+  $('share').hidden=!any;
+  if(any)$('out').value=['Glass speed test',...LEVELS.map((l,i)=>l[0]+' ('+l[1]+'): '+(data.auto?score(i)+'%, '+Math.round(data.auto[i].fps)+' per second, longest pause '+Math.round(data.auto[i].worst)+' ms':'not tested')+', by hand: '+(data.feel[i]==null?'not rated':FEELS[data.feel[i]].toLowerCase())),'Screen: '+screen.width+' x '+screen.height+' at '+devicePixelRatio+'x'].join('\n');
+}
+
+$('go').onclick=auto;
+$('stop').onclick=close;
+$('hand').onclick=()=>{run++;open(false);setLevel(0);$('pick0').focus()};
+$('done').onclick=()=>{close();$('results').scrollIntoView()};
+$('picks').onclick=e=>{const b=e.target.closest('button');if(b)setLevel(+b.dataset.i)};
+$('feels').onclick=e=>{const b=e.target.closest('button');if(b){data.feel[level]=+b.dataset.i;save();setLevel(level)}};
+$('clear').onclick=()=>{data={auto:null,feel:{}};save();draw();scrollTo(0,0)};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('out').value);$('copy').textContent='Copied'}
+  catch(e){$('out').focus();$('out').select();$('copy').textContent='Select the text above to copy'}
+  setTimeout(()=>$('copy').textContent='Copy results',2500);
+};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('test').hidden)close()});
+draw();
+}
+</script>
+</body>
+</html>
