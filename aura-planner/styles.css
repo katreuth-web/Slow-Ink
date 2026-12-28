@@ -55,6 +55,36 @@
   --hand: "Caveat", "Segoe Print", cursive;
   color-scheme: light;
 }
+/* Dawn: blue, lavender, pink and orange sky. Stored as "violet", the name saved in existing planners. */
+html[data-theme="violet"] {
+  --bg: #cab9f1;
+  --ink: #1f2648;
+  --ink-2: #363d61;
+  --muted: #3d4467;
+  --faint: #a9aac9;
+  --lav: #8f9fe6; --lav-2: #5f74d6; --lav-3: #3f51b0; --lav-soft: #e6eafc;
+  --pink: #f98a5f; --pink-2: #d9643a; --pink-soft: #ffebe4;
+  --mid: #cab9f1;
+  --ac: 95, 116, 214; --ac-l: 143, 159, 230; --ac-d: 63, 81, 176; --pk: 254, 179, 166; --pk-d: 217, 100, 58;
+  --lsoft: 230, 234, 252; --psoft: 255, 235, 228; --ink-rgb: 31, 38, 72;
+  --line: rgba(76, 90, 170, 0.2); --line-strong: rgba(76, 90, 170, 0.36);
+  --accent-text: #2d3c96; --accent2-text: #76230a;
+  --aur-bg: linear-gradient(172deg, #aecdfe 0%, #cab9f1 34%, #fec9c9 66%, #fd9869 100%);
+  --aur-1: #aecdfe; --aur-2: #cab9f1; --aur-3: #fd9869; --aur-4: #fec9c9;
+  --desk: linear-gradient(165deg, #2f4f96 0%, #6a559f 45%, #a8596f 100%);
+  --desk-1: #aecdfe; --desk-2: #cab9f1; --desk-3: #fd9869; --desk-4: #fec9c9; --desk-solid: #2f4684;
+  --p-lav-soft: #e6eafc; --p-pink-soft: #ffebe4; --p-lav-3: #2d3c96; --p-pink-2: #d9643a;
+  --bk-1: #e6eafc; --bk-2: #f8f8ff; --bk-3: #dfe5fb;
+  --sp-1: #cfd6f1; --sp-2: #ebeefd; --sp-3: #dce1f7; --sp-4: #c8d0ee; --sp-i: #46568f; --bk-edge: #2b3a6e;
+  --tab-1: #cab9f1; --tab-2: #fec9c9;
+  --shadow: 0 10px 34px rgba(58, 48, 120, 0.13), 0 2px 6px rgba(58, 48, 120, 0.06);
+  --shadow-lg: 0 24px 60px rgba(58, 48, 120, 0.22);
+  --grad: linear-gradient(135deg, #ffcf94 0%, #feb27c 50%, #fd9869 100%);
+  --grad-soft: linear-gradient(135deg, rgba(202, 185, 241, 0.3), rgba(253, 152, 105, 0.18));
+  --grad-text: linear-gradient(100deg, #2d3c96 0%, #6b3a8f 100%);
+  --grad-bar: linear-gradient(90deg, #6f86e6, #3f51b0);
+  --on-grad: #33170a; --on-grad-rgb: 51, 23, 10;
+}
 html[data-theme="rose"] {
   --bg: #fff7f9;
   --ink: #39282c;
@@ -136,27 +166,36 @@ html[data-theme="meadow"] {
 html[data-mode="dark"] {
   color-scheme: dark;
 }
+/* Night: Dawn's dark side */
 html[data-theme="violet"][data-mode="dark"] {
-  --bg: #13101c;
-  --ink: #ebe8f3;
-  --ink-2: #cdc7db;
-  --muted: #c9c4d4;
-  --faint: #655c7a;
-  --lav-soft: #2c2343; --pink-soft: #412535;
-  --mint-soft: #17332b; --sky-soft: #182a45; --butter-soft: #3a3016;
-  --lsoft: 44, 35, 67; --psoft: 65, 37, 53; --ink-rgb: 235, 232, 243;
-  --w: 39, 33, 54; --paper: #272136; --sh: 0, 0, 0;
-  --line: rgba(155, 123, 255, 0.26); --line-strong: rgba(155, 123, 255, 0.45);
-  --accent-text: #c4b4ff; --accent2-text: #ff9ed2;
-  --t-mint: #6fd8b6; --t-sky: #8bb8ff; --t-butter: #f0c15e; --t-danger: #ff8fa3;
-  --danger-soft: #3e1d27; --danger-line: #6b3342; --grey-soft: #342e42;
-  --glass: rgba(32, 26, 45, 0.62); --glass-strong: rgba(37, 30, 51, 0.82); --glass-border: rgba(255, 255, 255, 0.09);
-  --aur-bg: linear-gradient(180deg, #100c17 0%, #151020 60%, #1c1118 100%);
-  --aur-1: #2e1f51; --aur-2: #471f36; --aur-3: #271c40; --aur-4: #3c1b2e;
-  --shadow: 0 10px 34px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.22);
+  --bg: #14262e;
+  --ink: #eef8fb;
+  --ink-2: #cfe0e7;
+  --muted: #bcd1da;
+  --faint: #56737f;
+  --lav: #8fe9f0; --lav-2: #4fcbd8; --lav-3: #6fdfe8; --lav-soft: #1d4350;
+  --pink: #ffb08a; --pink-2: #fd9869; --pink-soft: #47302b;
+  --mid: #8fc8dc;
+  --mint-soft: #17382f; --sky-soft: #193850; --butter-soft: #3a3319;
+  --ac: 79, 203, 216; --ac-l: 58, 146, 164; --ac-d: 40, 130, 145; --pk: 52, 104, 140; --pk-d: 253, 152, 105;
+  --lsoft: 29, 67, 80; --psoft: 71, 48, 43; --ink-rgb: 238, 248, 251;
+  --w: 30, 56, 67; --paper: #1b3540; --sh: 0, 0, 0;
+  --line: rgba(143, 233, 240, 0.2); --line-strong: rgba(143, 233, 240, 0.38);
+  --accent-text: #8feaf2; --accent2-text: #ffb08a;
+  --t-mint: #6fd8b6; --t-sky: #8bc4ff; --t-butter: #f0c15e; --t-danger: #ff9cab;
+  --danger-soft: #45222a; --danger-line: #75404a; --grey-soft: #29434e;
+  --glass: rgba(20, 46, 58, 0.62); --glass-strong: rgba(26, 54, 67, 0.84); --glass-border: rgba(143, 233, 240, 0.16);
+  --aur-bg: linear-gradient(165deg, #0f2027 0%, #2c5364 100%);
+  --aur-1: #0f2027; --aur-2: #1d4454; --aur-3: #34657a; --aur-4: #2c5364;
+  --shadow: 0 10px 34px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.22);
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
-  --desk: linear-gradient(160deg, #1a1429 0%, #261d39 50%, #3b2130 100%);
-  --desk-solid: #181226;
+  --desk: linear-gradient(165deg, #0c1a20 0%, #1c3a47 60%, #2c5364 100%);
+  --desk-1: #2c5364; --desk-2: #1d4454; --desk-3: #34657a; --desk-4: #2c5364; --desk-solid: #0f2027;
+  --grad: linear-gradient(135deg, #a5f1f5 0%, #6fdfe8 100%);
+  --grad-soft: linear-gradient(135deg, rgba(111, 223, 232, 0.16), rgba(253, 152, 105, 0.12));
+  --grad-text: linear-gradient(100deg, #a5f1f5 0%, #ffc3a5 100%);
+  --grad-bar: linear-gradient(90deg, #4fcbd8, #a5f1f5);
+  --on-grad: #062730; --on-grad-rgb: 6, 39, 48;
 }
 html[data-theme="rose"][data-mode="dark"] {
   --bg: #1c1013;
@@ -347,7 +386,7 @@ img { max-width: 100%; display: block; }
 @media (max-width: 560px) { .home-top .page-sub { font-size: 13px; } }
 .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent2-text); margin: 0 0 4px; }
 .page-title { margin: 0; font-size: clamp(24px, 3.4vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; }
-.page-title .soft { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.page-title .soft { background: var(--grad-text, var(--grad)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .page-sub { margin: 6px 0 0; color: var(--muted); }
 .head-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -471,7 +510,7 @@ img { max-width: 100%; display: block; }
 
 /* progress */
 .bar { height: 8px; border-radius: 99px; background: rgba(var(--ac), 0.12); overflow: hidden; }
-.bar > i { display: block; height: 100%; border-radius: 99px; background: var(--grad); transition: width 0.4s; }
+.bar > i { display: block; height: 100%; border-radius: 99px; background: var(--grad-bar, var(--grad)); transition: width 0.4s; }
 .bar.over > i { background: linear-gradient(90deg, #ff9eb1, #ff6f8d); }
 .ring { position: relative; display: inline-grid; place-items: center; }
 .ring svg { transform: rotate(-90deg); }
@@ -859,7 +898,7 @@ body.nb-mode .aurora i:nth-child(4) { background: var(--desk-4); }
 }
 @media (min-width: 900px) { .book { grid-template-columns: 272px 30px minmax(0, 1fr); } }
 .book-index { padding: 26px 20px 22px 24px; background: linear-gradient(to right, var(--bk-1), var(--bk-2) 72%, var(--bk-3)); border-radius: 14px 0 0 14px; min-width: 0; }
-.index-title { margin: 0 0 14px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.index-title { margin: 0 0 14px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; background: var(--grad-text, var(--grad)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .book-index .nb-pages { max-height: 42vh; overflow-y: auto; margin-bottom: 14px; }
 .nb-page-link .pg-text { display: flex; flex-direction: column; min-width: 0; }
 .pg-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
@@ -1009,7 +1048,7 @@ body.nb-mode .toast:not(.show) { visibility: hidden; }
 .fav-on svg { fill: currentColor; }
 .aff-text { font-size: 14.5px; line-height: 1.5; margin: 0; }
 .aff-card { height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
-.aff-big { font-family: var(--hand); font-weight: 600; font-size: clamp(24px, 3vw, 32px); line-height: 1.25; margin: 0; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.aff-big { font-family: var(--hand); font-weight: 600; font-size: clamp(24px, 3vw, 32px); line-height: 1.25; margin: 0; background: var(--grad-text, var(--grad)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .aff-chip { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; height: 100%; }
 .aff-chip .aff-text { font-family: var(--hand); font-weight: 600; font-size: 20px; line-height: 1.2; }
 .moon-chip { display: flex; align-items: center; gap: 12px; padding: 12px 16px; height: 100%; }
@@ -1036,7 +1075,7 @@ body.nb-mode .toast:not(.show) { visibility: hidden; }
 
 .r369-today { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
 .r369-set { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px; border: 1.5px solid var(--line-strong); border-radius: 16px; background: rgba(var(--w), 0.7); cursor: pointer; font: inherit; color: var(--ink-2); }
-.r369-set b { font-size: 28px; font-weight: 600; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.1; }
+.r369-set b { font-size: 28px; font-weight: 600; background: var(--grad-text, var(--grad)); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.1; }
 .r369-set span { font-size: 12.5px; font-weight: 600; }
 .r369-set small { font-size: 11px; color: var(--muted); }
 .r369-set.on { background: var(--grad); border-color: transparent; color: var(--on-grad); }
@@ -1119,7 +1158,8 @@ body.nb-mode .toast:not(.show) { visibility: hidden; }
 /* ---------- Personalise: fonts, page background, and keeping notebook paper light in dark mode ---------- */
 html[data-font="cozy"] { --font: "Nunito", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
 html[data-font="modern"] { --font: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-html[data-theme="violet"], :root { --p-lsoft: 239, 232, 255; --p-psoft: 255, 232, 244; --p-pink-text: #b02c7e; }
+:root { --p-lsoft: 239, 232, 255; --p-psoft: 255, 232, 244; --p-pink-text: #b02c7e; }
+html[data-theme="violet"] { --p-lsoft: 230, 234, 252; --p-psoft: 255, 235, 228; --p-pink-text: #76230a; }
 html[data-theme="rose"] { --p-lsoft: 255, 238, 242; --p-psoft: 255, 240, 230; --p-pink-text: #a8480f; }
 html[data-theme="ocean"] { --p-lsoft: 232, 241, 255; --p-psoft: 226, 248, 244; --p-pink-text: #0b7468; }
 html[data-theme="meadow"] { --p-lsoft: 230, 247, 236; --p-psoft: 255, 246, 220; --p-pink-text: #7d5200; }

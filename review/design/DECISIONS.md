@@ -125,3 +125,10 @@ The user approved trying that shortlist. All five are in `review/gradient-sample
 Sunset, Ocean and Night, with the stronger partial-edge glow (white-hot line, tight glow, wide faint
 glow) colour-matched to each. Awaiting their pick. Lowest text contrast measured: 4.75 to 1.
 Build note: a glow that extends past the screen edge widens the page on phones; clip it.
+
+## Recolour first (2026-12-28)
+
+The user chose to try new gradients on Aura as it is before any rebuild. The violet theme is now
+**Dawn** (light) and **Night** (dark), on the working branch only. It is still stored as `violet` so
+saved planners keep working. Rose, Ocean and Meadow are unchanged. On hold until they ask: glowing
+edges, glowing moon, new Home layout, five-tab bar. Awaiting their verdict on a phone.

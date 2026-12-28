@@ -4,11 +4,11 @@
   "use strict";
   var A = window.Aura, ic = A.ic, esc = A.esc;
 
-  var THEMES = [["violet", "Violet", "#9b7bff", "#ff9ed2"], ["rose", "Rose", "#ee7f9f", "#ffc19a"], ["ocean", "Ocean", "#5b9cf5", "#7fdccf"], ["meadow", "Meadow", "#5fbf88", "#ffd98a"]];
+  var THEMES = [["violet", "Dawn", "#aecdfe", "#fd9869"], ["rose", "Rose", "#ee7f9f", "#ffc19a"], ["ocean", "Ocean", "#5b9cf5", "#7fdccf"], ["meadow", "Meadow", "#5fbf88", "#ffd98a"]];
   var MODES = [["light", "Light"], ["auto", "Auto"], ["dark", "Dark"]];
   var FONTS = [["classic", "Classic", "Poppins", '"Poppins", sans-serif'], ["cozy", "Cozy", "Nunito", '"Nunito", sans-serif'], ["modern", "Modern", "Inter", '"Inter", sans-serif']];
   var DEFAULT = { theme: "violet", mode: "light", font: "classic" };
-  var META = { light: "#F7F2FF", dark: "#15121f" };
+  var META = { light: "#F7F2FF", dark: "#15121f" }, DAWN_META = { light: "#aecdfe", dark: "#0f2027" };
 
   function allowed(list, v, d) { return list.some(function (x) { return x[0] === v; }) ? v : d; }
   /* Always a valid choice, even from an odd backup file. */
@@ -25,7 +25,7 @@
     root.setAttribute("data-theme", l.theme); root.setAttribute("data-mode", dark ? "dark" : "light");
     root.setAttribute("data-font", l.font);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? META.dark : META.light);
+    if (meta) meta.setAttribute("content", (l.theme === "violet" ? DAWN_META : META)[dark ? "dark" : "light"]);
     var db = document.getElementById("dark-btn");
     if (db) { db.innerHTML = ic(dark ? "sunic" : "moonic"); db.setAttribute("aria-pressed", dark ? "true" : "false"); }
   };
