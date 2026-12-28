@@ -45,3 +45,18 @@ Pro Max size). No blur, 10px, 20px and 40px all held 60 updates a second, longes
 
 This is a large, recent model. Buyers on older iPhones are untested, so the blur strength
 stays in one CSS variable that can be turned down in one place.
+
+## Reference round 5 (2026-12-28) — notes, nothing settled
+
+The user sent a neumorphism style page and three images of a style that mixes glass with soft,
+raised shapes. They are looking up its name. Images are not stored here (public repo, other
+people's work). Colours were sampled from the pictures, so they are approximate.
+
+| Image | What it shows | Sampled colours |
+|---|---|---|
+| A, warm studio | Glass over solid colour blocks, thin lit rim, raised round buttons | orange #F7A94A, teal #07B7A2, violet #65319B, sage glass #A1C8C2, stage #B4ACAA |
+| B, iridescent | Bubble-like aqua to pink gradient, glossy capsules | aqua #ADF3F5, sky #6CB3E3, periwinkle #889ADA, violet #9B7EFC, pink #FBA8CB |
+| C, soft sunrise | Pastel gradients with a curved edge, thick clear glass, solid pale reading panels | blue #8DACF5, periwinkle #BEBAE2, orchid #E6BDD5, peach #EAD3CD, aqua #78E5E8, panel #DADDE6 |
+
+Proposed, awaiting a yes: glass cards, with soft pressed or raised treatment only on small
+things people touch (buttons, checkboxes, sliders, progress tracks, writing areas).
