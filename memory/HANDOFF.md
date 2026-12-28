@@ -1,6 +1,6 @@
 # Handoff — read this first
 
-Last updated 2026-12-27. Branch: `claude/digital-planner-tech-stack-ecj5hf`.
+Last updated 2026-12-28. Branch: `claude/digital-planner-tech-stack-ecj5hf`.
 
 ## Who and what
 
@@ -45,12 +45,15 @@ and what is still open. The short version:
   genuine chart engine is the differentiator.
 - Astronomy Engine is MIT and explicitly permits selling. All four fonts are SIL OFL, served locally.
   Notices ship in `THIRD-PARTY-LICENSES.txt`. Licensing is clear for the current product.
+- The 41 reference images were never saved in the repo. Ask her to resend favourites; save written notes
+  only, not the images (public repo, other people's work).
 
 ## Still to do
 
 - Build the visual overhaul once the remaining image rounds are in. One screen first (Home),
   on her phone, before touching the rest.
-- Measure `backdrop-filter` performance on her actual iPhone before using it widely.
+- Glass speed is measured: 40px blur is smooth on her iPhone (see DECISIONS.md). Older iPhones are
+  untested; try one with `review/glass-test/` before launch if possible.
 - Build the DEMO flag and scope gating: birth chart + Daily Practice fully working and saving;
   planner/notebook on sample data; export paid.
 - Rename Aura — a competitor on Etsy already uses the name. She has replacements picked out.

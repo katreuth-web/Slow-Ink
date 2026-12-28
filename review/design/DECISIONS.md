@@ -28,8 +28,7 @@ Five slots is the ceiling: 5 x 64px = 320px, the narrowest phone, at the 44px mi
   stage (#99A1A5 there), which constrains how saturated a gradient base can be.
 - Craft fixes independent of taste: inner radius = outer radius - padding; 44px minimum
   tap targets; visible feedback on save, which Aura currently does silently.
-- Performance. Heavy backdrop-filter must be measured on the user's own iPhone before
-  it goes everywhere.
+- Performance on older iPhones. Not tested; see the result below.
 
 ## Navigation behaviour (settled)
 
@@ -37,3 +36,12 @@ The tab bar collapses on scroll — it shrinks or hides as the page scrolls down
 scroll up, giving a small phone screen back to the content. Taken from the "Smart Collapsing
 Navigation" idea in the Trending Navigation Bar Examples shot; the rest of that shot was
 agency marketing copy, not patterns.
+
+## Glass performance (measured 2026-12-28)
+
+Tested with `review/glass-test/index.html` on the user's own iPhone (440 x 956 at 3x, a
+Pro Max size). No blur, 10px, 20px and 40px all held 60 updates a second, longest pause
+23-29 ms, and all four were rated smooth by hand. Blur 40px is therefore usable on this phone.
+
+This is a large, recent model. Buyers on older iPhones are untested, so the blur strength
+stays in one CSS variable that can be turned down in one place.
