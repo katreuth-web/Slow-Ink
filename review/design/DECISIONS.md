@@ -87,3 +87,9 @@ Skip: rocks, snowflakes, 3D props, tilted glass tiles.
 
 The user approved trying all four. They are the "Blend+" look in `review/home-samples/`, beside
 the unchanged Blend. Which of the two to build is still open.
+
+2026-12-28: the user likes both Blend and Blend+, and expects the choice to come down to background
+colours. They will send favourite gradients next; hold the choice until then. They also like the
+**box glow** on a retro-futurism style page (neon: crisp bright edge line, tight glow, wider faint
+glow). Only the glow, not the rest of that style. Proposed, awaiting a yes: that three-layer glow in
+Aura's own colours on light backgrounds, at full strength in dark mode, where neon reads best.
