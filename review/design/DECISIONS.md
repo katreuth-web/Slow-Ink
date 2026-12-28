@@ -132,3 +132,9 @@ The user chose to try new gradients on Aura as it is before any rebuild. The vio
 **Dawn** (light) and **Night** (dark), on the working branch only. It is still stored as `violet` so
 saved planners keep working. Rose, Ocean and Meadow are unchanged. On hold until they ask: glowing
 edges, glowing moon, new Home layout, five-tab bar. Awaiting their verdict on a phone.
+
+**Verdict, same day.** Night: loved, keep. Dawn (blue, lavender, pink, orange): rejected, they don't
+want orange and purple together. Peach and Coral were tried and passed over. The light side is now
+**Blush**: cream `#ffe7da` to dusty rose `#bb6666`, from a palette they sent ("Love it!!"). They also
+liked **Sunset** (`#fd9869` to `#fec9c9` with orange buttons), so it is kept as a comparison on the
+private preview page only, not in Aura. Still stored as `violet`.
