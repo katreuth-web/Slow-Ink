@@ -69,3 +69,18 @@ their phone. If approved it settles the palette and the glass treatment.
 
 Blend: sky #8DACF5 > #BEBAE2 > #E6BDD5 > #F6D3C4, ink #1F2648, accent #F7A94A (dark text on it),
 done #4C62C9, glass white 60%, blur 40px, rim #FFF3DF, warm glow rgba(255,200,120,.75) 20px.
+
+## Reference round 6 (2026-12-28) — notes, nothing settled
+
+Seven designs plus two captioned screenshots that may name the style: "Neo-Apple" (features listed:
+neo-glassmorphism, iridescent blue-pink-purple gradients, gel-like buttons, tactile controls) and
+"Nature-Tech" (semi-transparent gradient panels, stone textures, water droplets). Working name for
+Aura's style: **neo-glassmorphism**. Images not stored.
+
+Most of this round sits on beige, stone or blush, the crowded competitor band, so take details
+and keep the Blend sky. Proposed, awaiting a yes:
+- Edge glow that is brighter in places, as if light catches the rim, instead of even all round.
+- Moon disc as a softly shaded pink-to-orange-to-gold orb.
+- Fine rose-gold curved line as an accent, sparingly.
+- Main button with a soft halo.
+Skip: rocks, snowflakes, 3D props, tilted glass tiles.
