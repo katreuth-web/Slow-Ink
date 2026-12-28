@@ -4,11 +4,11 @@
   "use strict";
   var A = window.Aura, ic = A.ic, esc = A.esc;
 
-  var THEMES = [["violet", "Blush", "#ffe7da", "#bb6666"], ["rose", "Rose", "#ee7f9f", "#ffc19a"], ["ocean", "Ocean", "#5b9cf5", "#7fdccf"], ["meadow", "Meadow", "#5fbf88", "#ffd98a"]];
+  var THEMES = [["violet", "Blush", "#ffe7da", "#bb6666"], ["rose", "Sunset", "#fd9869", "#fec9c9"], ["ocean", "Ocean", "#5b9cf5", "#7fdccf"], ["meadow", "Meadow", "#5fbf88", "#ffd98a"]];
   var MODES = [["light", "Light"], ["auto", "Auto"], ["dark", "Dark"]];
   var FONTS = [["classic", "Classic", "Poppins", '"Poppins", sans-serif'], ["cozy", "Cozy", "Nunito", '"Nunito", sans-serif'], ["modern", "Modern", "Inter", '"Inter", sans-serif']];
   var DEFAULT = { theme: "violet", mode: "light", font: "classic" };
-  var META = { light: "#F7F2FF", dark: "#15121f" }, BLUSH_META = { light: "#ffe7da", dark: "#0f2027" };
+  var META = { light: "#F7F2FF", dark: "#15121f" }, SKY_META = { violet: { light: "#ffe7da", dark: "#0f2027" }, rose: { light: "#fd9869", dark: "#1f0d09" } };
 
   function allowed(list, v, d) { return list.some(function (x) { return x[0] === v; }) ? v : d; }
   /* Always a valid choice, even from an odd backup file. */
@@ -25,7 +25,7 @@
     root.setAttribute("data-theme", l.theme); root.setAttribute("data-mode", dark ? "dark" : "light");
     root.setAttribute("data-font", l.font);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", (l.theme === "violet" ? BLUSH_META : META)[dark ? "dark" : "light"]);
+    if (meta) meta.setAttribute("content", (SKY_META[l.theme] || META)[dark ? "dark" : "light"]);
     var db = document.getElementById("dark-btn");
     if (db) { db.innerHTML = ic(dark ? "sunic" : "moonic"); db.setAttribute("aria-pressed", dark ? "true" : "false"); }
   };

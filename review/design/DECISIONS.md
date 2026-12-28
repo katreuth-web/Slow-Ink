@@ -138,3 +138,8 @@ want orange and purple together. Peach and Coral were tried and passed over. The
 **Blush**: cream `#ffe7da` to dusty rose `#bb6666`, from a palette they sent ("Love it!!"). They also
 liked **Sunset** (`#fd9869` to `#fec9c9` with orange buttons), so it is kept as a comparison on the
 private preview page only, not in Aura. Still stored as `violet`.
+
+**Rose replaced by Sunset (user approved).** `#fd9869` to `#fec9c9` with orange buttons, still stored
+as `rose`. It has its own ember dark side (`#1f0d09` to `#5c2a1c`), designed by Claude and awaiting
+their verdict. Themes are now Blush, Sunset, Ocean, Meadow. The private page no longer needs its
+Blush / Sunset switch.
